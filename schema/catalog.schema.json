@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Panda 规则包 v2（设计草案）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "revision", "platform", "minEngine", "rules", "protect"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "revision": { "$ref": "#/$defs/positive" },
+    "platform": { "enum": ["darwin", "windows", "linux"] },
+    "minEngine": { "$ref": "#/$defs/positive" },
+    "rules": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 4096,
+      "propertyNames": {
+        "type": "string", "maxLength": 96,
+        "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*$",
+        "not": { "pattern": "[^a-z0-9.-]" }
+      },
+      "additionalProperties": { "$ref": "#/$defs/rule" }
+    },
+    "protect": {
+      "type": "array", "maxItems": 1024, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["root", "path", "reason"],
+        "properties": {
+          "root": { "$ref": "#/$defs/root" },
+          "path": { "$ref": "#/$defs/path" },
+          "reason": { "$ref": "#/$defs/text" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "platform": { "not": { "const": "darwin" } } } },
+      "then": {
+        "properties": {
+          "rules": {
+            "additionalProperties": {
+              "properties": { "root": { "not": { "const": "xcodeDerivedData" } } },
+              "not": { "required": ["appClosed"] }
+            }
+          },
+          "protect": {
+            "items": { "properties": { "root": { "not": { "const": "xcodeDerivedData" } } } }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "positive": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "root": {
+      "enum": ["caches", "logs", "downloads", "gradleBuild", "gradleBuildCache", "xcodeDerivedData"]
+    },
+    "text": {
+      "type": "string", "minLength": 1, "maxLength": 240, "pattern": "\\S",
+      "not": { "pattern": "[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]" }
+    },
+    "segment": {
+      "allOf": [
+        { "$ref": "#/$defs/text" },
+        { "not": { "pattern": "[/\\\\:*?\"<>|$%~\\[\\]]|^ |[. ]$" } }
+      ]
+    },
+    "segments": {
+      "type": "array", "maxItems": 16,
+      "items": { "$ref": "#/$defs/segment" }
+    },
+    "path": { "$ref": "#/$defs/segments", "minItems": 1 },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "names": {
+          "type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/segment" }
+        },
+        "extensions": {
+          "type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true,
+          "items": {
+            "type": "string", "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$",
+            "not": { "pattern": "[^a-z0-9._-]" }
+          }
+        },
+        "olderThanDays": { "type": "integer", "minimum": 1, "maximum": 36500 },
+        "minBytes": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "mode", "root", "under", "recursive", "match"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text", "maxLength": 80 },
+        "description": { "$ref": "#/$defs/text" },
+        "mode": { "enum": ["inventory", "candidate"] },
+        "risk": { "enum": ["low", "medium", "high"] },
+        "root": { "$ref": "#/$defs/root" },
+        "under": { "$ref": "#/$defs/segments" },
+        "recursive": { "type": "boolean" },
+        "match": { "$ref": "#/$defs/match" },
+        "exclude": {
+          "type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/path" }
+        },
+        "appClosed": {
+          "type": "string", "maxLength": 255,
+          "pattern": "^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$",
+          "not": { "pattern": "[^A-Za-z0-9.-]" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "candidate" } } },
+          "then": { "required": ["risk"] },
+          "else": { "properties": { "risk": false, "appClosed": false } }
+        },
+        {
+          "if": { "properties": { "root": { "const": "caches" }, "mode": { "const": "candidate" } } },
+          "then": { "required": ["appClosed"], "properties": { "under": { "minItems": 1 } } },
+          "else": { "properties": { "appClosed": false, "risk": { "enum": ["medium", "high"] } } }
+        },
+        {
+          "if": { "properties": { "root": { "const": "downloads" } } },
+          "then": {
+            "properties": {
+              "under": { "maxItems": 0 }, "recursive": { "const": false },
+              "match": { "required": ["extensions"] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "root": { "const": "logs" } } },
+          "then": {
+            "properties": {
+              "match": {
+                "required": ["extensions", "olderThanDays"],
+                "properties": { "olderThanDays": { "minimum": 30 } }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

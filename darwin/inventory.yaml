@@ -1,0 +1,23 @@
+protect: []
+
+rules:
+  logs.old:
+    name: 旧日志
+    description: 检查用户日志目录中超过 30 天的 .log、.ips 和 .crash 文件。
+    mode: inventory
+    root: logs
+    under: []
+    recursive: true
+    match:
+      extensions: [.log, .ips, .crash]
+      olderThanDays: 30
+
+  downloads.installers:
+    name: 安装包
+    description: 只统计下载目录第一层的 .dmg 和 .pkg 文件。
+    mode: inventory
+    root: downloads
+    under: []
+    recursive: false
+    match:
+      extensions: [.dmg, .pkg]

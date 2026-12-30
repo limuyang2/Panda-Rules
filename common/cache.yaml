@@ -1,0 +1,9 @@
+rules:
+  cache.inventory:
+    name: 应用缓存
+    description: 统计用户缓存目录里的普通文件。未确认归属的文件只展示大小。
+    mode: inventory
+    root: caches
+    under: []
+    recursive: true
+    match: {}
