@@ -1,8 +1,8 @@
 # Panda-Rules
 
-Panda 的独立规则源。当前 macOS 清单使用协议 v2、引擎能力 2，修订号为 4。匹配范围与 Panda 内置修订 3 一致，安装包说明显式列出扩展名。本仓库只维护规则，编译器、客户端能力和签名工具由相邻的 Panda 工程提供。
+Panda 的独立规则源。当前 macOS 清单使用协议 v2、引擎能力 3，修订号为 6。匹配范围与 Panda 内置修订 5 一致，安装包说明显式列出扩展名。本仓库只维护规则，编译器、客户端能力和签名工具由相邻的 Panda 工程提供。
 
-[工具缓存规则](darwin/tools.yaml)在「开发空间 → 检查工具缓存」中统计 Homebrew、npm、CocoaPods、Android Studio 和 JetBrains IDE。客户端限定默认目录、文件名和版本格式，只展示汇总。五个根和对应保护只允许 macOS 引擎能力 2，规则无法开启文件操作。
+[工具缓存规则](darwin/tools.yaml)在「开发空间 → 检查工具缓存」中统计 Homebrew、npm、CocoaPods、Android Studio、JetBrains IDE 和 Go 构建缓存。客户端限定默认目录、文件名和版本格式，只展示汇总。前五个根和对应保护最低需要 macOS 引擎能力 2，`goBuildCache` 需要 3。缓存归属和影响由客户端判断，规则无法开启文件操作。
 
 ## 验证与构建
 

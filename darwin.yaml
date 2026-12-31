@@ -1,8 +1,8 @@
 # Panda-Rules 独立本地快照。
 schemaVersion: 2
 platform: darwin
-revision: 4
-minEngine: 2
+revision: 6
+minEngine: 3
 sources:
   - common/cache.yaml
   - darwin/inventory.yaml

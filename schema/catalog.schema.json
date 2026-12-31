@@ -35,6 +35,15 @@
   },
   "allOf": [
     {
+      "if": { "properties": { "minEngine": { "maximum": 2 } } },
+      "then": {
+        "properties": {
+          "rules": { "additionalProperties": { "properties": { "root": { "not": { "const": "goBuildCache" } } } } },
+          "protect": { "items": { "properties": { "root": { "not": { "const": "goBuildCache" } } } } }
+        }
+      }
+    },
+    {
       "if": { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 2 } } },
       "else": {
         "properties": {
@@ -63,7 +72,7 @@
   "$defs": {
     "positive": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
     "toolRoot": {
-      "enum": ["homebrewCache", "npmCache", "cocoaPodsCache", "androidStudioCache", "jetBrainsCache"]
+      "enum": ["homebrewCache", "npmCache", "cocoaPodsCache", "androidStudioCache", "jetBrainsCache", "goBuildCache"]
     },
     "root": {
       "anyOf": [

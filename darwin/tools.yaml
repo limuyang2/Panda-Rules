@@ -45,3 +45,12 @@ rules:
     under: []
     recursive: true
     match: {}
+
+  go.build:
+    name: Go 构建缓存
+    description: 按分片统计默认 go-build 中的动作记录和输出文件，跳过模糊测试语料及其他目录。
+    mode: inventory
+    root: goBuildCache
+    under: []
+    recursive: true
+    match: {}
