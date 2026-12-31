@@ -3,21 +3,58 @@ protect: []
 rules:
   logs.old:
     name: 旧日志
-    description: 检查用户日志目录中超过 30 天的 .log、.ips 和 .crash 文件。
+    description: 检查用户日志目录中超过 30 天的日志与诊断报告文件（.log、.ips、.crash、.diag、.spin、.hang）。
     mode: inventory
+    smart: true
     root: logs
     under: []
     recursive: true
     match:
-      extensions: [.log, .ips, .crash]
+      extensions: [.log, .ips, .crash, .diag, .spin, .hang]
+      olderThanDays: 30
+
+  cache.thumbnails:
+    name: 过期缩略图
+    description: 检查已退出应用的缩略图缓存。
+    mode: inventory
+    smart: true
+    root: caches
+    under: []
+    recursive: true
+    match:
+      extensions: [.thumb]
+      olderThanDays: 30
+
+  cache.temporary:
+    name: 过期临时缓存
+    description: 检查已退出应用的临时缓存文件。
+    mode: inventory
+    smart: true
+    root: caches
+    under: []
+    recursive: true
+    match:
+      extensions: [.tmp]
+      olderThanDays: 30
+
+  cache.sparkle:
+    name: 旧版更新包
+    description: 检查已退出应用的 Sparkle 下载缓存，仅核对早于当前安装版本的更新包。
+    mode: inventory
+    smart: true
+    root: caches
+    under: []
+    recursive: true
+    match:
+      extensions: [.dmg, .pkg]
       olderThanDays: 30
 
   downloads.installers:
-    name: 安装包
-    description: 只统计下载目录第一层的 .dmg 和 .pkg 文件。
+    name: 安装包与未完成下载
+    description: 只检查下载目录第一层的磁盘映像、安装包（.dmg、.pkg）和未完成的浏览器下载（.download、.crdownload、.part）。
     mode: inventory
     root: downloads
     under: []
     recursive: false
     match:
-      extensions: [.dmg, .pkg]
+      extensions: [.dmg, .pkg, .download, .crdownload, .part]

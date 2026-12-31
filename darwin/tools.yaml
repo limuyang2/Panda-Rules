@@ -1,8 +1,8 @@
-# 仅在开发空间主动检查。规则只能缩小客户端允许统计的范围。
+# 仅在开发空间主动检查。规则只能缩小客户端允许的范围。
 rules:
   homebrew.downloads:
     name: Homebrew 下载缓存
-    description: 仅统计符合 Homebrew 命名格式的下载文件，跳过未完成的下载。
+    description: 仅识别符合 Homebrew 命名格式的下载文件，跳过未完成的下载。
     mode: inventory
     root: homebrewCache
     under: [downloads]
@@ -11,7 +11,7 @@ rules:
 
   npm.packages:
     name: npm 包缓存
-    description: 统计包内容和索引，不含临时文件、配置和 npx 环境。
+    description: 识别包内容和索引（content-v2、index-v5），不含临时文件、配置和 npx 环境。
     mode: inventory
     root: npmCache
     under: []
@@ -21,7 +21,7 @@ rules:
 
   cocoapods.sources:
     name: CocoaPods 下载缓存
-    description: 仅统计 Release 和 External 缓存，不含项目中的 Pods 或本地仓库。
+    description: 仅识别 Release 和 External 缓存，不含项目中的 Pods 或本地仓库。
     mode: inventory
     root: cocoaPodsCache
     under: [Pods]
@@ -30,7 +30,7 @@ rules:
 
   android-studio.index:
     name: Android Studio 索引
-    description: 按版本统计 index 目录，跳过本地历史、插件和其他数据。
+    description: 按版本识别 index 目录，跳过本地历史、插件和其他数据。
     mode: inventory
     root: androidStudioCache
     under: []
@@ -39,7 +39,7 @@ rules:
 
   jetbrains.index:
     name: JetBrains IDE 索引
-    description: 按产品和版本统计 index 目录，跳过本地历史、插件和其他数据。
+    description: 按产品和版本识别 index 目录，跳过本地历史、插件和其他数据。
     mode: inventory
     root: jetBrainsCache
     under: []
@@ -48,9 +48,153 @@ rules:
 
   go.build:
     name: Go 构建缓存
-    description: 按分片统计默认 go-build 中的动作记录和输出文件，跳过模糊测试语料及其他目录。
+    description: 按分片识别默认 go-build 中的动作记录和输出文件，跳过模糊测试语料及其他目录。
     mode: inventory
     root: goBuildCache
+    under: []
+    recursive: true
+    match: {}
+
+  pip.cache:
+    name: pip 包缓存
+    description: 识别 Python pip 的 HTTP 与 wheel 缓存目录。
+    mode: inventory
+    root: pipCache
+    under: []
+    recursive: true
+    match: {}
+
+  uv.cache:
+    name: uv 包缓存
+    description: 识别 uv 在 ~/.cache/uv 中的版本化包与 wheel 缓存目录。
+    mode: inventory
+    root: uvCache
+    under: []
+    recursive: true
+    match: {}
+
+  pnpm.store:
+    name: pnpm 包存储缓存
+    description: 识别 ~/Library/pnpm/store 中的版本化内容寻址包存储。
+    mode: inventory
+    root: pnpmCache
+    under: []
+    recursive: true
+    match: {}
+
+  yarn.cache:
+    name: Yarn 包缓存
+    description: 识别 ~/Library/Caches/Yarn 中的版本化依赖缓存。
+    mode: inventory
+    root: yarnCache
+    under: []
+    recursive: true
+    match: {}
+
+  bun.cache:
+    name: Bun 包缓存
+    description: 识别 ~/.bun/install/cache 中的依赖安装缓存。
+    mode: inventory
+    root: bunCache
+    under: []
+    recursive: true
+    match: {}
+
+  cargo.registry:
+    name: Cargo Crate 缓存
+    description: 识别 ~/.cargo/registry/cache 中的已下载 crate 归档。
+    mode: inventory
+    root: cargoCache
+    under: []
+    recursive: true
+    match: {}
+
+  maven.repository:
+    name: Maven 本地仓库缓存
+    description: 识别 ~/.m2/repository 中的本地依赖缓存，移走后重新构建时需联网下载。
+    mode: inventory
+    root: mavenCache
+    under: []
+    recursive: true
+    match: {}
+
+  swiftpm.cache:
+    name: SwiftPM 包缓存
+    description: 识别 ~/Library/Caches/org.swift.swiftpm 中的仓库与清单缓存。
+    mode: inventory
+    root: swiftPMCache
+    under: []
+    recursive: true
+    match: {}
+
+  pub.cache:
+    name: Dart / Flutter Pub 缓存
+    description: 识别 ~/.pub-cache 中的 hosted 与 git 缓存，保留全局可执行工具。
+    mode: inventory
+    root: pubCache
+    under: []
+    recursive: true
+    match: {}
+
+  xcode.cache:
+    name: Xcode 编译与下载缓存
+    description: 识别 ~/Library/Caches/com.apple.dt.Xcode 中的编译、SDK 与下载缓存。
+    mode: inventory
+    root: xcodeCache
+    under: []
+    recursive: true
+    match: {}
+
+  simulator.dyld:
+    name: iOS 模拟器 dyld 缓存
+    description: 识别 ~/Library/Developer/CoreSimulator/Caches/dyld 中的共享缓存。
+    mode: inventory
+    root: simulatorCache
+    under: []
+    recursive: true
+    match: {}
+
+  android.cache:
+    name: Android SDK 缓存
+    description: 识别 ~/.android/cache 中的模拟器与工具缓存。
+    mode: inventory
+    root: androidCache
+    under: []
+    recursive: true
+    match: {}
+
+  docker.buildx:
+    name: Docker Buildx 缓存
+    description: 识别 ~/.docker/buildx/cache 中的镜像构建缓存。
+    mode: inventory
+    root: dockerBuildxCache
+    under: []
+    recursive: true
+    match: {}
+
+  playwright.browsers:
+    name: Playwright 浏览器缓存
+    description: 识别 ~/Library/Caches/ms-playwright 中下载的无头浏览器运行时。
+    mode: inventory
+    root: playwrightCache
+    under: []
+    recursive: true
+    match: {}
+
+  typescript.typings:
+    name: TypeScript 类型缓存
+    description: 识别 ~/Library/Caches/typescript 中按版本存放的类型定义缓存。
+    mode: inventory
+    root: typescriptCache
+    under: []
+    recursive: true
+    match: {}
+
+  electron.cache:
+    name: Electron 二进制缓存
+    description: 识别 ~/Library/Caches/electron 中下载的 Electron 运行时归档。
+    mode: inventory
+    root: electronCache
     under: []
     recursive: true
     match: {}

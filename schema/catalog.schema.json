@@ -35,6 +35,71 @@
   },
   "allOf": [
     {
+      "if": { "properties": { "minEngine": { "maximum": 4 } } },
+      "then": { "properties": { "rules": { "additionalProperties": { "not": { "required": ["appCache"] } } } } }
+    },
+    {
+      "if": { "properties": { "minEngine": { "maximum": 5 } } },
+      "then": {
+        "properties": {
+          "rules": {
+            "additionalProperties": {
+              "allOf": [
+                { "properties": { "root": { "not": { "const": "appSupport" } } } },
+                { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV6" } } } },
+                {
+                  "if": { "required": ["smart"] },
+                  "then": {
+                    "properties": {
+                      "match": {
+                        "required": ["olderThanDays"],
+                        "properties": { "olderThanDays": { "minimum": 30 } }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "protect": {
+            "items": {
+              "allOf": [
+                { "properties": { "root": { "not": { "const": "appSupport" } } } },
+                { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV6" } } } }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 6 } } },
+      "else": {
+        "properties": {
+          "rules": {
+            "additionalProperties": {
+              "allOf": [
+                { "properties": { "root": { "not": { "const": "appSupport" } } } },
+                { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV6" } } } }
+              ]
+            }
+          },
+          "protect": {
+            "items": {
+              "allOf": [
+                { "properties": { "root": { "not": { "const": "appSupport" } } } },
+                { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV6" } } } }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 4 } } },
+      "else": { "properties": { "rules": { "additionalProperties": { "not": { "required": ["smart"] } } } } }
+    },
+    {
       "if": { "properties": { "minEngine": { "maximum": 2 } } },
       "then": {
         "properties": {
@@ -71,12 +136,35 @@
   ],
   "$defs": {
     "positive": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "toolRootV6": {
+      "enum": [
+        "pipCache",
+        "uvCache",
+        "pnpmCache",
+        "yarnCache",
+        "bunCache",
+        "cargoCache",
+        "mavenCache",
+        "swiftPMCache",
+        "pubCache",
+        "xcodeCache",
+        "simulatorCache",
+        "androidCache",
+        "dockerBuildxCache",
+        "playwrightCache",
+        "typescriptCache",
+        "electronCache"
+      ]
+    },
     "toolRoot": {
-      "enum": ["homebrewCache", "npmCache", "cocoaPodsCache", "androidStudioCache", "jetBrainsCache", "goBuildCache"]
+      "anyOf": [
+        { "enum": ["homebrewCache", "npmCache", "cocoaPodsCache", "androidStudioCache", "jetBrainsCache", "goBuildCache"] },
+        { "$ref": "#/$defs/toolRootV6" }
+      ]
     },
     "root": {
       "anyOf": [
-        { "enum": ["caches", "logs", "downloads", "gradleBuild", "gradleBuildCache", "xcodeDerivedData"] },
+        { "enum": ["caches", "appSupport", "logs", "downloads", "gradleBuild", "gradleBuildCache", "xcodeDerivedData"] },
         { "$ref": "#/$defs/toolRoot" }
       ]
     },
@@ -122,6 +210,8 @@
         "name": { "$ref": "#/$defs/text", "maxLength": 80 },
         "description": { "$ref": "#/$defs/text" },
         "mode": { "enum": ["inventory", "candidate"] },
+        "smart": { "type": "boolean" },
+        "appCache": { "type": "string", "pattern": "^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$", "maxLength": 255 },
         "risk": { "enum": ["low", "medium", "high"] },
         "root": { "$ref": "#/$defs/root" },
         "under": { "$ref": "#/$defs/segments" },
@@ -138,6 +228,40 @@
         }
       },
       "allOf": [
+        {
+          "if": { "required": ["smart"] },
+          "then": {
+            "properties": {
+              "mode": { "const": "inventory" },
+              "root": { "enum": ["logs", "caches", "appSupport"] }
+            },
+            "if": { "required": ["appCache"] },
+            "else": {
+              "properties": {
+                "root": { "enum": ["logs", "caches"] },
+                "match": {
+                  "required": ["extensions", "olderThanDays"],
+                  "properties": { "olderThanDays": { "minimum": 30 } }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "required": ["appCache"] },
+          "then": {
+            "required": ["smart"],
+            "properties": {
+              "smart": { "const": true },
+              "root": { "enum": ["caches", "appSupport"] },
+              "under": { "minItems": 1 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "root": { "const": "appSupport" } } },
+          "then": { "required": ["appCache"] }
+        },
         {
           "if": { "properties": { "root": { "$ref": "#/$defs/toolRoot" } } },
           "then": { "properties": { "mode": { "const": "inventory" } } }

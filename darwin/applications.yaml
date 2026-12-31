@@ -1,0 +1,478 @@
+# 专属缓存使用客户端核实的目录和文件格式。只扫描已安装且已退出的应用，无需等待过期天数。
+rules:
+  # 浏览器（Library/Caches）
+  browser.chrome:
+    name: Chrome 网页与代码缓存
+    description: Google Chrome 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    mode: inventory
+    smart: true
+    appCache: com.google.Chrome
+    root: caches
+    under: [Google, Chrome]
+    recursive: true
+    match: {}
+
+  browser.chrome.support:
+    name: Chrome 着色器与 GPU 缓存
+    description: Google Chrome 在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    mode: inventory
+    smart: true
+    appCache: com.google.Chrome
+    root: appSupport
+    under: [Google, Chrome]
+    recursive: true
+    match: {}
+
+  browser.chromium:
+    name: Chromium 网页与代码缓存
+    description: Chromium 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    mode: inventory
+    smart: true
+    appCache: org.chromium.Chromium
+    root: caches
+    under: [Chromium]
+    recursive: true
+    match: {}
+
+  browser.edge:
+    name: Edge 网页与代码缓存
+    description: Microsoft Edge 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    mode: inventory
+    smart: true
+    appCache: com.microsoft.edgemac
+    root: caches
+    under: [Microsoft Edge]
+    recursive: true
+    match: {}
+
+  browser.edge.support:
+    name: Edge 着色器与 GPU 缓存
+    description: Microsoft Edge 在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    mode: inventory
+    smart: true
+    appCache: com.microsoft.edgemac
+    root: appSupport
+    under: [Microsoft Edge]
+    recursive: true
+    match: {}
+
+  browser.brave:
+    name: Brave 网页与代码缓存
+    description: Brave 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    mode: inventory
+    smart: true
+    appCache: com.brave.Browser
+    root: caches
+    under: [BraveSoftware, Brave-Browser]
+    recursive: true
+    match: {}
+
+  browser.brave.support:
+    name: Brave 着色器与 GPU 缓存
+    description: Brave 在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    mode: inventory
+    smart: true
+    appCache: com.brave.Browser
+    root: appSupport
+    under: [BraveSoftware, Brave-Browser]
+    recursive: true
+    match: {}
+
+  browser.arc:
+    name: Arc 网页与代码缓存
+    description: Arc 浏览器的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    mode: inventory
+    smart: true
+    appCache: company.thebrowser.Browser
+    root: caches
+    under: [Arc, User Data]
+    recursive: true
+    match: {}
+
+  browser.arc.support:
+    name: Arc 着色器与 GPU 缓存
+    description: Arc 浏览器在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    mode: inventory
+    smart: true
+    appCache: company.thebrowser.Browser
+    root: appSupport
+    under: [Arc, User Data]
+    recursive: true
+    match: {}
+
+  browser.dia:
+    name: Dia 网页与代码缓存
+    description: Dia 浏览器的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    mode: inventory
+    smart: true
+    appCache: company.thebrowser.dia
+    root: caches
+    under: [Dia, User Data]
+    recursive: true
+    match: {}
+
+  browser.dia.support:
+    name: Dia 着色器与 GPU 缓存
+    description: Dia 浏览器在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    mode: inventory
+    smart: true
+    appCache: company.thebrowser.dia
+    root: appSupport
+    under: [Dia, User Data]
+    recursive: true
+    match: {}
+
+  browser.vivaldi:
+    name: Vivaldi 网页与代码缓存
+    description: Vivaldi 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    mode: inventory
+    smart: true
+    appCache: com.vivaldi.Vivaldi
+    root: caches
+    under: [Vivaldi]
+    recursive: true
+    match: {}
+
+  browser.vivaldi.support:
+    name: Vivaldi 着色器与 GPU 缓存
+    description: Vivaldi 在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    mode: inventory
+    smart: true
+    appCache: com.vivaldi.Vivaldi
+    root: appSupport
+    under: [Vivaldi]
+    recursive: true
+    match: {}
+
+  browser.opera:
+    name: Opera 网页与代码缓存
+    description: Opera 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    mode: inventory
+    smart: true
+    appCache: com.operasoftware.Opera
+    root: caches
+    under: [com.operasoftware.Opera]
+    recursive: true
+    match: {}
+
+  browser.firefox:
+    name: Firefox 网页缓存
+    description: Firefox 各配置文件下的 cache2 HTTP 磁盘缓存。
+    mode: inventory
+    smart: true
+    appCache: org.mozilla.firefox
+    root: caches
+    under: [Firefox]
+    recursive: true
+    match: {}
+
+  browser.zen:
+    name: Zen 浏览器缓存
+    description: Zen 浏览器各配置文件下的 cache2 HTTP 磁盘缓存。
+    mode: inventory
+    smart: true
+    appCache: app.zen-browser.zen
+    root: caches
+    under: [zen]
+    recursive: true
+    match: {}
+
+  # 代码编辑器
+  editor.vscode:
+    name: VS Code 缓存与会话日志
+    description: VS Code 的网页、V8 字节码、GPU、扩展下载包缓存及会话日志。
+    mode: inventory
+    smart: true
+    appCache: com.microsoft.VSCode
+    root: appSupport
+    under: [Code]
+    recursive: true
+    match: {}
+
+  editor.cursor:
+    name: Cursor 缓存与会话日志
+    description: Cursor 的网页、V8 字节码、GPU、扩展下载包缓存及会话日志。
+    mode: inventory
+    smart: true
+    appCache: com.todesktop.230313mzl4w4u92
+    root: appSupport
+    under: [Cursor]
+    recursive: true
+    match: {}
+
+  editor.windsurf:
+    name: Windsurf 缓存与会话日志
+    description: Windsurf 的网页、V8 字节码、GPU、扩展下载包缓存及会话日志。
+    mode: inventory
+    smart: true
+    appCache: com.exafunction.windsurf
+    root: appSupport
+    under: [Windsurf]
+    recursive: true
+    match: {}
+
+  editor.zed:
+    name: Zed 编辑器缓存
+    description: Zed 的网络缓存、语言服务缓存与自动更新缓存，保留编辑器数据库。
+    mode: inventory
+    smart: true
+    appCache: dev.zed.Zed
+    root: caches
+    under: [Zed]
+    recursive: true
+    match: {}
+
+  editor.sublime:
+    name: Sublime Text 缓存
+    description: Sublime Text 4 的语法编译缓存与项目符号索引缓存。
+    mode: inventory
+    smart: true
+    appCache: com.sublimetext.4
+    root: caches
+    under: [com.sublimetext.4]
+    recursive: true
+    match: {}
+
+  # AI 桌面应用
+  ai.chatgpt:
+    name: ChatGPT 网络缓存
+    description: ChatGPT 桌面端的 URLCache 网络缓存。
+    mode: inventory
+    smart: true
+    appCache: com.openai.chat
+    root: caches
+    under: [com.openai.chat]
+    recursive: true
+    match: {}
+
+  ai.claude.cache:
+    name: Claude 网络缓存
+    description: Claude 桌面端的 URLCache 网络缓存。
+    mode: inventory
+    smart: true
+    appCache: com.anthropic.claudefordesktop
+    root: caches
+    under: [com.anthropic.claudefordesktop]
+    recursive: true
+    match: {}
+
+  ai.claude.support:
+    name: Claude 渲染与代码缓存
+    description: Claude 桌面端的 Electron 网页、代码与 GPU 缓存。
+    mode: inventory
+    smart: true
+    appCache: com.anthropic.claudefordesktop
+    root: appSupport
+    under: [Claude]
+    recursive: true
+    match: {}
+
+  ai.lmstudio:
+    name: LM Studio 网络缓存
+    description: LM Studio 的系统网络缓存，保留本地模型与对话记录。
+    mode: inventory
+    smart: true
+    appCache: com.lmstudio.lmstudio
+    root: caches
+    under: [com.lmstudio.lmstudio]
+    recursive: true
+    match: {}
+
+  # 媒体、设计与协作应用
+  iina.thumbnails:
+    name: IINA 预览缓存
+    description: 播放进度条的视频预览缩略图。
+    mode: inventory
+    smart: true
+    appCache: com.colliderli.iina
+    root: caches
+    under: [com.colliderli.iina, thumb_cache]
+    recursive: false
+    match: {}
+
+  app.figma:
+    name: Figma 桌面缓存
+    description: Figma 的网页、代码与 GPU 缓存，保留账户与本地设置。
+    mode: inventory
+    smart: true
+    appCache: com.figma.Desktop
+    root: appSupport
+    under: [Figma]
+    recursive: true
+    match: {}
+
+  app.notion:
+    name: Notion 网页与分区缓存
+    description: Notion 桌面端的网页、代码与 GPU 缓存，保留登录状态。
+    mode: inventory
+    smart: true
+    appCache: notion.id
+    root: appSupport
+    under: [Notion]
+    recursive: true
+    match: {}
+
+  app.obsidian:
+    name: Obsidian 渲染缓存
+    description: Obsidian 桌面端的网页、代码与 GPU 缓存，不涉及笔记库。
+    mode: inventory
+    smart: true
+    appCache: md.obsidian
+    root: appSupport
+    under: [obsidian]
+    recursive: true
+    match: {}
+
+  app.discord:
+    name: Discord 渲染缓存
+    description: Discord 的网页、代码与 GPU 缓存，保留账户与聊天记录。
+    mode: inventory
+    smart: true
+    appCache: com.hnc.Discord
+    root: appSupport
+    under: [discord]
+    recursive: true
+    match: {}
+
+  app.slack:
+    name: Slack 渲染缓存
+    description: Slack 的网页、代码与 GPU 缓存，保留工作区配置。
+    mode: inventory
+    smart: true
+    appCache: com.tinyspeck.slackmacgap
+    root: appSupport
+    under: [Slack]
+    recursive: true
+    match: {}
+
+  app.postman:
+    name: Postman 渲染缓存
+    description: Postman 桌面端的网页、代码与 GPU 缓存，保留接口集合。
+    mode: inventory
+    smart: true
+    appCache: com.postmanlabs.mac
+    root: appSupport
+    under: [Postman]
+    recursive: true
+    match: {}
+
+  app.lark:
+    name: 飞书缓存
+    description: 飞书 / Lark 桌面端的磁盘网页、代码与 GPU 缓存。
+    mode: inventory
+    smart: true
+    appCache: com.electron.lark
+    root: caches
+    under: [LarkShell]
+    recursive: true
+    match: {}
+
+  app.spotify:
+    name: Spotify 音频流缓存
+    description: Spotify 在本地缓存的流媒体分片文件。
+    mode: inventory
+    smart: true
+    appCache: com.spotify.client
+    root: caches
+    under: [com.spotify.client, Data]
+    recursive: true
+    match: {}
+
+  app.netease-music:
+    name: 网易云音乐网络缓存
+    description: 网易云音乐的系统网络与 WebKit 缓存。
+    mode: inventory
+    smart: true
+    appCache: com.netease.163music
+    root: caches
+    under: [com.netease.163music]
+    recursive: true
+    match: {}
+
+  app.qq-music:
+    name: QQ 音乐网络缓存
+    description: QQ 音乐桌面端的系统网络与 WebKit 缓存。
+    mode: inventory
+    smart: true
+    appCache: com.tencent.QQMusicMac
+    root: caches
+    under: [com.tencent.QQMusicMac]
+    recursive: true
+    match: {}
+
+  app.telegram:
+    name: Telegram 网络缓存
+    description: Telegram 的系统 URLCache 网络缓存，保留聊天媒体与消息。
+    mode: inventory
+    smart: true
+    appCache: ru.keepcoder.Telegram
+    root: caches
+    under: [ru.keepcoder.Telegram]
+    recursive: true
+    match: {}
+
+  app.zoom:
+    name: Zoom 网络缓存
+    description: Zoom 的系统网络与 WebKit 缓存。
+    mode: inventory
+    smart: true
+    appCache: us.zoom.xos
+    root: caches
+    under: [us.zoom.xos]
+    recursive: true
+    match: {}
+
+  app.tencent-meeting:
+    name: 腾讯会议网络缓存
+    description: 腾讯会议的系统网络与 WebKit 缓存。
+    mode: inventory
+    smart: true
+    appCache: com.tencent.meeting
+    root: caches
+    under: [com.tencent.meeting]
+    recursive: true
+    match: {}
+
+  app.qq:
+    name: QQ 网络缓存
+    description: QQ 桌面端的系统网络与 WebKit 缓存，保留聊天记录。
+    mode: inventory
+    smart: true
+    appCache: com.tencent.qq
+    root: caches
+    under: [com.tencent.qq]
+    recursive: true
+    match: {}
+
+  app.sketch:
+    name: Sketch 网络缓存
+    description: Sketch 的系统网络与 WebKit 缓存。
+    mode: inventory
+    smart: true
+    appCache: com.bohemiancoding.sketch3
+    root: caches
+    under: [com.bohemiancoding.sketch3]
+    recursive: true
+    match: {}
+
+  app.blender:
+    name: Blender 网络缓存
+    description: Blender 的系统网络缓存。
+    mode: inventory
+    smart: true
+    appCache: org.blenderfoundation.blender
+    root: caches
+    under: [org.blenderfoundation.blender]
+    recursive: true
+    match: {}
+
+  app.davinci-resolve:
+    name: DaVinci Resolve 网络缓存
+    description: DaVinci Resolve 的系统网络缓存，保留工程与素材。
+    mode: inventory
+    smart: true
+    appCache: com.blackmagic-design.DaVinciResolve
+    root: caches
+    under: [com.blackmagic-design.DaVinciResolve]
+    recursive: true
+    match: {}
