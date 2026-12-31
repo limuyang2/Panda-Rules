@@ -1,0 +1,47 @@
+# 仅在开发空间主动检查。规则只能缩小客户端允许统计的范围。
+rules:
+  homebrew.downloads:
+    name: Homebrew 下载缓存
+    description: 仅统计符合 Homebrew 命名格式的下载文件，跳过未完成的下载。
+    mode: inventory
+    root: homebrewCache
+    under: [downloads]
+    recursive: false
+    match: {}
+
+  npm.packages:
+    name: npm 包缓存
+    description: 统计包内容和索引，不含临时文件、配置和 npx 环境。
+    mode: inventory
+    root: npmCache
+    under: []
+    recursive: true
+    match: {}
+    exclude: [[tmp]]
+
+  cocoapods.sources:
+    name: CocoaPods 下载缓存
+    description: 仅统计 Release 和 External 缓存，不含项目中的 Pods 或本地仓库。
+    mode: inventory
+    root: cocoaPodsCache
+    under: [Pods]
+    recursive: true
+    match: {}
+
+  android-studio.index:
+    name: Android Studio 索引
+    description: 按版本统计 index 目录，跳过本地历史、插件和其他数据。
+    mode: inventory
+    root: androidStudioCache
+    under: []
+    recursive: true
+    match: {}
+
+  jetbrains.index:
+    name: JetBrains IDE 索引
+    description: 按产品和版本统计 index 目录，跳过本地历史、插件和其他数据。
+    mode: inventory
+    root: jetBrainsCache
+    under: []
+    recursive: true
+    match: {}

@@ -35,6 +35,15 @@
   },
   "allOf": [
     {
+      "if": { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 2 } } },
+      "else": {
+        "properties": {
+          "rules": { "additionalProperties": { "properties": { "root": { "not": { "$ref": "#/$defs/toolRoot" } } } } },
+          "protect": { "items": { "properties": { "root": { "not": { "$ref": "#/$defs/toolRoot" } } } } }
+        }
+      }
+    },
+    {
       "if": { "properties": { "platform": { "not": { "const": "darwin" } } } },
       "then": {
         "properties": {
@@ -53,8 +62,14 @@
   ],
   "$defs": {
     "positive": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "toolRoot": {
+      "enum": ["homebrewCache", "npmCache", "cocoaPodsCache", "androidStudioCache", "jetBrainsCache"]
+    },
     "root": {
-      "enum": ["caches", "logs", "downloads", "gradleBuild", "gradleBuildCache", "xcodeDerivedData"]
+      "anyOf": [
+        { "enum": ["caches", "logs", "downloads", "gradleBuild", "gradleBuildCache", "xcodeDerivedData"] },
+        { "$ref": "#/$defs/toolRoot" }
+      ]
     },
     "text": {
       "type": "string", "minLength": 1, "maxLength": 240, "pattern": "\\S",
@@ -114,6 +129,10 @@
         }
       },
       "allOf": [
+        {
+          "if": { "properties": { "root": { "$ref": "#/$defs/toolRoot" } } },
+          "then": { "properties": { "mode": { "const": "inventory" } } }
+        },
         {
           "if": { "properties": { "mode": { "const": "candidate" } } },
           "then": { "required": ["risk"] },

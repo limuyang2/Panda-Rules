@@ -1,6 +1,8 @@
 # Panda-Rules
 
-Panda 的独立规则源。当前提供 macOS 只读统计清单，版本 2 在内置修订 1 上明确了安装包类型，匹配范围保持一致。本仓库只维护规则，编译器、客户端能力和签名工具由相邻的 Panda 工程提供。
+Panda 的独立规则源。当前 macOS 清单使用协议 v2、引擎能力 2，修订号为 4。匹配范围与 Panda 内置修订 3 一致，安装包说明显式列出扩展名。本仓库只维护规则，编译器、客户端能力和签名工具由相邻的 Panda 工程提供。
+
+[工具缓存规则](darwin/tools.yaml)在「开发空间 → 检查工具缓存」中统计 Homebrew、npm、CocoaPods、Android Studio 和 JetBrains IDE。客户端限定默认目录、文件名和版本格式，只展示汇总。五个根和对应保护只允许 macOS 引擎能力 2，规则无法开启文件操作。
 
 ## 验证与构建
 
@@ -11,7 +13,7 @@ go -C ../Panda run ./cmd/pandarules -for-app darwin -check ../Panda-Rules/darwin
 go -C ../Panda run ./cmd/pandarules -for-app darwin -out ../Panda-Rules/build ../Panda-Rules/darwin.yaml
 ```
 
-[清单](darwin.yaml) 显式列出 [共享规则](common/cache.yaml) 和 [macOS 规则](darwin/inventory.yaml)。更改内容时递增 revision，保持已有规则 ID 稳定。随附的 [Schema](schema/catalog.schema.json) 用于编辑器提示，校验以兼容版本 Panda 的编译器为准。
+[清单](darwin.yaml) 显式列出[共享规则](common/cache.yaml)、[macOS 首页规则](darwin/inventory.yaml)和[工具缓存规则](darwin/tools.yaml)。更改内容时递增 revision，保持已有规则 ID 稳定。随附的 [Schema](schema/catalog.schema.json) 用于编辑器提示，校验以兼容版本 Panda 的编译器为准。
 
 ## 签名
 
