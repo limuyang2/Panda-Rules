@@ -1,6 +1,11 @@
-# 仅在开发空间主动检查。规则只能缩小客户端允许的范围。
+# 首次进入开发空间时检查。规则只能缩小客户端允许的范围。
 rules:
   homebrew.downloads:
+    category: "toolCache"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "Homebrew"
     name: Homebrew 下载缓存
     description: 仅识别符合 Homebrew 命名格式的下载文件，跳过未完成的下载。
     mode: inventory
@@ -10,6 +15,13 @@ rules:
     match: {}
 
   npm.packages:
+    category: "dependency"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "npm"
+    children: ["content-v2", "index-v5"]
+    processes: ["npm", "npx"]
     name: npm 包缓存
     description: 识别包内容和索引（content-v2、index-v5），不含临时文件、配置和 npx 环境。
     mode: inventory
@@ -20,6 +32,12 @@ rules:
     exclude: [[tmp]]
 
   cocoapods.sources:
+    category: "dependency"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "CocoaPods"
+    processes: ["pod"]
     name: CocoaPods 下载缓存
     description: 仅识别 Release 和 External 缓存，不含项目中的 Pods 或本地仓库。
     mode: inventory
@@ -29,6 +47,11 @@ rules:
     match: {}
 
   android-studio.index:
+    category: "index"
+    action: "review"
+    effect: "rebuild"
+    permission: "tools"
+    owner: "Android Studio"
     name: Android Studio 索引
     description: 按版本识别 index 目录，跳过本地历史、插件和其他数据。
     mode: inventory
@@ -38,6 +61,11 @@ rules:
     match: {}
 
   jetbrains.index:
+    category: "index"
+    action: "review"
+    effect: "rebuild"
+    permission: "tools"
+    owner: "JetBrains IDE"
     name: JetBrains IDE 索引
     description: 按产品和版本识别 index 目录，跳过本地历史、插件和其他数据。
     mode: inventory
@@ -47,6 +75,11 @@ rules:
     match: {}
 
   go.build:
+    category: "buildCache"
+    action: "review"
+    effect: "rebuild"
+    permission: "tools"
+    owner: "Go"
     name: Go 构建缓存
     description: 按分片识别默认 go-build 中的动作记录和输出文件，跳过模糊测试语料及其他目录。
     mode: inventory
@@ -56,6 +89,12 @@ rules:
     match: {}
 
   pip.cache:
+    category: "toolCache"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "pip"
+    children: ["http", "http-v2", "wheels", "selfcheck"]
     name: pip 包缓存
     description: 识别 Python pip 的 HTTP 与 wheel 缓存目录。
     mode: inventory
@@ -65,6 +104,11 @@ rules:
     match: {}
 
   uv.cache:
+    category: "toolCache"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "uv"
     name: uv 包缓存
     description: 识别 uv 在 ~/.cache/uv 中的版本化包与 wheel 缓存目录。
     mode: inventory
@@ -74,6 +118,12 @@ rules:
     match: {}
 
   pnpm.store:
+    category: "dependency"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "pnpm"
+    processes: ["pnpm", "pnpx"]
     name: pnpm 包存储缓存
     description: 识别 ~/Library/pnpm/store 中的版本化内容寻址包存储。
     mode: inventory
@@ -83,6 +133,12 @@ rules:
     match: {}
 
   yarn.cache:
+    category: "toolCache"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "Yarn"
+    processes: ["yarn", "yarnpkg"]
     name: Yarn 包缓存
     description: 识别 ~/Library/Caches/Yarn 中的版本化依赖缓存。
     mode: inventory
@@ -92,6 +148,11 @@ rules:
     match: {}
 
   bun.cache:
+    category: "toolCache"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "Bun"
     name: Bun 包缓存
     description: 识别 ~/.bun/install/cache 中的依赖安装缓存。
     mode: inventory
@@ -101,6 +162,11 @@ rules:
     match: {}
 
   cargo.registry:
+    category: "dependency"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "Cargo"
     name: Cargo Crate 缓存
     description: 识别 ~/.cargo/registry/cache 中的已下载 crate 归档。
     mode: inventory
@@ -110,8 +176,15 @@ rules:
     match: {}
 
   maven.repository:
+    category: "dependency"
+    action: "protect"
+    effect: "unknown"
+    permission: "tools"
+    owner: "Maven"
+    reason: "本地仓库可能包含未发布的构件，无法保证重新下载。"
+    source: "Mole v1.78.0 dev.sh:3832-3841"
     name: Maven 本地仓库缓存
-    description: 识别 ~/.m2/repository 中的本地依赖缓存，移走后重新构建时需联网下载。
+    description: 仅统计 Maven 本地仓库，保留私有依赖和本地发布的构件。
     mode: inventory
     root: mavenCache
     under: []
@@ -119,6 +192,12 @@ rules:
     match: {}
 
   swiftpm.cache:
+    category: "dependency"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "SwiftPM"
+    children: ["repositories", "manifests", "Artifacts", "cache"]
     name: SwiftPM 包缓存
     description: 识别 ~/Library/Caches/org.swift.swiftpm 中的仓库与清单缓存。
     mode: inventory
@@ -128,6 +207,12 @@ rules:
     match: {}
 
   pub.cache:
+    category: "dependency"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "Dart / Flutter Pub"
+    children: ["hosted", "hosted-hashes", "git"]
     name: Dart / Flutter Pub 缓存
     description: 识别 ~/.pub-cache 中的 hosted 与 git 缓存，保留全局可执行工具。
     mode: inventory
@@ -137,6 +222,12 @@ rules:
     match: {}
 
   xcode.cache:
+    category: "buildCache"
+    action: "review"
+    effect: "rebuild"
+    permission: "tools"
+    owner: "Xcode"
+    children: ["downloads", "CompilationCache.noindex", "SDKStatCaches.noindex", "fsCachedData", "WebKit"]
     name: Xcode 编译与下载缓存
     description: 识别 ~/Library/Caches/com.apple.dt.Xcode 中的编译、SDK 与下载缓存。
     mode: inventory
@@ -146,6 +237,12 @@ rules:
     match: {}
 
   simulator.dyld:
+    category: "toolCache"
+    action: "review"
+    effect: "rebuild"
+    permission: "tools"
+    owner: "iOS 模拟器"
+    children: ["dyld"]
     name: iOS 模拟器 dyld 缓存
     description: 识别 ~/Library/Developer/CoreSimulator/Caches/dyld 中的共享缓存。
     mode: inventory
@@ -155,6 +252,11 @@ rules:
     match: {}
 
   android.cache:
+    category: "toolCache"
+    action: "review"
+    effect: "rebuild"
+    permission: "tools"
+    owner: "Android SDK"
     name: Android SDK 缓存
     description: 识别 ~/.android/cache 中的模拟器与工具缓存。
     mode: inventory
@@ -164,6 +266,12 @@ rules:
     match: {}
 
   docker.buildx:
+    category: "buildCache"
+    action: "review"
+    effect: "rebuild"
+    permission: "tools"
+    owner: "Docker Buildx"
+    processes: ["docker-buildx"]
     name: Docker Buildx 缓存
     description: 识别 ~/.docker/buildx/cache 中的镜像构建缓存。
     mode: inventory
@@ -173,6 +281,12 @@ rules:
     match: {}
 
   playwright.browsers:
+    category: "runtime"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "Playwright"
+    processes: ["playwright"]
     name: Playwright 浏览器缓存
     description: 识别 ~/Library/Caches/ms-playwright 中下载的无头浏览器运行时。
     mode: inventory
@@ -182,6 +296,12 @@ rules:
     match: {}
 
   typescript.typings:
+    category: "toolCache"
+    action: "review"
+    effect: "rebuild"
+    permission: "tools"
+    owner: "TypeScript"
+    processes: ["tsserver"]
     name: TypeScript 类型缓存
     description: 识别 ~/Library/Caches/typescript 中按版本存放的类型定义缓存。
     mode: inventory
@@ -191,10 +311,106 @@ rules:
     match: {}
 
   electron.cache:
+    category: "runtime"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "Electron"
     name: Electron 二进制缓存
     description: 识别 ~/Library/Caches/electron 中下载的 Electron 运行时归档。
     mode: inventory
     root: electronCache
     under: []
+    recursive: true
+    match: {}
+
+  tool.dart-analysis:
+    name: "Dart 缓存"
+    description: "分析服务器会重新建立索引，首次分析可能变慢。"
+    category: "index"
+    action: "review"
+    owner: "Dart"
+    effect: "rebuild"
+    permission: "tools"
+    root: "tool.dart-analysis"
+    base: "dart"
+    location: ["analysis-driver"]
+    processes: ["dart", "dartaotruntime"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:5300-5322"
+    mode: "inventory"
+    recursive: true
+    match: {}
+
+  tool.nuget-http:
+    name: "NuGet HTTP 缓存"
+    description: "仅检查 HTTP 下载缓存，保留凭据插件和已安装包。"
+    category: "toolCache"
+    action: "review"
+    owner: "NuGet HTTP"
+    effect: "download"
+    permission: "tools"
+    root: "tool.nuget-http"
+    base: "nuget"
+    location: ["http-cache"]
+    processes: ["dotnet", "msbuild", "mono"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:5357-5373"
+    mode: "inventory"
+    recursive: true
+    match: {}
+
+  tool.nuget-v3:
+    name: "NuGet v3 缓存"
+    description: "旧版 HTTP 下载缓存，离线还原可能受影响。"
+    category: "toolCache"
+    action: "review"
+    owner: "NuGet v3"
+    effect: "download"
+    permission: "tools"
+    root: "tool.nuget-v3"
+    base: "nuget"
+    location: ["v3-cache"]
+    processes: ["dotnet", "msbuild", "mono"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:5357-5373"
+    mode: "inventory"
+    recursive: true
+    match: {}
+
+  tool.corepack:
+    name: "Corepack 缓存"
+    description: "包管理器版本缓存，缺失时可能需要联网安装。"
+    category: "toolCache"
+    action: "review"
+    owner: "Corepack"
+    effect: "download"
+    permission: "tools"
+    root: "tool.corepack"
+    base: "userCache"
+    location: ["node", "corepack"]
+    children: ["v1"]
+    processes: ["corepack", "pnpm", "yarn"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:195-213"
+    mode: "inventory"
+    recursive: true
+    match: {}
+
+  tool.gh:
+    name: "GitHub CLI 缓存"
+    description: "只检查默认 HTTP 缓存，不包括认证和用户配置。"
+    category: "toolCache"
+    action: "review"
+    owner: "GitHub CLI"
+    effect: "download"
+    permission: "tools"
+    root: "tool.gh"
+    base: "userCache"
+    location: ["gh"]
+    processes: ["gh"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:309-352"
+    mode: "inventory"
     recursive: true
     match: {}

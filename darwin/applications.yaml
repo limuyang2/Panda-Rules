@@ -2,8 +2,14 @@
 rules:
   # 浏览器（Library/Caches）
   browser.chrome:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromium"
     name: Chrome 网页与代码缓存
-    description: Google Chrome 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    description: 网页缓存和代码缓存，下次访问时可能需要重新下载。
     mode: inventory
     smart: true
     appCache: com.google.Chrome
@@ -13,6 +19,12 @@ rules:
     match: {}
 
   browser.chrome.support:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromiumSupport"
     name: Chrome 着色器与 GPU 缓存
     description: Google Chrome 在 Application Support 中的 GPU、Dawn 与着色器缓存。
     mode: inventory
@@ -24,6 +36,12 @@ rules:
     match: {}
 
   browser.chromium:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromium"
     name: Chromium 网页与代码缓存
     description: Chromium 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     mode: inventory
@@ -35,6 +53,12 @@ rules:
     match: {}
 
   browser.edge:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromium"
     name: Edge 网页与代码缓存
     description: Microsoft Edge 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     mode: inventory
@@ -46,6 +70,12 @@ rules:
     match: {}
 
   browser.edge.support:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromiumSupport"
     name: Edge 着色器与 GPU 缓存
     description: Microsoft Edge 在 Application Support 中的 GPU、Dawn 与着色器缓存。
     mode: inventory
@@ -57,6 +87,12 @@ rules:
     match: {}
 
   browser.brave:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromium"
     name: Brave 网页与代码缓存
     description: Brave 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     mode: inventory
@@ -68,6 +104,12 @@ rules:
     match: {}
 
   browser.brave.support:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromiumSupport"
     name: Brave 着色器与 GPU 缓存
     description: Brave 在 Application Support 中的 GPU、Dawn 与着色器缓存。
     mode: inventory
@@ -79,6 +121,12 @@ rules:
     match: {}
 
   browser.arc:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromium"
     name: Arc 网页与代码缓存
     description: Arc 浏览器的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     mode: inventory
@@ -90,6 +138,12 @@ rules:
     match: {}
 
   browser.arc.support:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromiumSupport"
     name: Arc 着色器与 GPU 缓存
     description: Arc 浏览器在 Application Support 中的 GPU、Dawn 与着色器缓存。
     mode: inventory
@@ -101,6 +155,12 @@ rules:
     match: {}
 
   browser.dia:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromium"
     name: Dia 网页与代码缓存
     description: Dia 浏览器的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     mode: inventory
@@ -112,6 +172,12 @@ rules:
     match: {}
 
   browser.dia.support:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromiumSupport"
     name: Dia 着色器与 GPU 缓存
     description: Dia 浏览器在 Application Support 中的 GPU、Dawn 与着色器缓存。
     mode: inventory
@@ -123,6 +189,12 @@ rules:
     match: {}
 
   browser.vivaldi:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromium"
     name: Vivaldi 网页与代码缓存
     description: Vivaldi 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     mode: inventory
@@ -134,6 +206,12 @@ rules:
     match: {}
 
   browser.vivaldi.support:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromiumSupport"
     name: Vivaldi 着色器与 GPU 缓存
     description: Vivaldi 在 Application Support 中的 GPU、Dawn 与着色器缓存。
     mode: inventory
@@ -145,6 +223,12 @@ rules:
     match: {}
 
   browser.opera:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "chromium"
     name: Opera 网页与代码缓存
     description: Opera 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     mode: inventory
@@ -156,6 +240,12 @@ rules:
     match: {}
 
   browser.firefox:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "firefox"
     name: Firefox 网页缓存
     description: Firefox 各配置文件下的 cache2 HTTP 磁盘缓存。
     mode: inventory
@@ -167,6 +257,12 @@ rules:
     match: {}
 
   browser.zen:
+    category: "browser"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "browsers"
+    layout: "firefox"
     name: Zen 浏览器缓存
     description: Zen 浏览器各配置文件下的 cache2 HTTP 磁盘缓存。
     mode: inventory
@@ -179,8 +275,14 @@ rules:
 
   # 代码编辑器
   editor.vscode:
-    name: VS Code 缓存与会话日志
-    description: VS Code 的网页、V8 字节码、GPU、扩展下载包缓存及会话日志。
+    category: "editor"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "editors"
+    layout: "editor"
+    name: VS Code 缓存
+    description: 编辑器缓存。保留设置、工作区和会话日志。移走后可能需要重建代码缓存或重新下载扩展。
     mode: inventory
     smart: true
     appCache: com.microsoft.VSCode
@@ -190,8 +292,14 @@ rules:
     match: {}
 
   editor.cursor:
-    name: Cursor 缓存与会话日志
-    description: Cursor 的网页、V8 字节码、GPU、扩展下载包缓存及会话日志。
+    category: "editor"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "editors"
+    layout: "editor"
+    name: Cursor 缓存
+    description: 编辑器缓存。保留设置、工作区和会话日志。移走后可能需要重建代码缓存或重新下载扩展。
     mode: inventory
     smart: true
     appCache: com.todesktop.230313mzl4w4u92
@@ -201,8 +309,14 @@ rules:
     match: {}
 
   editor.windsurf:
-    name: Windsurf 缓存与会话日志
-    description: Windsurf 的网页、V8 字节码、GPU、扩展下载包缓存及会话日志。
+    category: "editor"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "editors"
+    layout: "editor"
+    name: Windsurf 缓存
+    description: 编辑器缓存。保留设置、工作区和会话日志。移走后可能需要重建代码缓存或重新下载扩展。
     mode: inventory
     smart: true
     appCache: com.exafunction.windsurf
@@ -212,6 +326,12 @@ rules:
     match: {}
 
   editor.zed:
+    category: "editor"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "editors"
+    layout: "zed"
     name: Zed 编辑器缓存
     description: Zed 的网络缓存、语言服务缓存与自动更新缓存，保留编辑器数据库。
     mode: inventory
@@ -223,6 +343,12 @@ rules:
     match: {}
 
   editor.sublime:
+    category: "editor"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "editors"
+    layout: "sublime"
     name: Sublime Text 缓存
     description: Sublime Text 4 的语法编译缓存与项目符号索引缓存。
     mode: inventory
@@ -235,6 +361,12 @@ rules:
 
   # AI 桌面应用
   ai.chatgpt:
+    category: "ai"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "editors"
+    layout: "url"
     name: ChatGPT 网络缓存
     description: ChatGPT 桌面端的 URLCache 网络缓存。
     mode: inventory
@@ -246,6 +378,12 @@ rules:
     match: {}
 
   ai.claude.cache:
+    category: "ai"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "editors"
+    layout: "url"
     name: Claude 网络缓存
     description: Claude 桌面端的 URLCache 网络缓存。
     mode: inventory
@@ -257,6 +395,12 @@ rules:
     match: {}
 
   ai.claude.support:
+    category: "ai"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "editors"
+    layout: "electron"
     name: Claude 渲染与代码缓存
     description: Claude 桌面端的 Electron 网页、代码与 GPU 缓存。
     mode: inventory
@@ -268,6 +412,12 @@ rules:
     match: {}
 
   ai.lmstudio:
+    category: "ai"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "editors"
+    layout: "url"
     name: LM Studio 网络缓存
     description: LM Studio 的系统网络缓存，保留本地模型与对话记录。
     mode: inventory
@@ -280,8 +430,14 @@ rules:
 
   # 媒体、设计与协作应用
   iina.thumbnails:
+    category: "thumbnail"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "apps"
+    layout: "iina"
     name: IINA 预览缓存
-    description: 播放进度条的视频预览缩略图。
+    description: 缩略图缓存，下次预览时会重新生成。
     mode: inventory
     smart: true
     appCache: com.colliderli.iina
@@ -291,6 +447,12 @@ rules:
     match: {}
 
   app.figma:
+    category: "appCache"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "apps"
+    layout: "figma"
     name: Figma 桌面缓存
     description: Figma 的网页、代码与 GPU 缓存，保留账户与本地设置。
     mode: inventory
@@ -302,6 +464,12 @@ rules:
     match: {}
 
   app.notion:
+    category: "appCache"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "apps"
+    layout: "partition"
     name: Notion 网页与分区缓存
     description: Notion 桌面端的网页、代码与 GPU 缓存，保留登录状态。
     mode: inventory
@@ -313,6 +481,12 @@ rules:
     match: {}
 
   app.obsidian:
+    category: "appCache"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "apps"
+    layout: "electron"
     name: Obsidian 渲染缓存
     description: Obsidian 桌面端的网页、代码与 GPU 缓存，不涉及笔记库。
     mode: inventory
@@ -324,6 +498,12 @@ rules:
     match: {}
 
   app.discord:
+    category: "appCache"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "apps"
+    layout: "electron"
     name: Discord 渲染缓存
     description: Discord 的网页、代码与 GPU 缓存，保留账户与聊天记录。
     mode: inventory
@@ -335,6 +515,12 @@ rules:
     match: {}
 
   app.slack:
+    category: "appCache"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "apps"
+    layout: "electron"
     name: Slack 渲染缓存
     description: Slack 的网页、代码与 GPU 缓存，保留工作区配置。
     mode: inventory
@@ -346,6 +532,12 @@ rules:
     match: {}
 
   app.postman:
+    category: "appCache"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "apps"
+    layout: "partition"
     name: Postman 渲染缓存
     description: Postman 桌面端的网页、代码与 GPU 缓存，保留接口集合。
     mode: inventory
@@ -357,6 +549,12 @@ rules:
     match: {}
 
   app.lark:
+    category: "appCache"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "apps"
+    layout: "lark"
     name: 飞书缓存
     description: 飞书 / Lark 桌面端的磁盘网页、代码与 GPU 缓存。
     mode: inventory
@@ -368,6 +566,12 @@ rules:
     match: {}
 
   app.spotify:
+    category: "media"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "apps"
+    layout: "spotify"
     name: Spotify 音频流缓存
     description: Spotify 在本地缓存的流媒体分片文件。
     mode: inventory
@@ -379,6 +583,12 @@ rules:
     match: {}
 
   app.netease-music:
+    category: "appCache"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "apps"
+    layout: "url"
     name: 网易云音乐网络缓存
     description: 网易云音乐的系统网络与 WebKit 缓存。
     mode: inventory
@@ -390,6 +600,12 @@ rules:
     match: {}
 
   app.qq-music:
+    category: "appCache"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "apps"
+    layout: "url"
     name: QQ 音乐网络缓存
     description: QQ 音乐桌面端的系统网络与 WebKit 缓存。
     mode: inventory
@@ -401,6 +617,12 @@ rules:
     match: {}
 
   app.telegram:
+    category: "appCache"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "apps"
+    layout: "url"
     name: Telegram 网络缓存
     description: Telegram 的系统 URLCache 网络缓存，保留聊天媒体与消息。
     mode: inventory
@@ -412,6 +634,12 @@ rules:
     match: {}
 
   app.zoom:
+    category: "appCache"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "apps"
+    layout: "url"
     name: Zoom 网络缓存
     description: Zoom 的系统网络与 WebKit 缓存。
     mode: inventory
@@ -423,6 +651,12 @@ rules:
     match: {}
 
   app.tencent-meeting:
+    category: "appCache"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "apps"
+    layout: "url"
     name: 腾讯会议网络缓存
     description: 腾讯会议的系统网络与 WebKit 缓存。
     mode: inventory
@@ -434,6 +668,12 @@ rules:
     match: {}
 
   app.qq:
+    category: "appCache"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "apps"
+    layout: "url"
     name: QQ 网络缓存
     description: QQ 桌面端的系统网络与 WebKit 缓存，保留聊天记录。
     mode: inventory
@@ -445,6 +685,12 @@ rules:
     match: {}
 
   app.sketch:
+    category: "appCache"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "apps"
+    layout: "url"
     name: Sketch 网络缓存
     description: Sketch 的系统网络与 WebKit 缓存。
     mode: inventory
@@ -456,6 +702,12 @@ rules:
     match: {}
 
   app.blender:
+    category: "appCache"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "apps"
+    layout: "url"
     name: Blender 网络缓存
     description: Blender 的系统网络缓存。
     mode: inventory
@@ -467,6 +719,12 @@ rules:
     match: {}
 
   app.davinci-resolve:
+    category: "appCache"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "apps"
+    layout: "url"
     name: DaVinci Resolve 网络缓存
     description: DaVinci Resolve 的系统网络缓存，保留工程与素材。
     mode: inventory
@@ -474,5 +732,110 @@ rules:
     appCache: com.blackmagic-design.DaVinciResolve
     root: caches
     under: [com.blackmagic-design.DaVinciResolve]
+    recursive: true
+    match: {}
+
+  logs.vscode:
+    name: "Code 旧会话日志"
+    description: "仅检查超过 30 天的会话日志。移走后旧问题可能无法追溯。"
+    category: "log"
+    action: "smart"
+    section: "logs"
+    permission: "logs"
+    layout: "editorLogs"
+    effect: "diagnostics"
+    root: "appSupport"
+    appCache: "com.microsoft.VSCode"
+    smart: true
+    under: ["Code"]
+    match: {"extensions": [".log"], "olderThanDays": 30}
+    mode: "inventory"
+    recursive: true
+
+  logs.cursor:
+    name: "Cursor 旧会话日志"
+    description: "仅检查超过 30 天的会话日志。移走后旧问题可能无法追溯。"
+    category: "log"
+    action: "smart"
+    section: "logs"
+    permission: "logs"
+    layout: "editorLogs"
+    effect: "diagnostics"
+    root: "appSupport"
+    appCache: "com.todesktop.230313mzl4w4u92"
+    smart: true
+    under: ["Cursor"]
+    match: {"extensions": [".log"], "olderThanDays": 30}
+    mode: "inventory"
+    recursive: true
+
+  logs.windsurf:
+    name: "Windsurf 旧会话日志"
+    description: "仅检查超过 30 天的会话日志。移走后旧问题可能无法追溯。"
+    category: "log"
+    action: "smart"
+    section: "logs"
+    permission: "logs"
+    layout: "editorLogs"
+    effect: "diagnostics"
+    root: "appSupport"
+    appCache: "com.exafunction.windsurf"
+    smart: true
+    under: ["Windsurf"]
+    match: {"extensions": [".log"], "olderThanDays": 30}
+    mode: "inventory"
+    recursive: true
+
+  ai.codex:
+    name: "Codex 网页预览缓存"
+    description: "仅检查预览分区的网页与代码缓存，保留会话、登录态和本地数据库。"
+    category: "ai"
+    action: "smart"
+    section: "editors"
+    permission: "apps"
+    layout: "codex"
+    effect: "download"
+    root: "caches"
+    appCache: "com.openai.codex"
+    smart: true
+    under: ["Codex"]
+    source: "Mole v1.78.0 dev.sh:5647-5708"
+    mode: "inventory"
+    recursive: true
+    match: {}
+
+  ai.t3code:
+    name: "T3 Code 网页预览缓存"
+    description: "仅检查预览分区的网页与代码缓存，保留会话、登录态和本地数据库。"
+    category: "ai"
+    action: "smart"
+    section: "editors"
+    permission: "apps"
+    layout: "t3Preview"
+    effect: "download"
+    root: "appSupport"
+    appCache: "com.t3tools.t3code"
+    smart: true
+    under: ["t3code-v2"]
+    source: "Mole v1.78.0 dev.sh:6977-7024"
+    mode: "inventory"
+    recursive: true
+    match: {}
+
+  ai.t3code-alpha:
+    name: "T3 Code Alpha 网页预览缓存"
+    description: "仅检查预览分区的网页与代码缓存，保留会话、登录态和本地数据库。"
+    category: "ai"
+    action: "smart"
+    section: "editors"
+    permission: "apps"
+    layout: "t3Preview"
+    effect: "download"
+    root: "appSupport"
+    appCache: "com.t3tools.t3code"
+    smart: true
+    under: ["T3 Code (Alpha)"]
+    source: "Mole v1.78.0 dev.sh:6977-7024"
+    mode: "inventory"
     recursive: true
     match: {}

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Panda 规则包 v2（设计草案）",
+  "title": "Panda 规则包 v2（引擎 1–7）",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "revision", "platform", "minEngine", "rules", "protect"],
@@ -9,6 +9,7 @@
     "revision": { "$ref": "#/$defs/positive" },
     "platform": { "enum": ["darwin", "windows", "linux"] },
     "minEngine": { "$ref": "#/$defs/positive" },
+    "policy": { "$ref": "#/$defs/policy" },
     "rules": {
       "type": "object",
       "minProperties": 1,
@@ -34,6 +35,61 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "minEngine": {
+            "minimum": 7
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "policy"
+        ],
+        "properties": {
+          "platform": {
+            "const": "darwin"
+          },
+          "rules": {
+            "additionalProperties": {
+              "required": [
+                "category",
+                "action",
+                "effect",
+                "permission"
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "policy": false,
+          "protect": { "items": { "properties": { "root": { "not": { "pattern": "^tool[.]" } } } } },
+          "rules": {
+            "additionalProperties": {
+              "properties": {
+                "root": { "not": { "pattern": "^tool[.]" } },
+                "category": false,
+                "action": false,
+                "effect": false,
+                "permission": false,
+                "reason": false,
+                "section": false,
+                "owner": false,
+                "layout": false,
+                "base": false,
+                "location": false,
+                "source": false,
+                "processes": false,
+                "children": false
+              }
+            }
+          }
+        }
+      }
+    },
     {
       "if": { "properties": { "minEngine": { "maximum": 4 } } },
       "then": { "properties": { "rules": { "additionalProperties": { "not": { "required": ["appCache"] } } } } }
@@ -135,6 +191,424 @@
     }
   ],
   "$defs": {
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sections",
+        "permissions",
+        "workspaces",
+        "maxDepth",
+        "skip",
+        "projects",
+        "associations",
+        "vendors",
+        "analysis"
+      ],
+      "properties": {
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "description"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9.-]{0,95}$",
+                "not": {
+                  "pattern": "[^a-z0-9.-]"
+                }
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "description": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "permissions": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 96,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9.-]"
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "workspaces": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "maxDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "skip": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "projects": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "description",
+              "action",
+              "category",
+              "effect",
+              "permission",
+              "layout"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9.-]{0,95}$",
+                "not": {
+                  "pattern": "[^a-z0-9.-]"
+                }
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "description": {
+                "$ref": "#/$defs/text"
+              },
+              "action": {
+                "enum": [
+                  "review",
+                  "inspect",
+                  "protect"
+                ]
+              },
+              "permission": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9.-]{0,95}$",
+                "not": {
+                  "pattern": "[^a-z0-9.-]"
+                }
+              },
+              "reason": {
+                "$ref": "#/$defs/text"
+              },
+              "category": {
+                "enum": [
+                  "projectOutput",
+                  "projectDependency",
+                  "buildCache",
+                  "index",
+                  "temporary"
+                ]
+              },
+              "effect": {
+                "enum": [
+                  "rebuild",
+                  "download",
+                  "reinstall",
+                  "diagnostics",
+                  "unknown",
+                  "settings",
+                  "session",
+                  "none"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "artifact",
+                  "gradle",
+                  "gradleCache",
+                  "xcode"
+                ]
+              },
+              "source": {
+                "$ref": "#/$defs/text"
+              },
+              "markers": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 128,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/segment"
+                }
+              },
+              "outputs": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 128,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/segment"
+                }
+              },
+              "processes": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 24,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9._+-]{1,96}$",
+                  "not": {
+                    "pattern": "[^a-zA-Z0-9._+-]"
+                  }
+                }
+              },
+              "extensions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 64,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$",
+                  "not": {
+                    "pattern": "[^a-z0-9._-]"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "associations": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 96,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "description",
+              "action",
+              "permission",
+              "root",
+              "selector",
+              "category"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9.-]{0,95}$",
+                "not": {
+                  "pattern": "[^a-z0-9.-]"
+                }
+              },
+              "description": {
+                "$ref": "#/$defs/text"
+              },
+              "action": {
+                "enum": [
+                  "review",
+                  "inspect",
+                  "protect"
+                ]
+              },
+              "permission": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9.-]{0,95}$",
+                "not": {
+                  "pattern": "[^a-z0-9.-]"
+                }
+              },
+              "reason": {
+                "$ref": "#/$defs/text"
+              },
+              "root": {
+                "enum": [
+                  "application",
+                  "caches",
+                  "support",
+                  "logs",
+                  "preferences",
+                  "savedState",
+                  "http",
+                  "webkit",
+                  "containers"
+                ]
+              },
+              "selector": {
+                "enum": [
+                  "bundle",
+                  "name",
+                  "vendor"
+                ]
+              },
+              "category": {
+                "enum": [
+                  "application",
+                  "appCache",
+                  "log",
+                  "appData",
+                  "session",
+                  "preferences",
+                  "container"
+                ]
+              },
+              "suffix": {
+                "enum": [
+                  ".ShipIt",
+                  ".plist",
+                  ".savedState",
+                  ".binarycookies"
+                ]
+              },
+              "orphan": {
+                "type": "boolean"
+              },
+              "preselect": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "vendors": {
+          "type": "object",
+          "maxProperties": 1024,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+            "maxLength": 255
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "caches": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/path"
+                }
+              },
+              "logs": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/path"
+                }
+              },
+              "support": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/path"
+                }
+              },
+              "versioned": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "description",
+            "permission",
+            "protectNames",
+            "protectExtensions",
+            "installers"
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "review",
+                "inspect"
+              ]
+            },
+            "description": {
+              "$ref": "#/$defs/text"
+            },
+            "permission": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9.-]{0,95}$",
+              "not": {
+                "pattern": "[^a-z0-9.-]"
+              }
+            },
+            "exclude": { "type":"array", "maxItems":128, "uniqueItems":true, "items":{"$ref":"#/$defs/path"} },
+            "protectNames": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 128,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/segment"
+              }
+            },
+            "protectExtensions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$",
+                "not": {
+                  "pattern": "[^a-z0-9._-]"
+                }
+              }
+            },
+            "installers": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$",
+                "not": {
+                  "pattern": "[^a-z0-9._-]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "positive": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
     "toolRootV6": {
       "enum": [
@@ -159,7 +633,8 @@
     "toolRoot": {
       "anyOf": [
         { "enum": ["homebrewCache", "npmCache", "cocoaPodsCache", "androidStudioCache", "jetBrainsCache", "goBuildCache"] },
-        { "$ref": "#/$defs/toolRootV6" }
+        { "$ref": "#/$defs/toolRootV6" },
+        { "type": "string", "pattern": "^tool[.][a-z][a-z0-9-]{1,46}$", "not": { "pattern": "[^a-z0-9.-]" } }
       ]
     },
     "root": {
@@ -210,6 +685,20 @@
         "name": { "$ref": "#/$defs/text", "maxLength": 80 },
         "description": { "$ref": "#/$defs/text" },
         "mode": { "enum": ["inventory", "candidate"] },
+        "category": {"enum": ["appCache", "browser", "editor", "ai", "media", "thumbnail", "temporary", "log", "diagnostic", "installer", "partialDownload", "update", "index", "dependency", "runtime", "toolCache", "buildCache"]},
+        "action": {"enum": ["smart", "review", "inspect", "protect"]},
+        "effect": {"enum": ["rebuild", "download", "reinstall", "diagnostics", "unknown", "settings", "session", "none"]},
+        "permission": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
+        "reason": {"$ref": "#/$defs/text"},
+        "section": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
+        "owner": {"$ref": "#/$defs/text"},
+        "layout": {"enum": ["chromium", "chromiumSupport", "firefox", "electron", "editor", "editorLogs", "partition", "figma", "url", "lark", "sublime", "zed", "spotify", "iina", "codex", "t3Preview"]},
+        "base": {"enum": ["caches", "userCache", "dart", "nuget"]},
+        "location": {"$ref": "#/$defs/path"},
+        "source": {"$ref": "#/$defs/text"},
+        "processes": {"type": "array", "minItems": 1, "maxItems": 24, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-zA-Z0-9._+-]{1,96}$", "not": {"pattern": "[^a-zA-Z0-9._+-]"}}},
+        "children": {"type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true, "items": {"$ref": "#/$defs/segment"}},
+
         "smart": { "type": "boolean" },
         "appCache": { "type": "string", "pattern": "^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$", "maxLength": 255 },
         "risk": { "enum": ["low", "medium", "high"] },

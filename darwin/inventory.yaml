@@ -2,18 +2,28 @@ protect: []
 
 rules:
   logs.old:
+    category: "log"
+    action: "smart"
+    effect: "diagnostics"
+    permission: "logs"
+    section: "logs"
     name: 旧日志
-    description: 检查用户日志目录中超过 30 天的日志与诊断报告文件（.log、.ips、.crash、.diag、.spin、.hang）。
+    description: 移走超过 30 天的应用日志后，可能无法追溯旧故障。
     mode: inventory
     smart: true
     root: logs
     under: []
     recursive: true
     match:
-      extensions: [.log, .ips, .crash, .diag, .spin, .hang]
+      extensions: [.log]
       olderThanDays: 30
 
   cache.thumbnails:
+    category: "thumbnail"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "thumbs"
     name: 过期缩略图
     description: 检查已退出应用的缩略图缓存。
     mode: inventory
@@ -26,6 +36,11 @@ rules:
       olderThanDays: 30
 
   cache.temporary:
+    category: "temporary"
+    action: "smart"
+    effect: "rebuild"
+    permission: "apps"
+    section: "thumbs"
     name: 过期临时缓存
     description: 检查已退出应用的临时缓存文件。
     mode: inventory
@@ -38,6 +53,11 @@ rules:
       olderThanDays: 30
 
   cache.sparkle:
+    category: "update"
+    action: "smart"
+    effect: "download"
+    permission: "apps"
+    section: "updates"
     name: 旧版更新包
     description: 检查已退出应用的 Sparkle 下载缓存，仅核对早于当前安装版本的更新包。
     mode: inventory
@@ -50,11 +70,43 @@ rules:
       olderThanDays: 30
 
   downloads.installers:
-    name: 安装包与未完成下载
-    description: 只检查下载目录第一层的磁盘映像、安装包（.dmg、.pkg）和未完成的浏览器下载（.download、.crdownload、.part）。
+    category: "installer"
+    action: "review"
+    effect: "download"
+    permission: "downloads"
+    name: 安装包
+    description: 仅移走下载目录顶层的 DMG、PKG 安装包，重新安装可能需要联网。
     mode: inventory
     root: downloads
     under: []
     recursive: false
     match:
-      extensions: [.dmg, .pkg, .download, .crdownload, .part]
+      extensions: [.dmg, .pkg]
+
+  diagnostics.old:
+    name: "旧诊断报告"
+    description: "保留最近 30 天的诊断信息，移走旧报告可能影响故障排查。"
+    category: "diagnostic"
+    action: "smart"
+    section: "logs"
+    effect: "diagnostics"
+    permission: "logs"
+    root: "logs"
+    smart: true
+    under: []
+    match: {"extensions": [".ips", ".crash", ".diag", ".spin", ".hang"], "olderThanDays": 30}
+    mode: "inventory"
+    recursive: true
+
+  downloads.partial:
+    name: "未完成下载"
+    description: "未完成的浏览器下载，移走后无法从原进度续传，需要重新下载。"
+    category: "partialDownload"
+    action: "review"
+    effect: "download"
+    permission: "downloads"
+    root: "downloads"
+    recursive: false
+    under: []
+    match: {"extensions": [".download", ".crdownload", ".part"]}
+    mode: "inventory"

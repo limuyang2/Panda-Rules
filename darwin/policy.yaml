@@ -1,0 +1,241 @@
+# 引擎 7 的通用配置。所有路径分段填写，不执行命令或脚本。
+policy:
+  permissions:
+    apps: "需要读取应用清单和对应缓存目录以核对归属。请先退出相关应用。"
+    logs: "需要读取应用日志和诊断目录。无权读取的位置会跳过，可在系统设置中检查访问权限。"
+    downloads: "需要访问下载文件夹。若被拒绝，请在系统设置的“隐私与安全性 → 文件与文件夹”中允许访问下载文件夹。"
+    tools: "清理工具缓存需要本次会话授权和缓存目录写入权限。"
+    projects: "需要读取项目标记、Git 索引和构建目录。仅核对生成内容，不运行项目脚本。"
+    associated: "需要读取应用目录及其关联资源库路径。应用运行中或归属不明确时禁止回收。"
+    analysis: "读取所选位置的目录和文件元数据。无权访问时请检查该文件夹的系统权限。"
+  sections:
+    - {"id": "browsers", "name": "浏览器缓存", "description": "Chrome / Edge / Brave / Arc / Dia / Firefox 等 · 退出后即清理"}
+    - {"id": "editors", "name": "编辑器与 AI 缓存", "description": "VS Code / Cursor / Zed / Codex / T3 Code 等"}
+    - {"id": "apps", "name": "桌面应用缓存", "description": "Figma / Notion / Obsidian / Slack / Discord / 飞书 / 音乐 / IINA 等"}
+    - {"id": "thumbs", "name": "通用缩略图与临时缓存", "description": "其他已退出应用的 30 天前缩略图与临时文件"}
+    - {"id": "updates", "name": "旧版应用更新包", "description": "已低于当前安装版本的 Sparkle 更新包"}
+    - {"id": "logs", "name": "30 天前旧日志", "description": "过期应用日志、编辑器会话日志与崩溃报告"}
+  workspaces: ["code", "codes", "dev", "develop", "development", "developer", "developers", "project", "projects", "workspace", "workspaces", "work", "repositories", "repos", "git", "github", "gitlab", "source", "sources", "src", "androidstudioprojects", "ideaprojects", "pycharmprojects", "webstormprojects", "golandprojects", "rustroverprojects", "clionprojects", "flutterprojects", "xcodeprojects", "开发", "代码", "项目", "www"]
+  skip: ["vendor", "Pods", "node_modules", "target", "build", "dist", "out", "coverage", "venv", "__pycache__", "zig-out"]
+  maxDepth: 6
+  projects:
+    - id: project.node
+      name: "Node.js"
+      layout: "artifact"
+      markers: ["package.json"]
+      outputs: ["node_modules"]
+      category: "projectDependency"
+      action: "review"
+      effect: "reinstall"
+      description: "移走后需重新安装依赖，离线环境可能无法恢复。"
+      permission: "projects"
+    - id: project.web
+      name: "Web 构建"
+      layout: "artifact"
+      markers: ["package.json"]
+      outputs: [".next", ".nuxt", ".output", ".turbo", ".vite", ".parcel-cache", ".svelte-kit", ".astro", ".angular", ".expo", "dist", "coverage"]
+      category: "projectOutput"
+      action: "review"
+      effect: "rebuild"
+      description: "前端构建或框架缓存目录，下次构建或启动开发服务会自动重新生成。"
+      permission: "projects"
+    - id: project.rust
+      name: "Rust"
+      layout: "artifact"
+      markers: ["Cargo.toml"]
+      outputs: ["target"]
+      category: "projectOutput"
+      action: "review"
+      effect: "rebuild"
+      description: "Cargo 编译产物目录，下次运行 cargo build 会重新编译。"
+      permission: "projects"
+    - id: project.maven
+      name: "Maven"
+      layout: "artifact"
+      markers: ["pom.xml"]
+      outputs: ["target"]
+      category: "projectOutput"
+      action: "review"
+      effect: "rebuild"
+      description: "Maven 编译产物目录，下次运行 mvn compile 会重新生成。"
+      permission: "projects"
+    - id: project.python-env
+      name: "Python"
+      layout: "artifact"
+      markers: ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"]
+      outputs: [".venv", "venv"]
+      category: "projectDependency"
+      action: "review"
+      effect: "reinstall"
+      description: "虚拟环境目录，移走后可按依赖文件重新创建。"
+      permission: "projects"
+    - id: project.python-cache
+      name: "Python 缓存"
+      layout: "artifact"
+      markers: ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"]
+      outputs: ["__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".tox", ".nox"]
+      category: "projectOutput"
+      action: "review"
+      effect: "rebuild"
+      description: "Python 字节码或检查工具缓存，下次运行时会自动重建。"
+      permission: "projects"
+    - id: project.swiftpm
+      name: "SwiftPM"
+      layout: "artifact"
+      markers: ["Package.swift"]
+      outputs: [".build"]
+      category: "projectOutput"
+      action: "review"
+      effect: "rebuild"
+      description: "Swift 包编译产物目录，下次运行 swift build 会重新生成。"
+      permission: "projects"
+    - id: project.dart
+      name: "Flutter"
+      layout: "artifact"
+      markers: ["pubspec.yaml"]
+      outputs: [".dart_tool"]
+      category: "projectOutput"
+      action: "review"
+      effect: "rebuild"
+      description: "Dart 工具缓存，下次运行 pub get 会自动重建。"
+      permission: "projects"
+    - id: project.flutter
+      name: "Flutter"
+      layout: "artifact"
+      markers: ["pubspec.yaml"]
+      outputs: ["build"]
+      category: "projectOutput"
+      action: "review"
+      effect: "rebuild"
+      description: "Flutter 构建产物目录，下次构建会自动重新生成。"
+      permission: "projects"
+    - id: project.pods
+      name: "CocoaPods"
+      layout: "artifact"
+      markers: ["Podfile"]
+      outputs: ["Pods"]
+      category: "projectDependency"
+      action: "review"
+      effect: "reinstall"
+      description: "移走后需重新安装 Pods，私有依赖可能需要联网和认证。"
+      permission: "projects"
+    - id: project.zig
+      name: "Zig"
+      layout: "artifact"
+      markers: ["build.zig", "build.zig.zon"]
+      outputs: [".zig-cache", "zig-out"]
+      category: "projectOutput"
+      action: "review"
+      effect: "rebuild"
+      description: "Zig 编译缓存与输出目录，下次运行 zig build 会重新生成。"
+      permission: "projects"
+    - id: project.gradle
+      name: "Gradle"
+      layout: "gradle"
+      category: "projectOutput"
+      action: "review"
+      effect: "rebuild"
+      permission: "projects"
+      description: "下次构建需要重新编译。保留源码、签名材料和依赖。"
+      extensions: [".class", ".dex", ".kotlin_module"]
+    - id: project.xcode
+      name: "Xcode"
+      layout: "xcode"
+      category: "projectOutput"
+      action: "review"
+      effect: "rebuild"
+      permission: "projects"
+      description: "重新构建会生成中间文件。保留归档和模拟器数据。"
+      extensions: [".o", ".pcm", ".swiftmodule", ".swiftdeps"]
+    - id: project.gradlecache
+      name: "Gradle"
+      layout: "gradleCache"
+      category: "buildCache"
+      action: "review"
+      effect: "rebuild"
+      permission: "tools"
+      description: "多个项目共享的缓存，移走后构建可能变慢。保留离线依赖。"
+    - id: project.android-ndk
+      name: "Android NDK"
+      layout: "artifact"
+      markers: ["build.gradle", "build.gradle.kts"]
+      outputs: [".cxx"]
+      category: "projectOutput"
+      action: "review"
+      effect: "rebuild"
+      permission: "projects"
+      description: "Android 原生构建的中间产物，下次构建需要重新生成。"
+      processes: ["ninja", "cmake", "clang", "clang++"]
+      source: "Mole v1.78.0 purge_shared.sh:50"
+    - id: project.terragrunt
+      name: "Terragrunt"
+      layout: "artifact"
+      markers: ["terragrunt.hcl"]
+      outputs: [".terragrunt-cache"]
+      category: "projectDependency"
+      action: "inspect"
+      effect: "unknown"
+      reason: "目录可能保留本地状态，暂时仅统计。"
+      permission: "projects"
+      description: "本地模块和依赖副本。"
+      source: "Mole v1.78.0 purge_shared.sh:31"
+  associations:
+    - {"id": "assoc.bundle", "root": "application", "selector": "bundle", "category": "application", "action": "review", "permission": "associated", "description": "仅移走应用包，保留应用外的个人文件和配置。"}
+    - {"id": "assoc.cache", "root": "caches", "selector": "bundle", "category": "appCache", "action": "review", "permission": "associated", "description": "应用缓存，下次启动时可能重新生成。", "preselect": true, "orphan": true}
+    - {"id": "assoc.shipit", "root": "caches", "selector": "bundle", "category": "appCache", "action": "review", "permission": "associated", "description": "应用自动更新缓存。", "suffix": ".ShipIt", "preselect": true}
+    - {"id": "assoc.http", "root": "http", "selector": "bundle", "category": "session", "action": "review", "permission": "associated", "description": "网络存储，可能需要重新登录。", "orphan": true}
+    - {"id": "assoc.cookies", "root": "http", "selector": "bundle", "category": "session", "action": "protect", "permission": "associated", "description": "登录状态，默认保留。", "reason": "登录状态，默认保留。", "suffix": ".binarycookies"}
+    - {"id": "assoc.webkit", "root": "webkit", "selector": "bundle", "category": "session", "action": "review", "permission": "associated", "description": "网页存储，可能影响离线页面。", "orphan": true}
+    - {"id": "assoc.saved", "root": "savedState", "selector": "bundle", "category": "session", "action": "review", "permission": "associated", "description": "窗口恢复状态。", "suffix": ".savedState", "orphan": true}
+    - {"id": "assoc.logs", "root": "logs", "selector": "bundle", "category": "log", "action": "review", "permission": "associated", "description": "移走日志后可能影响故障排查。", "preselect": true, "orphan": true}
+    - {"id": "assoc.preferences", "root": "preferences", "selector": "bundle", "category": "preferences", "action": "review", "permission": "associated", "description": "移走后会重置应用设置。", "suffix": ".plist", "orphan": true}
+    - {"id": "assoc.support", "root": "support", "selector": "bundle", "category": "appData", "action": "review", "permission": "associated", "description": "应用支持数据，可能包含未同步的本地数据。"}
+    - {"id": "assoc.containers", "root": "containers", "selector": "bundle", "category": "container", "action": "protect", "permission": "associated", "description": "沙盒容器可能包含用户数据，默认保留。", "reason": "沙盒容器可能包含用户数据，默认保留。"}
+    - {"id": "assoc.vendor-caches", "root": "caches", "selector": "vendor", "category": "appCache", "action": "review", "permission": "associated", "description": "按应用归属识别的缓存，下次启动可能需要重新生成。", "preselect": true}
+    - {"id": "assoc.vendor-support", "root": "support", "selector": "vendor", "category": "appData", "action": "review", "permission": "associated", "description": "应用配置和插件数据，移走后可能丢失设置。", "preselect": false}
+    - {"id": "assoc.vendor-logs", "root": "logs", "selector": "vendor", "category": "log", "action": "review", "permission": "associated", "description": "应用运行日志，移走后可能影响故障排查。", "preselect": true}
+    - {"id": "assoc.name-caches", "root": "caches", "selector": "name", "category": "appCache", "action": "review", "permission": "associated", "description": "按应用归属识别的缓存，下次启动可能需要重新生成。", "preselect": true}
+    - {"id": "assoc.name-support", "root": "support", "selector": "name", "category": "appData", "action": "review", "permission": "associated", "description": "应用配置和插件数据，移走后可能丢失设置。", "preselect": false}
+    - {"id": "assoc.name-logs", "root": "logs", "selector": "name", "category": "log", "action": "review", "permission": "associated", "description": "应用运行日志，移走后可能影响故障排查。", "preselect": true}
+  vendors:
+    com.google.android.studio: {"caches": [["Google", "AndroidStudio"]], "support": [["Google", "AndroidStudio"]], "logs": [["Google", "AndroidStudio"]], "versioned": true}
+    com.google.chrome: {"caches": [["Google", "Chrome"]], "support": [["Google", "Chrome"]]}
+    org.chromium.chromium: {"caches": [["Chromium"]], "support": [["Chromium"]]}
+    com.microsoft.edgemac: {"caches": [["Microsoft Edge"]], "support": [["Microsoft Edge"]]}
+    com.brave.browser: {"caches": [["BraveSoftware", "Brave-Browser"]], "support": [["BraveSoftware", "Brave-Browser"]]}
+    company.thebrowser.browser: {"caches": [["Arc"]], "support": [["Arc"]]}
+    company.thebrowser.dia: {"caches": [["Dia"]], "support": [["Dia"]]}
+    com.vivaldi.vivaldi: {"caches": [["Vivaldi"]], "support": [["Vivaldi"]]}
+    org.mozilla.firefox: {"caches": [["Firefox"]], "support": [["Firefox"]]}
+    app.zen-browser.zen: {"caches": [["zen"]], "support": [["zen"]]}
+    com.microsoft.vscode: {"support": [["Code"]], "logs": [["Code"]]}
+    com.todesktop.230313mzl4w4u92: {"support": [["Cursor"]], "logs": [["Cursor"]]}
+    com.exafunction.windsurf: {"support": [["Windsurf"]], "logs": [["Windsurf"]]}
+    dev.zed.zed: {"caches": [["Zed"]], "support": [["Zed"]], "logs": [["Zed"]]}
+    com.figma.desktop: {"support": [["Figma"]]}
+    notion.id: {"support": [["Notion"]]}
+    md.obsidian: {"support": [["obsidian"]]}
+    com.hnc.discord: {"support": [["discord"]]}
+    com.tinyspeck.slackmacgap: {"support": [["Slack"]]}
+    com.postmanlabs.mac: {"support": [["Postman"]]}
+    com.anthropic.claudefordesktop: {"support": [["Claude"]], "logs": [["Claude"]]}
+    com.electron.lark: {"caches": [["LarkShell"]], "support": [["LarkShell"]]}
+    com.jetbrains.goland: {"caches": [["JetBrains", "GoLand"]], "support": [["JetBrains", "GoLand"]], "logs": [["JetBrains", "GoLand"]], "versioned": true}
+    com.jetbrains.intellij: {"caches": [["JetBrains", "IntelliJIdea"]], "support": [["JetBrains", "IntelliJIdea"]], "logs": [["JetBrains", "IntelliJIdea"]], "versioned": true}
+    com.jetbrains.intellij.ce: {"caches": [["JetBrains", "IdeaIC"]], "support": [["JetBrains", "IdeaIC"]], "logs": [["JetBrains", "IdeaIC"]], "versioned": true}
+    com.jetbrains.pycharm: {"caches": [["JetBrains", "PyCharm"]], "support": [["JetBrains", "PyCharm"]], "logs": [["JetBrains", "PyCharm"]], "versioned": true}
+    com.jetbrains.pycharm.ce: {"caches": [["JetBrains", "PyCharmCE"]], "support": [["JetBrains", "PyCharmCE"]], "logs": [["JetBrains", "PyCharmCE"]], "versioned": true}
+    com.jetbrains.webstorm: {"caches": [["JetBrains", "WebStorm"]], "support": [["JetBrains", "WebStorm"]], "logs": [["JetBrains", "WebStorm"]], "versioned": true}
+    com.jetbrains.clion: {"caches": [["JetBrains", "CLion"]], "support": [["JetBrains", "CLion"]], "logs": [["JetBrains", "CLion"]], "versioned": true}
+    com.jetbrains.rustrover: {"caches": [["JetBrains", "RustRover"]], "support": [["JetBrains", "RustRover"]], "logs": [["JetBrains", "RustRover"]], "versioned": true}
+    com.jetbrains.datagrip: {"caches": [["JetBrains", "DataGrip"]], "support": [["JetBrains", "DataGrip"]], "logs": [["JetBrains", "DataGrip"]], "versioned": true}
+    com.jetbrains.rider: {"caches": [["JetBrains", "Rider"]], "support": [["JetBrains", "Rider"]], "logs": [["JetBrains", "Rider"]], "versioned": true}
+    com.jetbrains.phpstorm: {"caches": [["JetBrains", "PhpStorm"]], "support": [["JetBrains", "PhpStorm"]], "logs": [["JetBrains", "PhpStorm"]], "versioned": true}
+    com.jetbrains.rubymine: {"caches": [["JetBrains", "RubyMine"]], "support": [["JetBrains", "RubyMine"]], "logs": [["JetBrains", "RubyMine"]], "versioned": true}
+  analysis:
+    action: "review"
+    permission: "analysis"
+    description: "仅检查选定的磁盘或文件夹，个人文件需要额外确认。"
+    protectNames: [".git", ".hg", ".svn", ".ssh", ".gnupg", ".env", "credentials", "keychains"]
+    protectExtensions: [".keychain", ".keychain-db", ".photoslibrary", ".photolibrary"]
+    installers: [".dmg", ".pkg"]

@@ -1,13 +1,16 @@
 # Panda-Rules
 
-Panda 的独立规则源。当前 macOS 清单使用协议 v2、引擎能力 6，修订号为 8，与 Panda 内置规则包保持一致。本仓库只维护规则与随附 Schema，编译器、客户端能力与签名工具由相邻的 Panda 工程提供。
+Panda 的独立签名规则源。当前 macOS 版本使用协议 v2、引擎级别 7、修订号 9。客户端首次升级到级别 7 后，支持通过签名快照添加同类应用、工具、项目类型和权限提示。生产发布须使用更高的修订号，内置版本相同的快照无需重复安装。
 
 ## 规则组成
 
-- [共享缓存统计](common/cache.yaml)：应用管理中的 `caches` 通用只读统计（自动排除工具缓存子树）。
-- [macOS 通用规则](darwin/inventory.yaml)：智能清理的 30 天前旧日志与诊断报告（`.log`、`.ips`、`.crash`、`.diag`、`.spin`、`.hang`）、通用缩略图与临时缓存、Sparkle 旧版更新包，以及下载目录顶层安装包与未完成浏览器下载（`.dmg`、`.pkg`、`.download`、`.crdownload`、`.part`）。
-- [应用专属缓存规则](darwin/applications.yaml)：覆盖主流浏览器（Chrome、Chromium、Edge、Brave、Arc、Dia、Vivaldi、Opera、Firefox、Zen）、编辑器与 AI 应用（VS Code、Cursor、Windsurf、Zed、Sublime Text、ChatGPT、Claude、LM Studio）及媒体/设计/协作应用（IINA、Figma、Notion、Obsidian、Discord、Slack、Postman、飞书、Spotify、网易云音乐、QQ 音乐、Telegram、Zoom、腾讯会议、QQ、Sketch、Blender、DaVinci Resolve），共 43 条规则。引擎能力 6 起无需等待过期天数，但客户端始终核实唯一安装归属、退出状态和纯缓存子目录布局，保护 Cookies、登录态、配置与聊天记录。
-- [工具缓存规则](darwin/tools.yaml)：覆盖 Homebrew、npm、CocoaPods、Android Studio、JetBrains IDE、Go、pip、uv、pnpm、Yarn、Bun、Cargo、Maven、SwiftPM、Dart/Flutter Pub、Xcode、iOS 模拟器、Android SDK、Docker Buildx、Playwright、TypeScript 与 Electron 共 22 类开发工具缓存。首批 5 类需引擎能力 2，`goBuildCache` 需 3，其余 16 类及 `appSupport` 逻辑根需 6。
+- [策略](darwin/policy.yaml)包含智能清理分组、访问说明、工作区发现、16 条项目规则、17 条应用关联规则、34 个产品目录映射和空间分析保护。
+- [共享基线](common/cache.yaml)只统计应用缓存。[通用规则](darwin/inventory.yaml)分别处理过期日志、诊断报告、缩略图、临时文件、旧版更新包、安装包和未完成下载。
+- [应用规则](darwin/applications.yaml)共 49 条，覆盖 38 个应用标识。编辑器会话日志单独保留至少 30 天。Codex、T3 Code 只扫描可识别的浏览器缓存分区。
+- [工具规则](darwin/tools.yaml)涵盖 27 个范围，新增 Dart 分析索引、NuGet HTTP 与 v3、Corepack 和 GitHub CLI。Maven 本地仓库只统计，保留本地发布的构件。
+- 所有扫描条目必须声明内容类型 `category`、操作上限 `action`、影响 `effect` 和访问说明引用 `permission`。后者必须能在 `policy.permissions` 中找到。保护规则同时标明 `reason`。运行时的文件身份、归属、进程、锁、用户排除、系统权限和最终确认由客户端复查。
+
+新工具复用 `tool.<短名>` 和平台授权的 `base`，用 `location` 指定相对路径，`children` 指定允许的一级子项。推荐先用 `action: inspect` 验收。应用缓存必须指定 `appCache`、`layout` 和 `under`。只允许已支持的布局，禁止绝对路径、脚本、命令和远程授权。字段说明和边界示例见相邻 Panda 工程的 `docs/rules/policy.md`。
 
 ## 验证与构建
 
