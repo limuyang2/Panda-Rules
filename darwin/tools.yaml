@@ -324,3 +324,367 @@ rules:
     mode: "inventory"
     recursive: true
     match: {}
+
+  tool.poetry:
+    name: Poetry 包与构建缓存
+    description: 只检查构建归档和软件源缓存，保留已创建的虚拟环境。离线安装可能需要本地副本。
+    category: dependency
+    action: review
+    effect: download
+    permission: tools
+    owner: "Poetry"
+    root: tool.poetry
+    base: caches
+    location: ["pypoetry"]
+    children: ["artifacts", "cache"]
+    processes: ["poetry", "python", "python3"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:1173-1181"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.pdm:
+    name: PDM 下载与元数据缓存
+    description: 仅检查哈希、HTTP、wheel 和元数据缓存。保留项目依赖与已安装的插件。
+    category: dependency
+    action: review
+    effect: download
+    permission: tools
+    owner: "PDM"
+    root: tool.pdm
+    base: caches
+    location: ["pdm"]
+    children: ["hashes", "http", "wheels", "metadata"]
+    processes: ["pdm", "python", "python3"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:1182-1185"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.ruff:
+    name: Ruff 检查缓存
+    description: 只检查用户级代码检查缓存。下次分析时需要重新建立索引。
+    category: index
+    action: review
+    effect: rebuild
+    permission: tools
+    owner: "Ruff"
+    root: tool.ruff
+    base: userCache
+    location: ["ruff"]
+    processes: ["ruff", "ruff-lsp"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:1187"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.mypy:
+    name: mypy 类型检查缓存
+    description: 类型检查器会在下一次运行时重新生成分析结果。
+    category: index
+    action: review
+    effect: rebuild
+    permission: tools
+    owner: "mypy"
+    root: tool.mypy
+    base: userCache
+    location: ["mypy"]
+    processes: ["mypy", "dmypy", "python", "python3"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:1188"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.pnpm-metadata:
+    name: pnpm 包元数据缓存
+    description: 只检查已知版本的软件源元数据，保留 dlx 运行环境和依赖存储。
+    category: toolCache
+    action: review
+    effect: download
+    permission: tools
+    owner: "pnpm"
+    root: tool.pnpm-metadata
+    base: caches
+    location: ["pnpm"]
+    children: ["metadata", "metadata-v1.1", "metadata-v1.2", "metadata-v1.3"]
+    processes: ["pnpm", "pnpx", "node"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:921-924"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.node-gyp:
+    name: node-gyp 编译头文件
+    description: Node 原生模块编译需要的版本头文件和下载内容。
+    category: dependency
+    action: inspect
+    effect: download
+    permission: toolread
+    owner: "node-gyp"
+    root: tool.node-gyp
+    base: userCache
+    location: ["node-gyp"]
+    reason: 头文件可能用于离线编译，当前只统计。
+    under: []
+    source: "Mole v1.78.0 dev.sh:2228-2229"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.vite:
+    name: Vite 全局缓存
+    description: 只检查用户级的 Vite 缓存，项目内的构建结果单独核对。
+    category: buildCache
+    action: review
+    effect: rebuild
+    permission: tools
+    owner: "Vite"
+    root: tool.vite
+    base: userCache
+    location: ["vite"]
+    processes: ["vite", "node", "bun"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:2231-2232"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.webpack:
+    name: webpack 全局构建缓存
+    description: 下次打包需要重新构建部分模块，不涉及项目源码。
+    category: buildCache
+    action: review
+    effect: rebuild
+    permission: tools
+    owner: "webpack"
+    root: tool.webpack
+    base: userCache
+    location: ["webpack"]
+    processes: ["webpack", "node", "bun"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:2233"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.eslint:
+    name: ESLint 全局检查缓存
+    description: 下次检查时会重新分析代码，保留项目内配置。
+    category: index
+    action: review
+    effect: rebuild
+    permission: tools
+    owner: "ESLint"
+    root: tool.eslint
+    base: userCache
+    location: ["eslint"]
+    processes: ["eslint", "node", "bun"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:2235"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.prettier:
+    name: Prettier 全局格式化缓存
+    description: 移走缓存后需要重新判断文件是否已格式化。
+    category: toolCache
+    action: review
+    effect: rebuild
+    permission: tools
+    owner: "Prettier"
+    root: tool.prettier
+    base: userCache
+    location: ["prettier"]
+    processes: ["prettier", "node", "bun"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:2236"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.composer:
+    name: Composer 软件包与元数据
+    description: 只检查软件包归档和仓库元数据。保留版本库副本、认证配置与项目依赖。
+    category: dependency
+    action: review
+    effect: download
+    permission: tools
+    owner: "Composer"
+    root: tool.composer
+    base: caches
+    location: ["composer"]
+    children: ["files", "repo"]
+    processes: ["composer", "php"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:5436-5437"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.zig:
+    name: Zig 全局编译缓存
+    description: 编译器会按需重建全局缓存，首次编译可能变慢。
+    category: buildCache
+    action: review
+    effect: rebuild
+    permission: tools
+    owner: "Zig"
+    root: tool.zig
+    base: userCache
+    location: ["zig"]
+    processes: ["zig", "zls"]
+    under: []
+    source: "Mole v1.78.0 dev.sh:5447"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.mise:
+    name: mise 工具版本缓存
+    description: 统计默认缓存目录，保留安装目录和工具版本配置。
+    category: toolCache
+    action: inspect
+    effect: download
+    permission: toolread
+    owner: "mise"
+    root: tool.mise
+    base: caches
+    location: ["mise"]
+    reason: 未核实自定义工具目录及其使用状态，仅统计默认路径。
+    under: []
+    source: "Mole v1.78.0 dev.sh:1489-1535"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.pre-commit:
+    name: pre-commit 钩子环境
+    description: 检查 Git 钩子使用的本地环境与下载副本。
+    category: runtime
+    action: inspect
+    effect: reinstall
+    permission: toolread
+    owner: "pre-commit"
+    root: tool.pre-commit
+    base: userCache
+    location: ["pre-commit"]
+    reason: 离线提交可能依赖现有钩子环境，暂时仅统计。
+    under: []
+    source: "Mole v1.78.0 dev.sh:7494"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.prisma:
+    name: Prisma 引擎下载缓存
+    description: 统计本地下载的数据库引擎文件，不扫描项目数据库。
+    category: runtime
+    action: inspect
+    effect: download
+    permission: toolread
+    owner: "Prisma"
+    root: tool.prisma
+    base: userCache
+    location: ["prisma"]
+    reason: 无法核实引擎是否仍在使用，离线时也可能无法重新下载。
+    under: []
+    source: "Mole v1.78.0 dev.sh:7424-7425"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.opencode:
+    name: OpenCode 工具缓存
+    description: 仅查看默认工具缓存，不访问会话、还原快照和诊断日志目录。
+    category: toolCache
+    action: inspect
+    effect: unknown
+    permission: toolread
+    owner: "OpenCode"
+    root: tool.opencode
+    base: userCache
+    location: ["opencode"]
+    reason: 缓存可能包含本地依赖，尚不能确认可完整重建。
+    under: []
+    source: "Mole v1.78.0 dev.sh:7426-7429"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.gitlab-runner:
+    name: GitLab Runner 作业缓存
+    description: 仅统计本机持续集成作业缓存。
+    category: buildCache
+    action: inspect
+    effect: unknown
+    permission: toolread
+    owner: "GitLab Runner"
+    root: tool.gitlab-runner
+    base: userCache
+    location: ["gitlab-runner"]
+    reason: 作业可能仍在运行，无法确认流水线中间结果能否恢复。
+    under: []
+    source: "Mole v1.78.0 dev.sh:5461"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.terraform:
+    name: Terraform 工具缓存
+    description: 统计默认工具缓存，不进入项目目录。
+    category: toolCache
+    action: protect
+    effect: unknown
+    permission: toolread
+    owner: "Terraform"
+    root: tool.terraform
+    base: userCache
+    location: ["terraform"]
+    reason: 可能包含离线提供程序和自定义构件，保留本地副本。
+    under: []
+    source: "Mole v1.78.0 dev.sh:5455-5456"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.bazel:
+    name: Bazel 构建工作区缓存
+    description: 查看默认构建缓存占用，不运行构建工具。
+    category: buildCache
+    action: protect
+    effect: unknown
+    permission: toolread
+    owner: "Bazel"
+    root: tool.bazel
+    base: userCache
+    location: ["bazel"]
+    reason: 缓存可能与常驻构建服务和活动工作区共用，无法安全确认空闲。
+    under: []
+    source: "Mole v1.78.0 dev.sh:5446"
+    mode: inventory
+    recursive: true
+    match: {}
+
+  tool.deno:
+    name: Deno 运行时与站点数据
+    description: 统计默认运行时目录中的依赖、下载和站点数据。
+    category: runtime
+    action: protect
+    effect: unknown
+    permission: toolread
+    owner: "Deno"
+    root: tool.deno
+    base: caches
+    location: ["deno"]
+    reason: 该目录可能保留站点持久化数据，不能整体作为可重建缓存。
+    under: []
+    source: "Mole v1.78.0 dev.sh:5448-5450, core/base.sh:393-396"
+    mode: inventory
+    recursive: true
+    match: {}

@@ -1,5 +1,3 @@
-protect: []
-
 rules:
   logs.old:
     category: "log"

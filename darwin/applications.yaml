@@ -839,3 +839,76 @@ rules:
     mode: "inventory"
     recursive: true
     match: {}
+
+  browser.ardia:
+    name: Ardia 网页与代码缓存
+    description: 仅匹配浏览器配置下的网页与代码缓存，保留站点存储和离线内容。
+    category: browser
+    action: smart
+    effect: download
+    permission: apps
+    section: browsers
+    layout: chromium
+    mode: inventory
+    smart: true
+    appCache: com.ardia.browser
+    root: caches
+    under: ["com.ardia.browser", "Chromium"]
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2431-2454"
+
+  browser.helium:
+    name: Helium 网页与代码缓存
+    description: 仅匹配已识别的 Chromium 缓存文件，保留扩展、登录状态和离线站点。
+    category: browser
+    action: smart
+    effect: download
+    permission: apps
+    section: browsers
+    layout: chromium
+    mode: inventory
+    smart: true
+    appCache: net.imput.helium
+    root: caches
+    under: ["net.imput.helium"]
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2659-2674"
+
+  app.filo:
+    name: Filo 渲染缓存
+    description: 只检查正式环境中的网页、代码和图形缓存，保留配置、账户和其他环境。
+    category: appCache
+    action: smart
+    effect: rebuild
+    permission: apps
+    section: apps
+    layout: electron
+    mode: inventory
+    smart: true
+    appCache: com.filo.client
+    root: appSupport
+    under: ["Filo", "production"]
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 dev.sh:7390-7399, app_caches.sh:2081"
+
+  app.legcord:
+    name: Legcord 网页缓存
+    description: 仅检查已识别的网页响应缓存，保留会话和本地设置。
+    category: appCache
+    action: smart
+    effect: download
+    permission: apps
+    section: apps
+    layout: electron
+    mode: inventory
+    smart: true
+    appCache: app.legcord.Legcord
+    root: appSupport
+    under: ["legcord"]
+    exclude: [["Code Cache"], ["GPUCache"], ["DawnGraphiteCache"], ["DawnWebGPUCache"]]
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 app_caches.sh:1173, core/app_protection_data.sh:523"

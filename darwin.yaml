@@ -1,7 +1,7 @@
 # Panda-Rules 独立规则源。
 schemaVersion: 2
 platform: darwin
-revision: 9
+revision: 10
 minEngine: 7
 sources:
   - darwin/policy.yaml
@@ -9,5 +9,7 @@ sources:
   - common/projects.yaml
   - common/tools.yaml
   - darwin/inventory.yaml
+  - darwin/protection.yaml
   - darwin/applications.yaml
+  - darwin/network-caches.yaml
   - darwin/tools.yaml
