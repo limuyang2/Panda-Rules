@@ -6,6 +6,8 @@ minEngine: 7
 sources:
   - darwin/policy.yaml
   - common/cache.yaml
+  - common/projects.yaml
+  - common/tools.yaml
   - darwin/inventory.yaml
   - darwin/applications.yaml
   - darwin/tools.yaml

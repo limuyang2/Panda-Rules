@@ -19,96 +19,15 @@ policy:
   skip: ["vendor", "Pods", "node_modules", "target", "build", "dist", "out", "coverage", "venv", "__pycache__", "zig-out"]
   maxDepth: 6
   projects:
-    - id: project.node
-      name: "Node.js"
-      layout: "artifact"
-      markers: ["package.json"]
-      outputs: ["node_modules"]
-      category: "projectDependency"
-      action: "review"
-      effect: "reinstall"
-      description: "移走后需重新安装依赖，离线环境可能无法恢复。"
-      permission: "projects"
-    - id: project.web
-      name: "Web 构建"
-      layout: "artifact"
-      markers: ["package.json"]
-      outputs: [".next", ".nuxt", ".output", ".turbo", ".vite", ".parcel-cache", ".svelte-kit", ".astro", ".angular", ".expo", "dist", "coverage"]
-      category: "projectOutput"
-      action: "review"
-      effect: "rebuild"
-      description: "前端构建或框架缓存目录，下次构建或启动开发服务会自动重新生成。"
-      permission: "projects"
-    - id: project.rust
-      name: "Rust"
-      layout: "artifact"
-      markers: ["Cargo.toml"]
-      outputs: ["target"]
-      category: "projectOutput"
-      action: "review"
-      effect: "rebuild"
-      description: "Cargo 编译产物目录，下次运行 cargo build 会重新编译。"
-      permission: "projects"
-    - id: project.maven
-      name: "Maven"
-      layout: "artifact"
-      markers: ["pom.xml"]
-      outputs: ["target"]
-      category: "projectOutput"
-      action: "review"
-      effect: "rebuild"
-      description: "Maven 编译产物目录，下次运行 mvn compile 会重新生成。"
-      permission: "projects"
-    - id: project.python-env
-      name: "Python"
-      layout: "artifact"
-      markers: ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"]
-      outputs: [".venv", "venv"]
-      category: "projectDependency"
-      action: "review"
-      effect: "reinstall"
-      description: "虚拟环境目录，移走后可按依赖文件重新创建。"
-      permission: "projects"
-    - id: project.python-cache
-      name: "Python 缓存"
-      layout: "artifact"
-      markers: ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"]
-      outputs: ["__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".tox", ".nox"]
-      category: "projectOutput"
-      action: "review"
-      effect: "rebuild"
-      description: "Python 字节码或检查工具缓存，下次运行时会自动重建。"
-      permission: "projects"
-    - id: project.swiftpm
-      name: "SwiftPM"
-      layout: "artifact"
-      markers: ["Package.swift"]
-      outputs: [".build"]
-      category: "projectOutput"
-      action: "review"
-      effect: "rebuild"
-      description: "Swift 包编译产物目录，下次运行 swift build 会重新生成。"
-      permission: "projects"
-    - id: project.dart
-      name: "Flutter"
-      layout: "artifact"
-      markers: ["pubspec.yaml"]
-      outputs: [".dart_tool"]
-      category: "projectOutput"
-      action: "review"
-      effect: "rebuild"
-      description: "Dart 工具缓存，下次运行 pub get 会自动重建。"
-      permission: "projects"
-    - id: project.flutter
-      name: "Flutter"
-      layout: "artifact"
-      markers: ["pubspec.yaml"]
-      outputs: ["build"]
-      category: "projectOutput"
-      action: "review"
-      effect: "rebuild"
-      description: "Flutter 构建产物目录，下次构建会自动重新生成。"
-      permission: "projects"
+    - project.node
+    - project.web
+    - project.rust
+    - project.maven
+    - project.python-env
+    - project.python-cache
+    - project.swiftpm
+    - project.dart
+    - project.flutter
     - id: project.pods
       name: "CocoaPods"
       layout: "artifact"
@@ -119,25 +38,8 @@ policy:
       effect: "reinstall"
       description: "移走后需重新安装 Pods，私有依赖可能需要联网和认证。"
       permission: "projects"
-    - id: project.zig
-      name: "Zig"
-      layout: "artifact"
-      markers: ["build.zig", "build.zig.zon"]
-      outputs: [".zig-cache", "zig-out"]
-      category: "projectOutput"
-      action: "review"
-      effect: "rebuild"
-      description: "Zig 编译缓存与输出目录，下次运行 zig build 会重新生成。"
-      permission: "projects"
-    - id: project.gradle
-      name: "Gradle"
-      layout: "gradle"
-      category: "projectOutput"
-      action: "review"
-      effect: "rebuild"
-      permission: "projects"
-      description: "下次构建需要重新编译。保留源码、签名材料和依赖。"
-      extensions: [".class", ".dex", ".kotlin_module"]
+    - project.zig
+    - project.gradle
     - id: project.xcode
       name: "Xcode"
       layout: "xcode"
@@ -147,38 +49,9 @@ policy:
       permission: "projects"
       description: "重新构建会生成中间文件。保留归档和模拟器数据。"
       extensions: [".o", ".pcm", ".swiftmodule", ".swiftdeps"]
-    - id: project.gradlecache
-      name: "Gradle"
-      layout: "gradleCache"
-      category: "buildCache"
-      action: "review"
-      effect: "rebuild"
-      permission: "tools"
-      description: "多个项目共享的缓存，移走后构建可能变慢。保留离线依赖。"
-    - id: project.android-ndk
-      name: "Android NDK"
-      layout: "artifact"
-      markers: ["build.gradle", "build.gradle.kts"]
-      outputs: [".cxx"]
-      category: "projectOutput"
-      action: "review"
-      effect: "rebuild"
-      permission: "projects"
-      description: "Android 原生构建的中间产物，下次构建需要重新生成。"
-      processes: ["ninja", "cmake", "clang", "clang++"]
-      source: "Mole v1.78.0 purge_shared.sh:50"
-    - id: project.terragrunt
-      name: "Terragrunt"
-      layout: "artifact"
-      markers: ["terragrunt.hcl"]
-      outputs: [".terragrunt-cache"]
-      category: "projectDependency"
-      action: "inspect"
-      effect: "unknown"
-      reason: "目录可能保留本地状态，暂时仅统计。"
-      permission: "projects"
-      description: "本地模块和依赖副本。"
-      source: "Mole v1.78.0 purge_shared.sh:31"
+    - project.gradlecache
+    - project.android-ndk
+    - project.terragrunt
   associations:
     - {"id": "assoc.bundle", "root": "application", "selector": "bundle", "category": "application", "action": "review", "permission": "associated", "description": "仅移走应用包，保留应用外的个人文件和配置。"}
     - {"id": "assoc.cache", "root": "caches", "selector": "bundle", "category": "appCache", "action": "review", "permission": "associated", "description": "应用缓存，下次启动时可能重新生成。", "preselect": true, "orphan": true}

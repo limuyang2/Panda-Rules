@@ -1,34 +1,47 @@
 # Panda-Rules
 
-Panda 的独立签名规则源。当前 macOS 版本使用协议 v2、引擎级别 7、修订号 9。客户端首次升级到级别 7 后，支持通过签名快照添加同类应用、工具、项目类型和权限提示。生产发布须使用更高的修订号，内置版本相同的快照无需重复安装。
+Panda 的独立签名规则源。三个平台共用 v2 协议和一份 [Schema](schema/catalog.schema.json)。在清单中声明一次平台，编译成独立的完整快照。修订号按平台递增。
 
-## 规则组成
+| 清单 | 最低引擎 / 修订 | 规则范围 |
+| --- | --- | --- |
+| [macOS](darwin.yaml) | 7 / 9 | 84 条扫描、16 条项目、17 条应用关联和 34 个产品目录映射。保留已有客户端兼容性 |
+| [Windows](windows.yaml) | 8 / 1 | 8 条扫描、14 条项目，含 Chrome 和 DirectX 着色器缓存，只读验证 |
+| [Linux](linux.yaml) | 8 / 1 | 8 条扫描、14 条项目，含 Chrome 和 Mesa 着色器缓存，只读验证 |
 
-- [策略](darwin/policy.yaml)包含智能清理分组、访问说明、工作区发现、16 条项目规则、17 条应用关联规则、34 个产品目录映射和空间分析保护。
-- [共享基线](common/cache.yaml)只统计应用缓存。[通用规则](darwin/inventory.yaml)分别处理过期日志、诊断报告、缩略图、临时文件、旧版更新包、安装包和未完成下载。
-- [应用规则](darwin/applications.yaml)共 49 条，覆盖 38 个应用标识。编辑器会话日志单独保留至少 30 天。Codex、T3 Code 只扫描可识别的浏览器缓存分区。
-- [工具规则](darwin/tools.yaml)涵盖 27 个范围，新增 Dart 分析索引、NuGet HTTP 与 v3、Corepack 和 GitHub CLI。Maven 本地仓库只统计，保留本地发布的构件。
-- 所有扫描条目必须声明内容类型 `category`、操作上限 `action`、影响 `effect` 和访问说明引用 `permission`。后者必须能在 `policy.permissions` 中找到。保护规则同时标明 `reason`。运行时的文件身份、归属、进程、锁、用户排除、系统权限和最终确认由客户端复查。
+Windows 与 Linux 可编译、签名和测试规则，目前桌面端仍只支持主动选择目录分析。发布规则不会启用这两个平台的自动扫描、系统权限或回收。
 
-新工具复用 `tool.<短名>` 和平台授权的 `base`，用 `location` 指定相对路径，`children` 指定允许的一级子项。推荐先用 `action: inspect` 验收。应用缓存必须指定 `appCache`、`layout` 和 `under`。只允许已支持的布局，禁止绝对路径、脚本、命令和远程授权。字段说明和边界示例见相邻 Panda 工程的 `docs/rules/policy.md`。
+## 维护规则
 
-## 验证与构建
+- [共享工具](common/tools.yaml)涵盖 npm、Go、pip、Cargo、Maven 和 Android SDK。Maven 本地仓库保留 `protect`，避免影响未发布的构件。各系统在本地绑定逻辑根。
+- [共享项目](common/projects.yaml)使用 `projectTemplates` 保存 14 个定义。在各平台的 `policy.projects` 列表中按 ID 引用，也可以穿插平台专属的完整对象。可参考 [macOS 策略](darwin/policy.yaml)、[Windows 策略](windows/policy.yaml)和 [Linux 策略](linux/policy.yaml)。
+- 平台目录保存应用标识、具体缓存子目录、访问说明与工作区。macOS 的[应用规则](darwin/applications.yaml)使用 `appCache` 指定 Bundle ID。Windows 与 Linux 使用 `appId` 标记 `.exe` 或 `.desktop` 名。应用缓存只匹配已支持的 `layout` 与对应的 `under`。
+- 新工具可用 `tool.<短名>`、`base: caches` 和 `location` 路径段指定原生缓存位置下的子树。Windows 的 LocalAppData 不能整体统计，动态工具位置必须以 `cache` 结尾。macOS 的 [27 个工具范围](darwin/tools.yaml)包含上述六个共享定义和本平台的 21 条规则。
+- 每条扫描规则声明内容类型 `category`、操作上限 `action`、影响 `effect` 和访问说明引用 `permission`。保护项必须提供 `reason`。权限文案由 `policy.permissions` 提供，系统授权和文件操作由客户端复核。
+- Windows、Linux 清单的 `inspectionOnly: true` 会将共享的 `review` 降为 `inspect`，保留原有保护。运行时独立拒绝可操作规则。禁止脚本、命令、任意绝对路径或远程授权。
 
-将两个仓库分别放在同一父目录下的 `Panda` 和 `Panda-Rules`。使用 Panda 的 Go 模块，在本仓库根目录执行以下命令：
+每份清单只允许引用 `common/` 和本系统目录里的显式文件。重复 ID、缺失引用和重复保护都将报错。更改共享内容后，逐个平台比较产物，只递增内容发生变化的修订号。生产发布须高于该平台的内置和已发布版本。
+
+## 验证与编译
+
+将 Panda 与 Panda-Rules 放在同一父目录下。使用支持引擎级别 8 的 Panda 编译器，在本仓库根目录执行。
+
+```sh
+go -C ../Panda run ./cmd/pandarules -all -check ../Panda-Rules
+go -C ../Panda run ./cmd/pandarules -all -out ../Panda-Rules/build/catalogs ../Panda-Rules
+```
+
+只验证一个平台时，使用 `-for-app` 指定目标系统。
 
 ```sh
 go -C ../Panda run ./cmd/pandarules -for-app darwin -check ../Panda-Rules/darwin.yaml
-go -C ../Panda run ./cmd/pandarules -for-app darwin -out ../Panda-Rules/build ../Panda-Rules/darwin.yaml
 ```
 
-[清单](darwin.yaml)显式列出参与编译的 YAML 来源。更改内容时递增 `revision`，保持已有规则 ID 稳定。随附的 [Schema](schema/catalog.schema.json) 用于编辑器提示，最终校验以兼容版本 Panda 的编译器为准。
+## 签名与发布
 
-## 签名发布
-
-私钥由发布者在仓库外保管。将 `PANDA_SIGNING_KEY` 设为外部私钥文件的绝对路径，在编译通过后执行以下命令。只有生成的 `build/release/panda-rules.json` 需要分发；可信公钥通过独立渠道交付，禁止从更新包中自动信任新公钥。
+私钥由发布者在仓库外保管。`PANDA_SIGNING_KEY` 需指向私钥文件的绝对路径。可信公钥通过独立渠道交付。
 
 ```sh
-go -C ../Panda run ./cmd/pandarelease -key "$PANDA_SIGNING_KEY" -out ../Panda-Rules/build/release ../Panda-Rules/build/catalog.darwin.json
+go -C ../Panda run ./cmd/pandarelease -all -key "$PANDA_SIGNING_KEY" -out ../Panda-Rules/build/release ../Panda-Rules/build/catalogs
 ```
 
-客户端手动导入时选择 `build/release` 目录；网络分发时使用直接返回签名包的 HTTPS 文件地址。远程回退需将上一份内容以更高修订号重新发布。
+工具只写本地文件。只分发 `build/release/<platform>/panda-rules.json`。本地导入时选择对应平台的子目录，网络更新使用直接返回该平台签名包的 HTTPS 地址。发布端如需回退，以更高的修订号重新发布历史内容。

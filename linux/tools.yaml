@@ -1,0 +1,16 @@
+rules:
+  tool.mesa:
+    name: Mesa 着色器缓存
+    description: 仅统计当前用户的着色器缓存。
+    category: toolCache
+    owner: Mesa
+    effect: rebuild
+    action: inspect
+    permission: tools
+    mode: inventory
+    root: tool.mesa
+    base: caches
+    location: ["mesa_shader_cache"]
+    under: []
+    recursive: true
+    match: {}

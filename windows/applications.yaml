@@ -1,0 +1,20 @@
+# 平台应用标识仅用于描述和归组，不能作为卸载或回收依据。
+protect:
+  - root: caches
+    path: ["Google", "Chrome", "User Data", "Default", "Local Storage"]
+    reason: 保留浏览器持久化数据。
+rules:
+  browser.chrome:
+    name: Chrome 网页与代码缓存
+    description: 仅识别用户配置目录中的网页与代码缓存文件。
+    mode: inventory
+    root: caches
+    under: ["Google", "Chrome", "User Data"]
+    appId: "chrome.exe"
+    layout: chromium
+    recursive: true
+    match: {}
+    category: browser
+    effect: download
+    action: inspect
+    permission: apps

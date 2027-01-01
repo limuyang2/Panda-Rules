@@ -1,0 +1,91 @@
+# 共用识别条件。平台层负责定位实际目录。
+rules:
+  npm.packages:
+    category: "dependency"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "npm"
+    children: ["content-v2", "index-v5"]
+    processes: ["npm", "npx"]
+    name: npm 包缓存
+    description: 识别包内容和索引（content-v2、index-v5），不含临时文件、配置和 npx 环境。
+    mode: inventory
+    root: npmCache
+    under: []
+    recursive: true
+    match: {}
+    exclude: [[tmp]]
+
+  go.build:
+    category: "buildCache"
+    action: "review"
+    effect: "rebuild"
+    permission: "tools"
+    owner: "Go"
+    name: Go 构建缓存
+    description: 按分片识别默认 go-build 中的动作记录和输出文件，跳过模糊测试语料及其他目录。
+    mode: inventory
+    root: goBuildCache
+    under: []
+    recursive: true
+    match: {}
+
+  pip.cache:
+    category: "toolCache"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "pip"
+    children: ["http", "http-v2", "wheels", "selfcheck"]
+    name: pip 包缓存
+    description: 识别 Python pip 的 HTTP 与 wheel 缓存目录。
+    mode: inventory
+    root: pipCache
+    under: []
+    recursive: true
+    match: {}
+
+  cargo.registry:
+    category: "dependency"
+    action: "review"
+    effect: "download"
+    permission: "tools"
+    owner: "Cargo"
+    name: Cargo Crate 缓存
+    description: 识别 ~/.cargo/registry/cache 中的已下载 crate 归档。
+    mode: inventory
+    root: cargoCache
+    under: []
+    recursive: true
+    match: {}
+
+  maven.repository:
+    category: "dependency"
+    action: "protect"
+    effect: "unknown"
+    permission: "tools"
+    owner: "Maven"
+    reason: "本地仓库可能包含未发布的构件，无法保证重新下载。"
+    source: "Mole v1.78.0 dev.sh:3832-3841"
+    name: Maven 本地仓库缓存
+    description: 仅统计 Maven 本地仓库，保留私有依赖和本地发布的构件。
+    mode: inventory
+    root: mavenCache
+    under: []
+    recursive: true
+    match: {}
+
+  android.cache:
+    category: "toolCache"
+    action: "review"
+    effect: "rebuild"
+    permission: "tools"
+    owner: "Android SDK"
+    name: Android SDK 缓存
+    description: 识别 ~/.android/cache 中的模拟器与工具缓存。
+    mode: inventory
+    root: androidCache
+    under: []
+    recursive: true
+    match: {}

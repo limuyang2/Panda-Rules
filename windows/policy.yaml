@@ -1,0 +1,35 @@
+# Windows 的权限说明和平台边界。此阶段无自动清理、应用卸载和文件回收。
+policy:
+  permissions:
+    apps: "请检查当前账户对本地应用数据目录的读取权限。仅统计已知应用缓存布局。"
+    tools: "请检查当前账户对主目录及本地应用数据中工具缓存的读取权限。保留依赖仓库、凭据和配置。"
+    projects: "需要读取工作区内的项目标记和构建目录。只读检查，不运行构建脚本。"
+    analysis: "仅查看所选目录的使用情况，无访问权限的位置会跳过。"
+  sections: []
+  workspaces: ["source", "repos", "Projects", "AndroidStudioProjects", "IdeaProjects"]
+  maxDepth: 6
+  skip: ["vendor", "node_modules", "target", "build", "dist", "out", "coverage", "venv", "__pycache__", "zig-out"]
+  projects:
+    - project.node
+    - project.web
+    - project.rust
+    - project.maven
+    - project.python-env
+    - project.python-cache
+    - project.swiftpm
+    - project.dart
+    - project.flutter
+    - project.zig
+    - project.gradle
+    - project.gradlecache
+    - project.android-ndk
+    - project.terragrunt
+  associations: []
+  vendors: {}
+  analysis:
+    action: inspect
+    permission: analysis
+    description: 只统计用户明确选择的目录。
+    protectNames: [".git", ".hg", ".svn", ".ssh", ".gnupg", ".env", "credentials"]
+    protectExtensions: [".pem", ".p12", ".pfx", ".jks", ".keystore"]
+    installers: []
