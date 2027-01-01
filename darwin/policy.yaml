@@ -1,5 +1,9 @@
-# macOS 引擎 10 的配置。所有路径分段填写，不执行命令或脚本。
+# macOS 引擎 11 的配置。所有路径分段填写，不执行命令或脚本。
 policy:
+  gradle:
+    moduleMarkers: ["build.gradle", "build.gradle.kts"]
+    rootMarkers: ["settings.gradle", "settings.gradle.kts", "gradlew"]
+    outputPaths: [[classes], [tmp, kotlin-classes], [intermediates]]
   permissions:
     apps: "需要读取应用清单和对应缓存目录以核对归属。请先退出相关应用。"
     logs: "需要读取应用日志和诊断目录。无权读取的位置会跳过，可在系统设置中检查访问权限。"
@@ -55,7 +59,8 @@ policy:
     - id: project.gradle-local
       name: Gradle
       layout: gradleLocal
-      outputs: [executionHistory, fileHashes, checksums, configuration-cache, buildOutputCleanup, dependencies-accessors]
+      outputs: [configuration-cache, buildOutputCleanup]
+      versionedOutputs: [executionHistory, fileHashes, checksums, dependencies-accessors]
       category: buildCache
       action: inspect
       effect: rebuild

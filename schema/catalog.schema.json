@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Panda 规则包 v2（引擎 1–10）",
+  "title": "Panda 规则包 v2（引擎 1–11）",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "revision", "platform", "minEngine", "rules", "protect"],
@@ -36,7 +36,7 @@
   },
   "allOf": [
     {
-      "if": { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 10 } } },
+      "if": { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 11 } } },
       "then": { "properties": { "rules": { "additionalProperties": {
         "if": { "properties": { "root": { "$ref": "#/$defs/sdkRoot" } } },
         "then": {
@@ -48,22 +48,18 @@
             "match": { "maxProperties": 0 }, "owner": false, "location": false,
             "base": false, "layout": false, "smart": false
           },
-          "if": { "properties": { "action": { "const": "review" } } },
-          "then": {
-            "properties": { "root": { "enum": ["androidSDK", "userJDK", "userDotnetSDK"] } },
-            "if": { "properties": { "root": { "const": "androidSDK" } } },
-            "then": { "required": ["reviewChildren"] },
-            "else": { "properties": { "reviewChildren": false } }
-          },
-          "else": { "properties": { "reviewChildren": false, "processes": false } }
+          "if": { "properties": { "root": { "enum": ["androidSDK", "xcodeSDK"] } } },
+          "then": { "required": ["components"] },
+          "else": { "properties": { "components": false } }
         },
-        "else": { "properties": { "category": { "not": { "const": "sdk" } }, "reviewChildren": false } }
+        "else": { "properties": { "category": { "not": { "const": "sdk" } }, "components": false } }
       } } } },
       "else": { "properties": {
         "rules": { "additionalProperties": { "properties": {
           "root": { "not": { "$ref": "#/$defs/sdkRoot" } },
-          "category": { "not": { "const": "sdk" } }, "reviewChildren": false
+          "category": { "not": { "const": "sdk" } }, "components": false, "versionedChildren": false
         } } },
+        "policy": { "properties": { "gradle": false, "projects": { "items": { "properties": { "versionedOutputs": false } } } } },
         "protect": { "items": { "properties": { "root": { "not": { "$ref": "#/$defs/sdkRoot" } } } } }
       } }
     },
@@ -306,6 +302,7 @@
     }
   ],
   "$defs": {
+    "componentNames": { "type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true, "items": { "$ref": "#/$defs/segment" } },
     "sdkRoot": { "enum": ["androidSDK", "xcodeSDK", "userJDK", "systemJDK", "userDotnetSDK", "systemDotnetSDK"] },
     "toolRootV9": { "enum": ["goExecutableCache", "gradleUserCache", "androidStudioData"] },
     "gradleSummary": { "enum": ["gradleLocal", "gradleOutputs"] },
@@ -352,6 +349,15 @@
         "analysis"
       ],
       "properties": {
+        "gradle": {
+          "type": "object", "additionalProperties": false,
+          "required": ["moduleMarkers", "rootMarkers", "outputPaths"],
+          "properties": {
+            "moduleMarkers": { "$ref": "#/$defs/componentNames" },
+            "rootMarkers": { "$ref": "#/$defs/componentNames" },
+            "outputPaths": { "type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true, "items": { "$ref": "#/$defs/path" } }
+          }
+        },
         "sections": {
           "type": "array",
           "maxItems": 64,
@@ -511,6 +517,7 @@
                   "$ref": "#/$defs/segment"
                 }
               },
+              "versionedOutputs": { "$ref": "#/$defs/componentNames" },
               "outputs": {
                 "type": "array",
                 "minItems": 1,
@@ -846,7 +853,21 @@
         "location": {"$ref": "#/$defs/path"},
         "source": {"$ref": "#/$defs/text"},
         "processes": {"type": "array", "minItems": 1, "maxItems": 24, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-zA-Z0-9._+-]{1,96}$", "not": {"pattern": "[^a-zA-Z0-9._+-]"}}},
-        "reviewChildren": {"type":"array", "minItems":1, "uniqueItems":true, "items":{"enum":["platforms","sources","system-images","build-tools","ndk","cmake","cmdline-tools"]}},
+        "versionedChildren": { "$ref": "#/$defs/componentNames" },
+        "components": {
+          "type": "object", "minProperties": 1, "maxProperties": 128, "propertyNames": { "$ref": "#/$defs/segment" },
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["name", "layout", "action"],
+            "properties": {
+              "name": { "$ref": "#/$defs/text", "maxLength": 80 },
+              "layout": { "enum": ["single","version","versionOrLatest","api","image","directory","pair","applePlatform"] },
+              "action": { "enum": ["review","protect"] },
+              "reason": { "$ref": "#/$defs/text" },
+              "javaPackages": { "type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/path" } },
+              "internalLinks": { "type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": { "$ref": "#/$defs/path" } }
+            }
+          }
+        },
         "children": {"type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true, "items": {"$ref": "#/$defs/segment"}},
 
         "smart": { "type": "boolean" },

@@ -9,8 +9,38 @@ rules:
     permission: sdk
     reason: 共享工具与未经核实的组件受保护。移走指定版本后，依赖它的项目需要重新安装组件。
     root: androidSDK
-    children: [platforms, build-tools, platform-tools, cmdline-tools, emulator, system-images, sources, ndk, ndk-bundle, cmake, tools, extras, patcher, add-ons, skins, fonts]
-    reviewChildren: [platforms, build-tools, cmdline-tools, system-images, sources, ndk, cmake]
+    components:
+      platforms: {name: Android 平台, layout: api, action: review}
+      build-tools: {name: Build Tools, layout: version, action: review}
+      cmdline-tools: {name: Command-line Tools, layout: versionOrLatest, action: review}
+      system-images: {name: 系统镜像, layout: image, action: review}
+      cmake: {name: CMake, layout: version, action: review}
+      sources:
+        name: Android 源码
+        layout: api
+        action: review
+        # 仅放行这些包中的 Java 源文件。账户、数据库和密钥不属于源码。
+        javaPackages:
+          - [android, credentials]
+          - [android, credentials, selection]
+          - [android, service, credentials]
+          - [android, service, settings, preferences]
+      ndk:
+        name: Android NDK
+        layout: version
+        action: review
+        internalLinks:
+          - [toolchains, llvm, prebuilt, darwin-x86_64]
+          - [toolchains, llvm, prebuilt, darwin-arm64]
+      platform-tools: {name: Platform Tools, layout: single, action: protect, reason: 多个开发工具共用 adb 和 fastboot。}
+      emulator: {name: Android Emulator, layout: single, action: protect, reason: 模拟器程序由不同虚拟设备共用。}
+      tools: {name: SDK Tools, layout: single, action: protect}
+      ndk-bundle: {name: Android NDK, layout: single, action: protect}
+      extras: {name: 扩展组件, layout: pair, action: protect}
+      patcher: {name: SDK 补丁工具, layout: directory, action: protect}
+      add-ons: {name: 平台扩展, layout: directory, action: protect}
+      skins: {name: 模拟器外观, layout: single, action: protect}
+      fonts: {name: 字体, layout: single, action: protect}
     processes: [sdkmanager, avdmanager]
     under: []
     recursive: true
@@ -27,7 +57,17 @@ rules:
     permission: sdk
     reason: 组件由 Xcode 管理，移走会影响编译和模拟器开发。
     root: xcodeSDK
-    children: [MacOSX, iPhoneOS, iPhoneSimulator, AppleTVOS, AppleTVSimulator, WatchOS, WatchSimulator, XROS, XRSimulator, DriverKit]
+    components:
+      MacOSX: {name: macOS, layout: applePlatform, action: protect}
+      iPhoneOS: {name: iOS, layout: applePlatform, action: protect}
+      iPhoneSimulator: {name: iOS 模拟器, layout: applePlatform, action: protect}
+      AppleTVOS: {name: tvOS, layout: applePlatform, action: protect}
+      AppleTVSimulator: {name: tvOS 模拟器, layout: applePlatform, action: protect}
+      WatchOS: {name: watchOS, layout: applePlatform, action: protect}
+      WatchSimulator: {name: watchOS 模拟器, layout: applePlatform, action: protect}
+      XROS: {name: visionOS, layout: applePlatform, action: protect}
+      XRSimulator: {name: visionOS 模拟器, layout: applePlatform, action: protect}
+      DriverKit: {name: DriverKit, layout: applePlatform, action: protect}
     under: []
     recursive: true
     match: {}

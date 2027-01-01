@@ -699,7 +699,8 @@ rules:
     effect: unknown
     permission: toolread
     root: gradleUserCache
-    children: [transforms, generated-gradle-jars, kotlin-dsl, groovy-dsl, javaCompile, dependencies-accessors, fileHashes, workerMain, modules-2, jars-9, transforms-3, transforms-4]
+    children: [modules-2, jars-9, transforms-3, transforms-4]
+    versionedChildren: [transforms, generated-gradle-jars, kotlin-dsl, groovy-dsl, javaCompile, dependencies-accessors, fileHashes, workerMain]
     under: []
     recursive: true
     match: {}
