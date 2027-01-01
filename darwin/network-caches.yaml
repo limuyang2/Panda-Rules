@@ -5,6 +5,8 @@ rules:
   network.wechat:
     name: 微信旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old WeChat network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -25,6 +27,8 @@ rules:
   network.wecom:
     name: 企业微信旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old WeCom network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -45,6 +49,8 @@ rules:
   network.teams:
     name: Microsoft Teams 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Microsoft Teams network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -65,6 +71,8 @@ rules:
   network.whatsapp:
     name: WhatsApp 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old WhatsApp network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -85,6 +93,8 @@ rules:
   network.ding-express:
     name: 钉钉专属版旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old DingTalk Exclusive network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -105,6 +115,8 @@ rules:
   network.notion:
     name: Notion 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Notion network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -125,6 +137,8 @@ rules:
   network.obsidian:
     name: Obsidian 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Obsidian network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -145,6 +159,8 @@ rules:
   network.todoist:
     name: Todoist 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Todoist network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -165,6 +181,8 @@ rules:
   network.spark:
     name: Spark 邮件旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Spark Mail network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -185,6 +203,8 @@ rules:
   network.miaoyan:
     name: 妙言旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old MiaoYan network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -205,6 +225,8 @@ rules:
   network.flomo:
     name: flomo 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old flomo network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -225,6 +247,8 @@ rules:
   network.filo:
     name: Filo 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Filo network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -247,6 +271,8 @@ rules:
   network.sequel-ace:
     name: Sequel Ace 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Sequel Ace network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -267,6 +293,8 @@ rules:
   network.sequel-pro:
     name: Sequel Pro 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Sequel Pro network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -287,6 +315,8 @@ rules:
   network.redisinsight:
     name: Redis Insight 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Redis Insight network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -307,6 +337,8 @@ rules:
   network.postman:
     name: Postman 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Postman network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -327,6 +359,8 @@ rules:
   network.insomnia:
     name: Insomnia 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Insomnia network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -347,6 +381,8 @@ rules:
   network.tableplus:
     name: TablePlus 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old TablePlus network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -367,6 +403,8 @@ rules:
   network.paw:
     name: Paw 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Paw network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -387,6 +425,8 @@ rules:
   network.charles:
     name: Charles 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Charles network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -407,6 +447,8 @@ rules:
   network.proxyman:
     name: Proxyman 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Proxyman network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -427,6 +469,8 @@ rules:
   network.mongodb-compass:
     name: MongoDB Compass 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old MongoDB Compass network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -447,6 +491,8 @@ rules:
   network.github-desktop:
     name: GitHub Desktop 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old GitHub Desktop network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -469,6 +515,8 @@ rules:
   network.edge:
     name: Microsoft Edge 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Microsoft Edge network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -489,6 +537,8 @@ rules:
   network.arc:
     name: Arc 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Arc network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -509,6 +559,8 @@ rules:
   network.dia:
     name: Dia 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Dia network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -529,6 +581,8 @@ rules:
   network.vivaldi:
     name: Vivaldi 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Vivaldi network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -549,6 +603,8 @@ rules:
   network.orion:
     name: Orion 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Orion network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -569,6 +625,8 @@ rules:
   network.qq-browser:
     name: QQ 浏览器旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old QQ Browser network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -591,6 +649,8 @@ rules:
   network.screenflow:
     name: ScreenFlow 10 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old ScreenFlow 10 network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -611,6 +671,8 @@ rules:
   network.cinema4d:
     name: Cinema 4D 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Cinema 4D network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -631,6 +693,8 @@ rules:
   network.plex:
     name: Plex 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Plex network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -651,6 +715,8 @@ rules:
   network.kugou:
     name: 酷狗音乐旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Kugou Music network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -671,6 +737,8 @@ rules:
   network.kuwo:
     name: 酷我音乐旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Kuwo Music network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -691,6 +759,8 @@ rules:
   network.vlc:
     name: VLC 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old VLC network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -711,6 +781,8 @@ rules:
   network.iqiyi:
     name: 爱奇艺旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old iQIYI network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -731,6 +803,8 @@ rules:
   network.tencent-video:
     name: 腾讯视频旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Tencent Video network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -751,6 +825,8 @@ rules:
   network.bilibili:
     name: 哔哩哔哩旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Bilibili network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -771,6 +847,8 @@ rules:
   network.steam:
     name: Steam 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Steam network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -791,6 +869,8 @@ rules:
   network.epic:
     name: Epic Games Launcher 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Epic Games Launcher network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -811,6 +891,8 @@ rules:
   network.battle-net:
     name: 战网旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Battle.net network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -831,6 +913,8 @@ rules:
   network.gog:
     name: GOG Galaxy 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old GOG Galaxy network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -853,6 +937,8 @@ rules:
   network.warp:
     name: Warp 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Warp network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -873,6 +959,8 @@ rules:
   network.ghostty:
     name: Ghostty 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Ghostty network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -893,6 +981,8 @@ rules:
   network.youdao:
     name: 有道词典旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Youdao Dictionary network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -913,6 +1003,8 @@ rules:
   network.bob:
     name: Bob 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Bob network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -933,6 +1025,8 @@ rules:
   network.xnip:
     name: Xnip 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Xnip network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -953,6 +1047,8 @@ rules:
   network.transmission:
     name: Transmission 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old Transmission network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -973,6 +1069,8 @@ rules:
   network.qbittorrent:
     name: qBittorrent 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old qBittorrent network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true
@@ -993,6 +1091,8 @@ rules:
   network.unarchiver:
     name: The Unarchiver 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Old The Unarchiver network cache", description: "Moves only network responses older than 30 days. The next visit may require another download."}
     type: cache.application.network
     action: review
     defaultSelected: true

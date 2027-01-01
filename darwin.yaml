@@ -1,7 +1,7 @@
 # Panda-Rules 独立规则源。
 schemaVersion: 3
 platform: darwin
-revision: 15
+revision: 16
 minEngine: 13
 sources:
   - common/types.yaml

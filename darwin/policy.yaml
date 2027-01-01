@@ -53,7 +53,7 @@ policy:
       symbol: photo
       tone: indigo
       translations:
-        en: {name: "Thumbnails and temporary files", description: "Thumbnails and temporary files older than 30 days from closed apps."}
+        en: {name: "Thumbnails & temp", description: "Thumbnails and temporary files older than 30 days from closed apps."}
     - id: updates
       name: 旧版应用更新包
       description: 已低于当前安装版本的 Sparkle 更新包
@@ -92,6 +92,8 @@ policy:
       defaultSelected: false
       effect: "reinstall"
       description: "移走后需重新安装 Pods，私有依赖可能需要联网和认证。"
+      translations:
+        en: {description: "Pods must be reinstalled. Private dependencies may require a network connection and authentication."}
       permission: "projects"
     - project.zig
     - project.gradle
@@ -104,6 +106,8 @@ policy:
       effect: "rebuild"
       permission: "projects"
       description: "重新构建会生成中间文件。保留归档和模拟器数据。"
+      translations:
+        en: {description: "Rebuilding regenerates intermediate files. Archives and simulator data are kept."}
       extensions: [".o", ".pcm", ".swiftmodule", ".swiftdeps"]
     - project.gradlecache
     - id: project.gradle-local
@@ -118,6 +122,8 @@ policy:
       permission: projects
       description: 按项目统计 Gradle 的执行历史、配置缓存和文件摘要，跳过项目设置及密钥。
       reason: 仅统计构建状态，保留增量构建记录。
+      translations:
+        en: {description: "Counts Gradle execution history, configuration caches and file hashes per project. Skips settings and keys.", reason: "Measures build state only. Incremental build records are kept."}
       source: "Mole v1.78.0 purge_shared.sh:30"
     - id: project.gradle-outputs
       name: Gradle
@@ -130,6 +136,8 @@ policy:
       permission: projects
       description: 单独统计模块的其他构建文件，不重复计算已核实的编译产物。
       reason: 可能含发布包、原生库或符号文件，仅显示占用。
+      translations:
+        en: {description: "Counts other module build files separately, without duplicating verified outputs.", reason: "May contain release packages, native libraries or symbols. Size only."}
       source: "Mole v1.78.0 purge_shared.sh:21"
     - project.android-ndk
     - project.terragrunt
@@ -389,6 +397,8 @@ policy:
     action: "review"
     permission: "analysis"
     description: "仅检查选定的磁盘或文件夹，个人文件需要额外确认。"
+    translations:
+      en: {description: "Only the selected disk or folder is scanned. Personal files require additional confirmation."}
     protectNames: [".git", ".hg", ".svn", ".ssh", ".gnupg", ".env", "credentials", "keychains"]
     protectExtensions: [".keychain", ".keychain-db", ".photoslibrary", ".photolibrary"]
     installers: [".dmg", ".pkg"]

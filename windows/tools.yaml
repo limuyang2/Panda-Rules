@@ -2,6 +2,8 @@ rules:
   tool.directx:
     name: DirectX 着色器缓存
     description: 仅统计当前用户的着色器缓存。
+    translations:
+      en: {name: "DirectX shader cache", description: "Measures only the current user’s shader cache."}
     type: cache.tool
     owner: DirectX
     effect: rebuild

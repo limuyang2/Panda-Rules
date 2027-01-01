@@ -62,6 +62,8 @@ types:
 
 空间分析的 `fileGroups` 先按扩展名匹配，再检查 `inApp`，未命中时使用 `policy.analysis.type`。最多 7 个自定义分组和 1 个回落组。空间分析只接受用户主动选择。
 
+含中文的规则、项目、分组、SDK 组件、关联项和保护说明应在对应对象的 `translations.en` 下填写 `name`、`description` 或 `reason`。产品名等通用文本可沿用原文。类型使用 `labels.zh-Hans` 和 `labels.en`，权限提示使用 `policy.permissionTranslations.en`。发布检查会报告缺少英文或英文仍含汉字的字段。翻译仅用于展示，扫描条件、授权和勾选策略由独立字段决定。
+
 Windows 和 Linux 的清单使用 `inspectionOnly: true`，将共享规则的 `review` 收窄到 `inspect` 并取消默认勾选。只读目标不启用应用管理和文件回收。共享片段改动后，核对并递增所有受影响平台的修订号。
 
 ## SDK 示例

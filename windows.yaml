@@ -1,7 +1,7 @@
 # Windows 只读规则包，供平台适配和离线验证。
 schemaVersion: 3
 platform: windows
-revision: 2
+revision: 3
 minEngine: 12
 inspectionOnly: true
 sources:

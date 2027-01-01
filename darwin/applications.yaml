@@ -11,6 +11,8 @@ rules:
     layout: "chromium"
     name: Chrome 网页与代码缓存
     description: 网页缓存和代码缓存，下次访问时可能需要重新下载。
+    translations:
+      en: {name: "Chrome web and code caches", description: "Web and code caches may need to be downloaded again on the next visit."}
     mode: inventory
     smart: true
     appCache: com.google.Chrome
@@ -29,6 +31,8 @@ rules:
     layout: "chromiumSupport"
     name: Chrome 着色器与 GPU 缓存
     description: Google Chrome 在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    translations:
+      en: {name: "Chrome shader and GPU caches", description: "Google Chrome GPU, Dawn and shader caches in Application Support."}
     mode: inventory
     smart: true
     appCache: com.google.Chrome
@@ -47,6 +51,8 @@ rules:
     layout: "chromium"
     name: Chromium 网页与代码缓存
     description: Chromium 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    translations:
+      en: {name: "Chromium web and code caches", description: "Chromium HTTP disk cache and JS/WASM code cache."}
     mode: inventory
     smart: true
     appCache: org.chromium.Chromium
@@ -65,6 +71,8 @@ rules:
     layout: "chromium"
     name: Edge 网页与代码缓存
     description: Microsoft Edge 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    translations:
+      en: {name: "Edge web and code caches", description: "Microsoft Edge HTTP disk cache and JS/WASM code cache."}
     mode: inventory
     smart: true
     appCache: com.microsoft.edgemac
@@ -83,6 +91,8 @@ rules:
     layout: "chromiumSupport"
     name: Edge 着色器与 GPU 缓存
     description: Microsoft Edge 在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    translations:
+      en: {name: "Edge shader and GPU caches", description: "Microsoft Edge GPU, Dawn and shader caches in Application Support."}
     mode: inventory
     smart: true
     appCache: com.microsoft.edgemac
@@ -101,6 +111,8 @@ rules:
     layout: "chromium"
     name: Brave 网页与代码缓存
     description: Brave 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    translations:
+      en: {name: "Brave web and code caches", description: "Brave HTTP disk cache and JS/WASM code cache."}
     mode: inventory
     smart: true
     appCache: com.brave.Browser
@@ -119,6 +131,8 @@ rules:
     layout: "chromiumSupport"
     name: Brave 着色器与 GPU 缓存
     description: Brave 在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    translations:
+      en: {name: "Brave shader and GPU caches", description: "Brave GPU, Dawn and shader caches in Application Support."}
     mode: inventory
     smart: true
     appCache: com.brave.Browser
@@ -137,6 +151,8 @@ rules:
     layout: "chromium"
     name: Arc 网页与代码缓存
     description: Arc 浏览器的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    translations:
+      en: {name: "Arc web and code caches", description: "Arc HTTP disk cache and JS/WASM code cache."}
     mode: inventory
     smart: true
     appCache: company.thebrowser.Browser
@@ -155,6 +171,8 @@ rules:
     layout: "chromiumSupport"
     name: Arc 着色器与 GPU 缓存
     description: Arc 浏览器在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    translations:
+      en: {name: "Arc shader and GPU caches", description: "Arc GPU, Dawn and shader caches in Application Support."}
     mode: inventory
     smart: true
     appCache: company.thebrowser.Browser
@@ -173,6 +191,8 @@ rules:
     layout: "chromium"
     name: Dia 网页与代码缓存
     description: Dia 浏览器的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    translations:
+      en: {name: "Dia web and code caches", description: "Dia HTTP disk cache and JS/WASM code cache."}
     mode: inventory
     smart: true
     appCache: company.thebrowser.dia
@@ -191,6 +211,8 @@ rules:
     layout: "chromiumSupport"
     name: Dia 着色器与 GPU 缓存
     description: Dia 浏览器在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    translations:
+      en: {name: "Dia shader and GPU caches", description: "Dia GPU, Dawn and shader caches in Application Support."}
     mode: inventory
     smart: true
     appCache: company.thebrowser.dia
@@ -209,6 +231,8 @@ rules:
     layout: "chromium"
     name: Vivaldi 网页与代码缓存
     description: Vivaldi 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    translations:
+      en: {name: "Vivaldi web and code caches", description: "Vivaldi HTTP disk cache and JS/WASM code cache."}
     mode: inventory
     smart: true
     appCache: com.vivaldi.Vivaldi
@@ -227,6 +251,8 @@ rules:
     layout: "chromiumSupport"
     name: Vivaldi 着色器与 GPU 缓存
     description: Vivaldi 在 Application Support 中的 GPU、Dawn 与着色器缓存。
+    translations:
+      en: {name: "Vivaldi shader and GPU caches", description: "Vivaldi GPU, Dawn and shader caches in Application Support."}
     mode: inventory
     smart: true
     appCache: com.vivaldi.Vivaldi
@@ -245,6 +271,8 @@ rules:
     layout: "chromium"
     name: Opera 网页与代码缓存
     description: Opera 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
+    translations:
+      en: {name: "Opera web and code caches", description: "Opera HTTP disk cache and JS/WASM code cache."}
     mode: inventory
     smart: true
     appCache: com.operasoftware.Opera
@@ -263,6 +291,8 @@ rules:
     layout: "firefox"
     name: Firefox 网页缓存
     description: Firefox 各配置文件下的 cache2 HTTP 磁盘缓存。
+    translations:
+      en: {name: "Firefox web cache", description: "The cache2 HTTP disk cache in each Firefox profile."}
     mode: inventory
     smart: true
     appCache: org.mozilla.firefox
@@ -281,6 +311,8 @@ rules:
     layout: "firefox"
     name: Zen 浏览器缓存
     description: Zen 浏览器各配置文件下的 cache2 HTTP 磁盘缓存。
+    translations:
+      en: {name: "Zen browser cache", description: "The cache2 HTTP disk cache in each Zen browser profile."}
     mode: inventory
     smart: true
     appCache: app.zen-browser.zen
@@ -300,6 +332,8 @@ rules:
     layout: "editor"
     name: VS Code 缓存
     description: 编辑器缓存。保留设置、工作区和会话日志。移走后可能需要重建代码缓存或重新下载扩展。
+    translations:
+      en: {name: "VS Code cache", description: "Keeps editor settings, workspaces and session logs. Code caches may need rebuilding and extensions may need downloading again."}
     mode: inventory
     smart: true
     appCache: com.microsoft.VSCode
@@ -318,6 +352,8 @@ rules:
     layout: "editor"
     name: Cursor 缓存
     description: 编辑器缓存。保留设置、工作区和会话日志。移走后可能需要重建代码缓存或重新下载扩展。
+    translations:
+      en: {name: "Cursor cache", description: "Keeps editor settings, workspaces and session logs. Code caches may need rebuilding and extensions may need downloading again."}
     mode: inventory
     smart: true
     appCache: com.todesktop.230313mzl4w4u92
@@ -336,6 +372,8 @@ rules:
     layout: "editor"
     name: Windsurf 缓存
     description: 编辑器缓存。保留设置、工作区和会话日志。移走后可能需要重建代码缓存或重新下载扩展。
+    translations:
+      en: {name: "Windsurf cache", description: "Keeps editor settings, workspaces and session logs. Code caches may need rebuilding and extensions may need downloading again."}
     mode: inventory
     smart: true
     appCache: com.exafunction.windsurf
@@ -354,6 +392,8 @@ rules:
     layout: "zed"
     name: Zed 编辑器缓存
     description: Zed 的网络缓存、语言服务缓存与自动更新缓存，保留编辑器数据库。
+    translations:
+      en: {name: "Zed editor cache", description: "Zed network, language server and update caches. Keeps editor databases."}
     mode: inventory
     smart: true
     appCache: dev.zed.Zed
@@ -372,6 +412,8 @@ rules:
     layout: "sublime"
     name: Sublime Text 缓存
     description: Sublime Text 4 的语法编译缓存与项目符号索引缓存。
+    translations:
+      en: {name: "Sublime Text cache", description: "Sublime Text 4 compiled syntax and project symbol index caches."}
     mode: inventory
     smart: true
     appCache: com.sublimetext.4
@@ -391,6 +433,8 @@ rules:
     layout: "url"
     name: ChatGPT 网络缓存
     description: ChatGPT 桌面端的 URLCache 网络缓存。
+    translations:
+      en: {name: "ChatGPT network cache", description: "URLCache network responses for the ChatGPT desktop app."}
     mode: inventory
     smart: true
     appCache: com.openai.chat
@@ -409,6 +453,8 @@ rules:
     layout: "url"
     name: Claude 网络缓存
     description: Claude 桌面端的 URLCache 网络缓存。
+    translations:
+      en: {name: "Claude network cache", description: "URLCache network responses for the Claude desktop app."}
     mode: inventory
     smart: true
     appCache: com.anthropic.claudefordesktop
@@ -427,6 +473,8 @@ rules:
     layout: "electron"
     name: Claude 渲染与代码缓存
     description: Claude 桌面端的 Electron 网页、代码与 GPU 缓存。
+    translations:
+      en: {name: "Claude rendering and code caches", description: "Electron web, code and GPU caches for the Claude desktop app."}
     mode: inventory
     smart: true
     appCache: com.anthropic.claudefordesktop
@@ -445,6 +493,8 @@ rules:
     layout: "url"
     name: LM Studio 网络缓存
     description: LM Studio 的系统网络缓存，保留本地模型与对话记录。
+    translations:
+      en: {name: "LM Studio network cache", description: "LM Studio system network cache. Keeps local models and conversations."}
     mode: inventory
     smart: true
     appCache: com.lmstudio.lmstudio
@@ -464,6 +514,8 @@ rules:
     layout: "iina"
     name: IINA 预览缓存
     description: 缩略图缓存，下次预览时会重新生成。
+    translations:
+      en: {name: "IINA preview cache", description: "Thumbnails are regenerated on the next preview."}
     mode: inventory
     smart: true
     appCache: com.colliderli.iina
@@ -482,6 +534,8 @@ rules:
     layout: "figma"
     name: Figma 桌面缓存
     description: Figma 的网页、代码与 GPU 缓存，保留账户与本地设置。
+    translations:
+      en: {name: "Figma desktop cache", description: "Figma web, code and GPU caches. Keeps accounts and local settings."}
     mode: inventory
     smart: true
     appCache: com.figma.Desktop
@@ -500,6 +554,8 @@ rules:
     layout: "partition"
     name: Notion 网页与分区缓存
     description: Notion 桌面端的网页、代码与 GPU 缓存，保留登录状态。
+    translations:
+      en: {name: "Notion web and partition caches", description: "Notion desktop web, code and GPU caches. Keeps sign-in state."}
     mode: inventory
     smart: true
     appCache: notion.id
@@ -518,6 +574,8 @@ rules:
     layout: "electron"
     name: Obsidian 渲染缓存
     description: Obsidian 桌面端的网页、代码与 GPU 缓存，不涉及笔记库。
+    translations:
+      en: {name: "Obsidian rendering cache", description: "Obsidian desktop web, code and GPU caches. Vaults are excluded."}
     mode: inventory
     smart: true
     appCache: md.obsidian
@@ -536,6 +594,8 @@ rules:
     layout: "electron"
     name: Discord 渲染缓存
     description: Discord 的网页、代码与 GPU 缓存，保留账户与聊天记录。
+    translations:
+      en: {name: "Discord rendering cache", description: "Discord web, code and GPU caches. Keeps accounts and chat history."}
     mode: inventory
     smart: true
     appCache: com.hnc.Discord
@@ -554,6 +614,8 @@ rules:
     layout: "electron"
     name: Slack 渲染缓存
     description: Slack 的网页、代码与 GPU 缓存，保留工作区配置。
+    translations:
+      en: {name: "Slack rendering cache", description: "Slack web, code and GPU caches. Keeps workspace settings."}
     mode: inventory
     smart: true
     appCache: com.tinyspeck.slackmacgap
@@ -572,6 +634,8 @@ rules:
     layout: "partition"
     name: Postman 渲染缓存
     description: Postman 桌面端的网页、代码与 GPU 缓存，保留接口集合。
+    translations:
+      en: {name: "Postman rendering cache", description: "Postman desktop web, code and GPU caches. Keeps collections."}
     mode: inventory
     smart: true
     appCache: com.postmanlabs.mac
@@ -590,6 +654,8 @@ rules:
     layout: "lark"
     name: 飞书缓存
     description: 飞书 / Lark 桌面端的磁盘网页、代码与 GPU 缓存。
+    translations:
+      en: {name: "Lark cache", description: "Disk, code and GPU caches for the Lark desktop app."}
     mode: inventory
     smart: true
     appCache: com.electron.lark
@@ -608,6 +674,8 @@ rules:
     layout: "spotify"
     name: Spotify 音频流缓存
     description: Spotify 在本地缓存的流媒体分片文件。
+    translations:
+      en: {name: "Spotify streaming cache", description: "Spotify streaming media segments cached locally."}
     mode: inventory
     smart: true
     appCache: com.spotify.client
@@ -626,6 +694,8 @@ rules:
     layout: "url"
     name: 网易云音乐网络缓存
     description: 网易云音乐的系统网络与 WebKit 缓存。
+    translations:
+      en: {name: "NetEase Cloud Music network cache", description: "NetEase Cloud Music system network and WebKit caches."}
     mode: inventory
     smart: true
     appCache: com.netease.163music
@@ -644,6 +714,8 @@ rules:
     layout: "url"
     name: QQ 音乐网络缓存
     description: QQ 音乐桌面端的系统网络与 WebKit 缓存。
+    translations:
+      en: {name: "QQ Music network cache", description: "QQ Music desktop system network and WebKit caches."}
     mode: inventory
     smart: true
     appCache: com.tencent.QQMusicMac
@@ -662,6 +734,8 @@ rules:
     layout: "url"
     name: Telegram 网络缓存
     description: Telegram 的系统 URLCache 网络缓存，保留聊天媒体与消息。
+    translations:
+      en: {name: "Telegram network cache", description: "Telegram system URLCache. Keeps chat media and messages."}
     mode: inventory
     smart: true
     appCache: ru.keepcoder.Telegram
@@ -680,6 +754,8 @@ rules:
     layout: "url"
     name: Zoom 网络缓存
     description: Zoom 的系统网络与 WebKit 缓存。
+    translations:
+      en: {name: "Zoom network cache", description: "Zoom system network and WebKit caches."}
     mode: inventory
     smart: true
     appCache: us.zoom.xos
@@ -698,6 +774,8 @@ rules:
     layout: "url"
     name: 腾讯会议网络缓存
     description: 腾讯会议的系统网络与 WebKit 缓存。
+    translations:
+      en: {name: "Tencent Meeting network cache", description: "Tencent Meeting system network and WebKit caches."}
     mode: inventory
     smart: true
     appCache: com.tencent.meeting
@@ -716,6 +794,8 @@ rules:
     layout: "url"
     name: QQ 网络缓存
     description: QQ 桌面端的系统网络与 WebKit 缓存，保留聊天记录。
+    translations:
+      en: {name: "QQ network cache", description: "QQ desktop system network and WebKit caches. Keeps chat history."}
     mode: inventory
     smart: true
     appCache: com.tencent.qq
@@ -734,6 +814,8 @@ rules:
     layout: "url"
     name: Sketch 网络缓存
     description: Sketch 的系统网络与 WebKit 缓存。
+    translations:
+      en: {name: "Sketch network cache", description: "Sketch system network and WebKit caches."}
     mode: inventory
     smart: true
     appCache: com.bohemiancoding.sketch3
@@ -752,6 +834,8 @@ rules:
     layout: "url"
     name: Blender 网络缓存
     description: Blender 的系统网络缓存。
+    translations:
+      en: {name: "Blender network cache", description: "Blender system network cache."}
     mode: inventory
     smart: true
     appCache: org.blenderfoundation.blender
@@ -770,6 +854,8 @@ rules:
     layout: "url"
     name: DaVinci Resolve 网络缓存
     description: DaVinci Resolve 的系统网络缓存，保留工程与素材。
+    translations:
+      en: {name: "DaVinci Resolve network cache", description: "DaVinci Resolve system network cache. Keeps projects and media."}
     mode: inventory
     smart: true
     appCache: com.blackmagic-design.DaVinciResolve
@@ -781,6 +867,8 @@ rules:
   logs.vscode:
     name: "Code 旧会话日志"
     description: "仅检查超过 30 天的会话日志。移走后旧问题可能无法追溯。"
+    translations:
+      en: {name: "Old Code session logs", description: "Checks only session logs older than 30 days. Removing these logs may hinder troubleshooting."}
     type: log.editor
     action: review
     defaultSelected: true
@@ -799,6 +887,8 @@ rules:
   logs.cursor:
     name: "Cursor 旧会话日志"
     description: "仅检查超过 30 天的会话日志。移走后旧问题可能无法追溯。"
+    translations:
+      en: {name: "Old Cursor session logs", description: "Checks only session logs older than 30 days. Removing these logs may hinder troubleshooting."}
     type: log.editor
     action: review
     defaultSelected: true
@@ -817,6 +907,8 @@ rules:
   logs.windsurf:
     name: "Windsurf 旧会话日志"
     description: "仅检查超过 30 天的会话日志。移走后旧问题可能无法追溯。"
+    translations:
+      en: {name: "Old Windsurf session logs", description: "Checks only session logs older than 30 days. Removing these logs may hinder troubleshooting."}
     type: log.editor
     action: review
     defaultSelected: true
@@ -835,6 +927,8 @@ rules:
   ai.codex:
     name: "Codex 网页预览缓存"
     description: "仅检查预览分区的网页与代码缓存，保留会话、登录态和本地数据库。"
+    translations:
+      en: {name: "Codex web preview cache", description: "Checks web and code caches in the preview partition only. Keeps sessions, sign-in state and local databases."}
     type: cache.application.ai
     action: review
     defaultSelected: true
@@ -854,6 +948,8 @@ rules:
   ai.t3code:
     name: "T3 Code 网页预览缓存"
     description: "仅检查预览分区的网页与代码缓存，保留会话、登录态和本地数据库。"
+    translations:
+      en: {name: "T3 Code web preview cache", description: "Checks web and code caches in the preview partition only. Keeps sessions, sign-in state and local databases."}
     type: cache.application.ai
     action: review
     defaultSelected: true
@@ -873,6 +969,8 @@ rules:
   ai.t3code-alpha:
     name: "T3 Code Alpha 网页预览缓存"
     description: "仅检查预览分区的网页与代码缓存，保留会话、登录态和本地数据库。"
+    translations:
+      en: {name: "T3 Code Alpha web preview cache", description: "Checks web and code caches in the preview partition only. Keeps sessions, sign-in state and local databases."}
     type: cache.application.ai
     action: review
     defaultSelected: true
@@ -892,6 +990,8 @@ rules:
   browser.ardia:
     name: Ardia 网页与代码缓存
     description: 仅匹配浏览器配置下的网页与代码缓存，保留站点存储和离线内容。
+    translations:
+      en: {name: "Ardia web and code caches", description: "Matches browser profile web and code caches only. Keeps site storage and offline content."}
     type: cache.application.browser
     action: review
     defaultSelected: true
@@ -911,6 +1011,8 @@ rules:
   browser.helium:
     name: Helium 网页与代码缓存
     description: 仅匹配已识别的 Chromium 缓存文件，保留扩展、登录状态和离线站点。
+    translations:
+      en: {name: "Helium web and code caches", description: "Matches recognized Chromium cache files only. Keeps extensions, sign-in state and offline sites."}
     type: cache.application.browser
     action: review
     defaultSelected: true
@@ -930,6 +1032,8 @@ rules:
   app.filo:
     name: Filo 渲染缓存
     description: 只检查正式环境中的网页、代码和图形缓存，保留配置、账户和其他环境。
+    translations:
+      en: {name: "Filo rendering cache", description: "Checks web, code and graphics caches in production only. Keeps settings, accounts and other environments."}
     type: cache.application
     action: review
     defaultSelected: true
@@ -949,6 +1053,8 @@ rules:
   app.legcord:
     name: Legcord 网页缓存
     description: 仅检查已识别的网页响应缓存，保留会话和本地设置。
+    translations:
+      en: {name: "Legcord web cache", description: "Checks recognized web response caches only. Keeps sessions and local settings."}
     type: cache.application
     action: review
     defaultSelected: true
@@ -969,6 +1075,8 @@ rules:
   app.ugreen-nas:
     name: 绿联云渲染缓存
     description: 仅检查网页、代码和图形缓存，保留账户、同步数据库和离线文件。
+    translations:
+      en: {name: "UGREEN Cloud rendering cache", description: "Checks web, code and graphics caches only. Keeps accounts, sync databases and offline files."}
     type: cache.application
     action: review
     defaultSelected: true

@@ -8,6 +8,8 @@ rules:
     section: "logs"
     name: 旧日志
     description: 移走超过 30 天的应用日志后，可能无法追溯旧故障。
+    translations:
+      en: {name: "Old logs", description: "Removing app logs older than 30 days may make past issues harder to diagnose."}
     mode: inventory
     smart: true
     root: logs
@@ -26,6 +28,8 @@ rules:
     section: "thumbs"
     name: 过期缩略图
     description: 检查已退出应用的缩略图缓存。
+    translations:
+      en: {name: "Expired thumbnails", description: "Checks thumbnail caches for closed apps."}
     mode: inventory
     smart: true
     root: caches
@@ -44,6 +48,8 @@ rules:
     section: "thumbs"
     name: 过期临时缓存
     description: 检查已退出应用的临时缓存文件。
+    translations:
+      en: {name: "Expired temporary caches", description: "Checks temporary cache files for closed apps."}
     mode: inventory
     smart: true
     root: caches
@@ -62,6 +68,8 @@ rules:
     section: "updates"
     name: 旧版更新包
     description: 检查已退出应用的 Sparkle 下载缓存，仅核对早于当前安装版本的更新包。
+    translations:
+      en: {name: "Old app updates", description: "Checks Sparkle downloads for closed apps. Only updates older than the installed version are eligible."}
     mode: inventory
     smart: true
     root: caches
@@ -79,6 +87,8 @@ rules:
     permission: "downloads"
     name: 安装包
     description: 仅移走下载目录顶层的 DMG、PKG 安装包，重新安装可能需要联网。
+    translations:
+      en: {name: "Installers", description: "Moves only top-level DMG and PKG installers in Downloads. Reinstallation may require internet access."}
     mode: inventory
     root: downloads
     under: []
@@ -89,6 +99,8 @@ rules:
   diagnostics.old:
     name: "旧诊断报告"
     description: "保留最近 30 天的诊断信息，移走旧报告可能影响故障排查。"
+    translations:
+      en: {name: "Old diagnostic reports", description: "Keeps the last 30 days of diagnostics. Removing older reports may hinder troubleshooting."}
     type: log.diagnostic
     action: review
     defaultSelected: true
@@ -105,6 +117,8 @@ rules:
   downloads.partial:
     name: "未完成下载"
     description: "未完成的浏览器下载，移走后无法从原进度续传，需要重新下载。"
+    translations:
+      en: {name: "Incomplete downloads", description: "Incomplete browser downloads cannot be resumed after removal. Download again from the start."}
     type: download.partial
     action: review
     defaultSelected: false

@@ -10,6 +10,8 @@ projectTemplates:
     defaultSelected: false
     effect: "reinstall"
     description: "移走后需重新安装依赖，离线环境可能无法恢复。"
+    translations:
+      en: {description: "Dependencies must be reinstalled after removal. Offline recovery may fail."}
     permission: "projects"
 
   project.web:
@@ -22,6 +24,8 @@ projectTemplates:
     defaultSelected: false
     effect: "rebuild"
     description: "前端构建或框架缓存目录，下次构建或启动开发服务会自动重新生成。"
+    translations:
+      en: {name: "Web build", description: "Web build outputs and framework caches are regenerated on the next build or development server launch."}
     permission: "projects"
 
   project.rust:
@@ -35,6 +39,8 @@ projectTemplates:
     defaultSelected: false
     effect: "rebuild"
     description: "Cargo 编译产物目录，下次运行 cargo build 会重新编译。"
+    translations:
+      en: {description: "Cargo recompiles these outputs the next time you run cargo build."}
     permission: "projects"
 
   project.maven:
@@ -48,6 +54,8 @@ projectTemplates:
     defaultSelected: false
     effect: "rebuild"
     description: "Maven 编译产物目录，下次运行 mvn compile 会重新生成。"
+    translations:
+      en: {description: "Maven regenerates these outputs the next time you run mvn compile."}
     permission: "projects"
 
   project.python-env:
@@ -60,6 +68,8 @@ projectTemplates:
     defaultSelected: false
     effect: "reinstall"
     description: "虚拟环境目录，移走后可按依赖文件重新创建。"
+    translations:
+      en: {description: "Recreate this virtual environment from the project’s dependency files."}
     permission: "projects"
 
   project.python-cache:
@@ -72,6 +82,8 @@ projectTemplates:
     defaultSelected: false
     effect: "rebuild"
     description: "Python 字节码或检查工具缓存，下次运行时会自动重建。"
+    translations:
+      en: {name: "Python cache", description: "Python regenerates bytecode and checker caches on the next run."}
     permission: "projects"
 
   project.swiftpm:
@@ -85,6 +97,8 @@ projectTemplates:
     defaultSelected: false
     effect: "rebuild"
     description: "Swift 包编译产物目录，下次运行 swift build 会重新生成。"
+    translations:
+      en: {description: "Swift package outputs are regenerated on the next swift build."}
     permission: "projects"
 
   project.dart:
@@ -98,6 +112,8 @@ projectTemplates:
     defaultSelected: false
     effect: "rebuild"
     description: "Dart 工具缓存，下次运行 pub get 会自动重建。"
+    translations:
+      en: {description: "Dart tool caches are rebuilt on the next pub get."}
     permission: "projects"
 
   project.flutter:
@@ -111,6 +127,8 @@ projectTemplates:
     defaultSelected: false
     effect: "rebuild"
     description: "Flutter 构建产物目录，下次构建会自动重新生成。"
+    translations:
+      en: {description: "Flutter regenerates these outputs on the next build."}
     permission: "projects"
 
   project.zig:
@@ -123,6 +141,8 @@ projectTemplates:
     defaultSelected: false
     effect: "rebuild"
     description: "Zig 编译缓存与输出目录，下次运行 zig build 会重新生成。"
+    translations:
+      en: {description: "Zig rebuilds these caches and outputs on the next zig build."}
     permission: "projects"
 
   project.gradle:
@@ -134,6 +154,8 @@ projectTemplates:
     effect: "rebuild"
     permission: "projects"
     description: "下次构建需要重新编译。保留源码、签名材料和依赖。"
+    translations:
+      en: {description: "The next build must recompile. Source code, signing files and dependencies are kept."}
     extensions: [".class", ".dex", ".kotlin_module"]
 
   project.gradlecache:
@@ -145,6 +167,8 @@ projectTemplates:
     effect: "rebuild"
     permission: "tools"
     description: "多个项目共享的缓存，移走后构建可能变慢。保留离线依赖。"
+    translations:
+      en: {description: "Shared across projects. Removal may slow builds. Offline dependencies are kept."}
 
   project.android-ndk:
     name: "Android NDK"
@@ -157,6 +181,8 @@ projectTemplates:
     effect: "rebuild"
     permission: "projects"
     description: "Android 原生构建的中间产物，下次构建需要重新生成。"
+    translations:
+      en: {description: "The next Android native build must regenerate these intermediate files."}
     processes: ["ninja", "cmake", "clang", "clang++"]
     source: "Mole v1.78.0 purge_shared.sh:50"
 
@@ -172,4 +198,6 @@ projectTemplates:
     reason: "目录可能保留本地状态，暂时仅统计。"
     permission: "projects"
     description: "本地模块和依赖副本。"
+    translations:
+      en: {reason: "May contain local state. Size only.", description: "Local copies of modules and dependencies."}
     source: "Mole v1.78.0 purge_shared.sh:31"

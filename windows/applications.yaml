@@ -3,10 +3,14 @@ protect:
   - root: caches
     path: ["Google", "Chrome", "User Data", "Default", "Local Storage"]
     reason: 保留浏览器持久化数据。
+    translations:
+      en: {reason: "Keeps persistent browser data."}
 rules:
   browser.chrome:
     name: Chrome 网页与代码缓存
     description: 仅识别用户配置目录中的网页与代码缓存文件。
+    translations:
+      en: {name: "Chrome web and code caches", description: "Matches web and code cache files in user profiles only."}
     mode: inventory
     root: caches
     under: ["Google", "Chrome", "User Data"]

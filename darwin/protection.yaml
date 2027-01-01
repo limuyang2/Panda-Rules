@@ -1,17 +1,17 @@
 # Mole v1.78.0 core/base.sh:257-297。按完整路径段保护，不解释通配符。
 # 工具的 children 只决定统计范围，以下保护同时约束应用管理和空间分析。
 protect:
-  - {root: caches, path: ["pypoetry", "virtualenvs"], reason: "Poetry 的虚拟环境可能正被多个项目引用。"}
-  - {root: caches, path: ["pdm", "packages"], reason: "PDM 环境可能通过链接直接依赖已安装的软件包。"}
-  - {root: caches, path: ["pdm", "plugins"], reason: "PDM 为项目安装的插件需要保留。"}
-  - {root: caches, path: ["pnpm", "dlx"], reason: "pnpm dlx 运行环境可能仍在使用。"}
-  - {root: caches, path: ["org.R-project.R", "R", "renv"], reason: "R 项目可能直接链接到 renv 中的已安装包。"}
-  - {root: caches, path: ["llama.cpp"], reason: "包含用户主动下载的模型权重。"}
-  - {root: caches, path: ["Buzz"], reason: "可能包含语音识别模型、插件和用户样式。"}
-  - {root: caches, path: ["kitty"], reason: "终端的图形会话可能正在使用此目录。"}
-  - {root: caches, path: ["com.apple.FontRegistry"], reason: "系统字体注册信息由 macOS 管理。"}
-  - {root: caches, path: ["com.apple.Spotlight"], reason: "系统搜索索引由 macOS 管理。"}
-  - {root: caches, path: ["CloudKit"], reason: "可能包含尚未完成同步的数据。"}
+  - {root: caches, path: ["pypoetry", "virtualenvs"], reason: "Poetry 的虚拟环境可能正被多个项目引用。", translations: {en: {reason: "Multiple projects may reference these Poetry virtual environments."}}}
+  - {root: caches, path: ["pdm", "packages"], reason: "PDM 环境可能通过链接直接依赖已安装的软件包。", translations: {en: {reason: "PDM environments may link directly to installed packages."}}}
+  - {root: caches, path: ["pdm", "plugins"], reason: "PDM 为项目安装的插件需要保留。", translations: {en: {reason: "Keep plug-ins that PDM installed for projects."}}}
+  - {root: caches, path: ["pnpm", "dlx"], reason: "pnpm dlx 运行环境可能仍在使用。", translations: {en: {reason: "The pnpm dlx environment may still be in use."}}}
+  - {root: caches, path: ["org.R-project.R", "R", "renv"], reason: "R 项目可能直接链接到 renv 中的已安装包。", translations: {en: {reason: "R projects may link directly to packages installed in renv."}}}
+  - {root: caches, path: ["llama.cpp"], reason: "包含用户主动下载的模型权重。", translations: {en: {reason: "Contains model weights you downloaded."}}}
+  - {root: caches, path: ["Buzz"], reason: "可能包含语音识别模型、插件和用户样式。", translations: {en: {reason: "May contain speech recognition models, plug-ins and custom styles."}}}
+  - {root: caches, path: ["kitty"], reason: "终端的图形会话可能正在使用此目录。", translations: {en: {reason: "A graphical terminal session may be using this folder."}}}
+  - {root: caches, path: ["com.apple.FontRegistry"], reason: "系统字体注册信息由 macOS 管理。", translations: {en: {reason: "macOS manages system font registrations."}}}
+  - {root: caches, path: ["com.apple.Spotlight"], reason: "系统搜索索引由 macOS 管理。", translations: {en: {reason: "macOS manages the system search index."}}}
+  - {root: caches, path: ["CloudKit"], reason: "可能包含尚未完成同步的数据。", translations: {en: {reason: "May contain data that has not finished syncing."}}}
   # Mole v1.78.0 clean/user.sh:2456-2473。
-  - {root: caches, path: ["Dew", "Accounts"], reason: "Dew 的账户目录可能包含登录状态。"}
-  - {root: caches, path: ["t3code-updater", "pending"], reason: "待安装的更新包及其元数据需要由应用自行处理。"}
+  - {root: caches, path: ["Dew", "Accounts"], reason: "Dew 的账户目录可能包含登录状态。", translations: {en: {reason: "Dew account folders may contain sign-in state."}}}
+  - {root: caches, path: ["t3code-updater", "pending"], reason: "待安装的更新包及其元数据需要由应用自行处理。", translations: {en: {reason: "The app must manage its pending updates and their metadata."}}}

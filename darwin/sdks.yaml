@@ -9,15 +9,19 @@ rules:
     effect: reinstall
     permission: sdk
     reason: 共享工具与未经核实的组件受保护。移走指定版本后，依赖它的项目需要重新安装组件。
+    translations:
+      en: {description: "Counts installed versions of Android platforms, build tools, NDKs, system images and other components.", reason: "Shared tools and unverified components are protected. Projects relying on a removed version will need it reinstalled."}
     root: androidSDK
     components:
-      platforms: {name: Android 平台, layout: api, type: sdk.android.platform, defaultSelected: false, action: review}
+      platforms: {name: Android 平台, layout: api, type: sdk.android.platform, defaultSelected: false, action: review, translations: {en: {name: "Android platforms"}}}
       build-tools: {name: Build Tools, layout: version, type: sdk.android.buildTools, defaultSelected: false, action: review}
       cmdline-tools: {name: Command-line Tools, layout: versionOrLatest, protectedVersions: [latest], type: sdk.android.tools, defaultSelected: false, action: review}
-      system-images: {name: 系统镜像, layout: image, type: sdk.android.image, defaultSelected: false, action: review}
+      system-images: {name: 系统镜像, layout: image, type: sdk.android.image, defaultSelected: false, action: review, translations: {en: {name: "System images"}}}
       cmake: {name: CMake, layout: version, type: sdk.android.tools, defaultSelected: false, action: review}
       sources:
         name: Android 源码
+        translations:
+          en: {name: "Android sources"}
         layout: api
         type: sdk.android.source
         action: review
@@ -37,15 +41,15 @@ rules:
         internalLinks:
           - [toolchains, llvm, prebuilt, darwin-x86_64]
           - [toolchains, llvm, prebuilt, darwin-arm64]
-      platform-tools: {name: Platform Tools, layout: single, type: sdk.android.tools, defaultSelected: false, action: protect, reason: 多个开发工具共用 adb 和 fastboot。}
-      emulator: {name: Android Emulator, layout: single, type: sdk.android.emulator, defaultSelected: false, action: protect, reason: 模拟器程序由不同虚拟设备共用。}
+      platform-tools: {name: Platform Tools, layout: single, type: sdk.android.tools, defaultSelected: false, action: protect, reason: 多个开发工具共用 adb 和 fastboot。, translations: {en: {reason: "Several developer tools share adb and fastboot."}}}
+      emulator: {name: Android Emulator, layout: single, type: sdk.android.emulator, defaultSelected: false, action: protect, reason: 模拟器程序由不同虚拟设备共用。, translations: {en: {reason: "Virtual devices share the emulator executable."}}}
       tools: {name: SDK Tools, layout: single, type: sdk.android.tools, defaultSelected: false, action: protect}
       ndk-bundle: {name: Android NDK, layout: single, type: sdk.android.ndk, defaultSelected: false, action: protect}
-      extras: {name: 扩展组件, layout: pair, type: sdk.android.extension, defaultSelected: false, action: protect}
-      patcher: {name: SDK 补丁工具, layout: directory, type: sdk.android.tools, defaultSelected: false, action: protect}
-      add-ons: {name: 平台扩展, layout: directory, type: sdk.android.extension, defaultSelected: false, action: protect}
-      skins: {name: 模拟器外观, layout: single, type: sdk.android.extension, defaultSelected: false, action: protect}
-      fonts: {name: 字体, layout: single, type: sdk.android.extension, defaultSelected: false, action: protect}
+      extras: {name: 扩展组件, layout: pair, type: sdk.android.extension, defaultSelected: false, action: protect, translations: {en: {name: "Extras"}}}
+      patcher: {name: SDK 补丁工具, layout: directory, type: sdk.android.tools, defaultSelected: false, action: protect, translations: {en: {name: "SDK patcher"}}}
+      add-ons: {name: 平台扩展, layout: directory, type: sdk.android.extension, defaultSelected: false, action: protect, translations: {en: {name: "Platform add-ons"}}}
+      skins: {name: 模拟器外观, layout: single, type: sdk.android.extension, defaultSelected: false, action: protect, translations: {en: {name: "Emulator skins"}}}
+      fonts: {name: 字体, layout: single, type: sdk.android.extension, defaultSelected: false, action: protect, translations: {en: {name: "Fonts"}}}
     processes: [sdkmanager, avdmanager]
     under: []
     recursive: true
@@ -62,17 +66,19 @@ rules:
     effect: reinstall
     permission: sdk
     reason: 组件由 Xcode 管理，移走会影响编译和模拟器开发。
+    translations:
+      en: {description: "Counts installed device and simulator SDKs by Apple platform.", reason: "Xcode manages these components. Removal would affect builds and simulator development."}
     root: xcodeSDK
     components:
       MacOSX: {name: macOS, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
       iPhoneOS: {name: iOS, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
-      iPhoneSimulator: {name: iOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      iPhoneSimulator: {name: iOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect, translations: {en: {name: "iOS Simulator"}}}
       AppleTVOS: {name: tvOS, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
-      AppleTVSimulator: {name: tvOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      AppleTVSimulator: {name: tvOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect, translations: {en: {name: "tvOS Simulator"}}}
       WatchOS: {name: watchOS, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
-      WatchSimulator: {name: watchOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      WatchSimulator: {name: watchOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect, translations: {en: {name: "watchOS Simulator"}}}
       XROS: {name: visionOS, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
-      XRSimulator: {name: visionOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      XRSimulator: {name: visionOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect, translations: {en: {name: "visionOS Simulator"}}}
       DriverKit: {name: DriverKit, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
     under: []
     recursive: true
@@ -88,6 +94,8 @@ rules:
     effect: reinstall
     permission: sdk
     reason: 项目可能指定此 JDK。移走后需重新安装或修改构建配置。
+    translations:
+      en: {name: "Java JDK · User", description: "Counts JDK versions installed for your account.", reason: "Projects may require this JDK. Reinstall it or change the build configuration after removal."}
     root: userJDK
     under: []
     recursive: true
@@ -103,6 +111,8 @@ rules:
     effect: reinstall
     permission: sdk
     reason: 系统 JDK 可供多个用户和项目共用，保留安装目录。
+    translations:
+      en: {name: "Java JDK · System", description: "Counts system-wide JDK versions.", reason: "Multiple users and projects may share system JDKs. Keep their installation folders."}
     root: systemJDK
     under: []
     recursive: true
@@ -118,6 +128,8 @@ rules:
     effect: reinstall
     permission: sdk
     reason: 项目可能依赖此版本，移走后需重新安装或修改 global.json。
+    translations:
+      en: {name: ".NET SDK · User", description: "Counts .NET SDK versions installed for your account. Skips runtimes and package caches.", reason: "Projects may require this version. Reinstall it or update global.json after removal."}
     root: userDotnetSDK
     under: []
     recursive: true
@@ -133,6 +145,8 @@ rules:
     effect: reinstall
     permission: sdk
     reason: 共享工具链由安装程序管理，保留安装目录。
+    translations:
+      en: {name: ".NET SDK · System", description: "Counts system-wide .NET SDK versions. Skips runtimes and package caches.", reason: "The installer manages this shared toolchain. Keep its installation folder."}
     root: systemDotnetSDK
     under: []
     recursive: true

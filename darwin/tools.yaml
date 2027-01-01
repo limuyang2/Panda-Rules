@@ -9,6 +9,8 @@ rules:
     owner: "Homebrew"
     name: Homebrew 下载缓存
     description: 仅识别符合 Homebrew 命名格式的下载文件，跳过未完成的下载。
+    translations:
+      en: {name: "Homebrew download cache", description: "Matches Homebrew download names only. Skips incomplete downloads."}
     mode: inventory
     root: homebrewCache
     under: [downloads]
@@ -25,6 +27,8 @@ rules:
     processes: ["pod"]
     name: CocoaPods 下载缓存
     description: 仅识别 Release 和 External 缓存，不含项目中的 Pods 或本地仓库。
+    translations:
+      en: {name: "CocoaPods download cache", description: "Matches Release and External caches only. Excludes project Pods and local repositories."}
     mode: inventory
     root: cocoaPodsCache
     under: [Pods]
@@ -40,6 +44,8 @@ rules:
     owner: "Android Studio"
     name: Android Studio 索引
     description: 按版本识别 index 目录，跳过本地历史、插件和其他数据。
+    translations:
+      en: {name: "Android Studio indexes", description: "Finds index folders by version. Skips local history, plug-ins and other data."}
     mode: inventory
     root: androidStudioCache
     under: []
@@ -55,6 +61,8 @@ rules:
     owner: "JetBrains IDE"
     name: JetBrains IDE 索引
     description: 按产品和版本识别 index 目录，跳过本地历史、插件和其他数据。
+    translations:
+      en: {name: "JetBrains IDE indexes", description: "Finds index folders by product and version. Skips local history, plug-ins and other data."}
     mode: inventory
     root: jetBrainsCache
     under: []
@@ -70,6 +78,8 @@ rules:
     owner: "uv"
     name: uv 包缓存
     description: 识别 uv 在 ~/.cache/uv 中的版本化包与 wheel 缓存目录。
+    translations:
+      en: {name: "uv package cache", description: "Finds versioned package and wheel caches under ~/.cache/uv."}
     mode: inventory
     root: uvCache
     under: []
@@ -86,6 +96,8 @@ rules:
     processes: ["pnpm", "pnpx"]
     name: pnpm 包存储缓存
     description: 识别 ~/Library/pnpm/store 中的版本化内容寻址包存储。
+    translations:
+      en: {name: "pnpm package store", description: "Finds versioned content-addressable package stores in ~/Library/pnpm/store."}
     mode: inventory
     root: pnpmCache
     under: []
@@ -102,6 +114,8 @@ rules:
     processes: ["yarn", "yarnpkg"]
     name: Yarn 包缓存
     description: 识别 ~/Library/Caches/Yarn 中的版本化依赖缓存。
+    translations:
+      en: {name: "Yarn package cache", description: "Finds versioned dependency caches in ~/Library/Caches/Yarn."}
     mode: inventory
     root: yarnCache
     under: []
@@ -117,6 +131,8 @@ rules:
     owner: "Bun"
     name: Bun 包缓存
     description: 识别 ~/.bun/install/cache 中的依赖安装缓存。
+    translations:
+      en: {name: "Bun package cache", description: "Finds the dependency installation cache in ~/.bun/install/cache."}
     mode: inventory
     root: bunCache
     under: []
@@ -133,6 +149,8 @@ rules:
     children: ["repositories", "manifests", "Artifacts", "cache"]
     name: SwiftPM 包缓存
     description: 识别 ~/Library/Caches/org.swift.swiftpm 中的仓库与清单缓存。
+    translations:
+      en: {name: "SwiftPM package cache", description: "Finds repository and manifest caches in ~/Library/Caches/org.swift.swiftpm."}
     mode: inventory
     root: swiftPMCache
     under: []
@@ -149,6 +167,8 @@ rules:
     children: ["hosted", "hosted-hashes", "git"]
     name: Dart / Flutter Pub 缓存
     description: 识别 ~/.pub-cache 中的 hosted 与 git 缓存，保留全局可执行工具。
+    translations:
+      en: {name: "Dart / Flutter Pub cache", description: "Finds hosted and Git caches in ~/.pub-cache. Keeps global executables."}
     mode: inventory
     root: pubCache
     under: []
@@ -165,6 +185,8 @@ rules:
     children: ["downloads", "CompilationCache.noindex", "SDKStatCaches.noindex", "fsCachedData", "WebKit"]
     name: Xcode 编译与下载缓存
     description: 识别 ~/Library/Caches/com.apple.dt.Xcode 中的编译、SDK 与下载缓存。
+    translations:
+      en: {name: "Xcode build and download cache", description: "Finds build, SDK and download caches in ~/Library/Caches/com.apple.dt.Xcode."}
     mode: inventory
     root: xcodeCache
     under: []
@@ -177,10 +199,12 @@ rules:
     defaultSelected: false
     effect: "rebuild"
     permission: "tools"
-    owner: "iOS 模拟器"
+    owner: "iOS Simulator"
     children: ["dyld"]
     name: iOS 模拟器 dyld 缓存
     description: 识别 ~/Library/Developer/CoreSimulator/Caches/dyld 中的共享缓存。
+    translations:
+      en: {name: "iOS Simulator dyld cache", description: "Finds shared caches in ~/Library/Developer/CoreSimulator/Caches/dyld."}
     mode: inventory
     root: simulatorCache
     under: []
@@ -197,6 +221,8 @@ rules:
     processes: ["docker-buildx"]
     name: Docker Buildx 缓存
     description: 识别 ~/.docker/buildx/cache 中的镜像构建缓存。
+    translations:
+      en: {name: "Docker Buildx cache", description: "Finds image build caches in ~/.docker/buildx/cache."}
     mode: inventory
     root: dockerBuildxCache
     under: []
@@ -213,6 +239,8 @@ rules:
     processes: ["playwright"]
     name: Playwright 浏览器缓存
     description: 识别 ~/Library/Caches/ms-playwright 中下载的无头浏览器运行时。
+    translations:
+      en: {name: "Playwright browser cache", description: "Finds downloaded headless browser runtimes in ~/Library/Caches/ms-playwright."}
     mode: inventory
     root: playwrightCache
     under: []
@@ -229,6 +257,8 @@ rules:
     processes: ["tsserver"]
     name: TypeScript 类型缓存
     description: 识别 ~/Library/Caches/typescript 中按版本存放的类型定义缓存。
+    translations:
+      en: {name: "TypeScript type cache", description: "Finds versioned type definition caches in ~/Library/Caches/typescript."}
     mode: inventory
     root: typescriptCache
     under: []
@@ -244,6 +274,8 @@ rules:
     owner: "Electron"
     name: Electron 二进制缓存
     description: 识别 ~/Library/Caches/electron 中下载的 Electron 运行时归档。
+    translations:
+      en: {name: "Electron binary cache", description: "Finds downloaded Electron runtime archives in ~/Library/Caches/electron."}
     mode: inventory
     root: electronCache
     under: []
@@ -253,6 +285,8 @@ rules:
   tool.dart-analysis:
     name: "Dart 缓存"
     description: "分析服务器会重新建立索引，首次分析可能变慢。"
+    translations:
+      en: {name: "Dart cache", description: "The analysis server rebuilds indexes. The next analysis may take longer."}
     type: cache.tool.index
     action: review
     defaultSelected: false
@@ -272,6 +306,8 @@ rules:
   tool.nuget-http:
     name: "NuGet HTTP 缓存"
     description: "仅检查 HTTP 下载缓存，保留凭据插件和已安装包。"
+    translations:
+      en: {name: "NuGet HTTP cache", description: "Checks HTTP downloads only. Keeps credential plug-ins and installed packages."}
     type: cache.tool
     action: review
     defaultSelected: false
@@ -291,6 +327,8 @@ rules:
   tool.nuget-v3:
     name: "NuGet v3 缓存"
     description: "旧版 HTTP 下载缓存，离线还原可能受影响。"
+    translations:
+      en: {name: "NuGet v3 cache", description: "Older HTTP download cache. Removal may affect offline restores."}
     type: cache.tool
     action: review
     defaultSelected: false
@@ -310,6 +348,8 @@ rules:
   tool.corepack:
     name: "Corepack 缓存"
     description: "包管理器版本缓存，缺失时可能需要联网安装。"
+    translations:
+      en: {name: "Corepack cache", description: "Cached package manager versions may require internet access to reinstall."}
     type: cache.tool
     action: review
     defaultSelected: false
@@ -330,6 +370,8 @@ rules:
   tool.gh:
     name: "GitHub CLI 缓存"
     description: "只检查默认 HTTP 缓存，不包括认证和用户配置。"
+    translations:
+      en: {name: "GitHub CLI cache", description: "Checks the default HTTP cache only. Excludes authentication and user settings."}
     type: cache.tool
     action: review
     defaultSelected: false
@@ -349,6 +391,8 @@ rules:
   tool.poetry:
     name: Poetry 包与构建缓存
     description: 只检查构建归档和软件源缓存，保留已创建的虚拟环境。离线安装可能需要本地副本。
+    translations:
+      en: {name: "Poetry package and build cache", description: "Checks build archives and registry caches only. Keeps virtual environments. Offline installs may require local copies."}
     type: cache.tool.dependency
     action: review
     defaultSelected: false
@@ -369,6 +413,8 @@ rules:
   tool.pdm:
     name: PDM 下载与元数据缓存
     description: 仅检查哈希、HTTP、wheel 和元数据缓存。保留项目依赖与已安装的插件。
+    translations:
+      en: {name: "PDM downloads and metadata", description: "Checks hash, HTTP, wheel and metadata caches only. Keeps project dependencies and installed plug-ins."}
     type: cache.tool.dependency
     action: review
     defaultSelected: false
@@ -389,6 +435,8 @@ rules:
   tool.ruff:
     name: Ruff 检查缓存
     description: 只检查用户级代码检查缓存。下次分析时需要重新建立索引。
+    translations:
+      en: {name: "Ruff lint cache", description: "Checks user-level lint caches only. The next analysis must rebuild indexes."}
     type: cache.tool.index
     action: review
     defaultSelected: false
@@ -408,6 +456,8 @@ rules:
   tool.mypy:
     name: mypy 类型检查缓存
     description: 类型检查器会在下一次运行时重新生成分析结果。
+    translations:
+      en: {name: "mypy type cache", description: "The type checker regenerates analysis results on the next run."}
     type: cache.tool.index
     action: review
     defaultSelected: false
@@ -427,6 +477,8 @@ rules:
   tool.pnpm-metadata:
     name: pnpm 包元数据缓存
     description: 只检查已知版本的软件源元数据，保留 dlx 运行环境和依赖存储。
+    translations:
+      en: {name: "pnpm package metadata", description: "Checks known versions of registry metadata only. Keeps dlx environments and the dependency store."}
     type: cache.tool
     action: review
     defaultSelected: false
@@ -457,6 +509,8 @@ rules:
     base: userCache
     location: ["node-gyp"]
     reason: 头文件可能用于离线编译，当前只统计。
+    translations:
+      en: {name: "node-gyp build headers", description: "Versioned headers and downloads for building native Node modules.", reason: "Offline builds may need these headers. Size only."}
     under: []
     source: "Mole v1.78.0 dev.sh:2228-2229"
     mode: inventory
@@ -466,6 +520,8 @@ rules:
   tool.vite:
     name: Vite 全局缓存
     description: 只检查用户级的 Vite 缓存，项目内的构建结果单独核对。
+    translations:
+      en: {name: "Vite global cache", description: "Checks user-level Vite caches only. Review project outputs separately."}
     type: cache.tool.build
     action: review
     defaultSelected: false
@@ -485,6 +541,8 @@ rules:
   tool.webpack:
     name: webpack 全局构建缓存
     description: 下次打包需要重新构建部分模块，不涉及项目源码。
+    translations:
+      en: {name: "webpack global build cache", description: "The next bundle must rebuild some modules. Project source code is excluded."}
     type: cache.tool.build
     action: review
     defaultSelected: false
@@ -504,6 +562,8 @@ rules:
   tool.eslint:
     name: ESLint 全局检查缓存
     description: 下次检查时会重新分析代码，保留项目内配置。
+    translations:
+      en: {name: "ESLint global cache", description: "The next check analyzes code again. Project settings are kept."}
     type: cache.tool.index
     action: review
     defaultSelected: false
@@ -523,6 +583,8 @@ rules:
   tool.prettier:
     name: Prettier 全局格式化缓存
     description: 移走缓存后需要重新判断文件是否已格式化。
+    translations:
+      en: {name: "Prettier global cache", description: "After removal, the formatter must check files again to determine whether they are formatted."}
     type: cache.tool
     action: review
     defaultSelected: false
@@ -542,6 +604,8 @@ rules:
   tool.composer:
     name: Composer 软件包与元数据
     description: 只检查软件包归档和仓库元数据。保留版本库副本、认证配置与项目依赖。
+    translations:
+      en: {name: "Composer packages and metadata", description: "Checks package archives and repository metadata only. Keeps repository copies, authentication settings and project dependencies."}
     type: cache.tool.dependency
     action: review
     defaultSelected: false
@@ -562,6 +626,8 @@ rules:
   tool.zig:
     name: Zig 全局编译缓存
     description: 编译器会按需重建全局缓存，首次编译可能变慢。
+    translations:
+      en: {name: "Zig global compile cache", description: "The compiler regenerates the global cache as needed. The next build may take longer."}
     type: cache.tool.build
     action: review
     defaultSelected: false
@@ -591,6 +657,8 @@ rules:
     base: caches
     location: ["mise"]
     reason: 未核实自定义工具目录及其使用状态，仅统计默认路径。
+    translations:
+      en: {name: "mise tool version cache", description: "Measures the default cache folder. Keeps installed tools and version settings.", reason: "Custom tool folders and their usage are unverified. Only the default path is measured."}
     under: []
     source: "Mole v1.78.0 dev.sh:1489-1535"
     mode: inventory
@@ -610,6 +678,8 @@ rules:
     base: userCache
     location: ["pre-commit"]
     reason: 离线提交可能依赖现有钩子环境，暂时仅统计。
+    translations:
+      en: {name: "pre-commit hook environments", description: "Checks local environments and downloads used by Git hooks.", reason: "Offline commits may require existing hook environments. Size only."}
     under: []
     source: "Mole v1.78.0 dev.sh:7494"
     mode: inventory
@@ -629,6 +699,8 @@ rules:
     base: userCache
     location: ["prisma"]
     reason: 无法核实引擎是否仍在使用，离线时也可能无法重新下载。
+    translations:
+      en: {name: "Prisma engine downloads", description: "Measures downloaded database engines. Project databases are excluded.", reason: "Engine usage is unknown. Offline downloads may fail."}
     under: []
     source: "Mole v1.78.0 dev.sh:7424-7425"
     mode: inventory
@@ -648,6 +720,8 @@ rules:
     base: userCache
     location: ["opencode"]
     reason: 缓存可能包含本地依赖，尚不能确认可完整重建。
+    translations:
+      en: {name: "OpenCode tool cache", description: "Measures the default tool cache only. Excludes sessions, restore snapshots and diagnostic logs.", reason: "May contain local dependencies that cannot be fully rebuilt."}
     under: []
     source: "Mole v1.78.0 dev.sh:7426-7429"
     mode: inventory
@@ -667,6 +741,8 @@ rules:
     base: userCache
     location: ["gitlab-runner"]
     reason: 作业可能仍在运行，无法确认流水线中间结果能否恢复。
+    translations:
+      en: {name: "GitLab Runner job cache", description: "Measures local continuous integration job caches only.", reason: "Jobs may still be running. Intermediate pipeline results may be unrecoverable."}
     under: []
     source: "Mole v1.78.0 dev.sh:5461"
     mode: inventory
@@ -686,6 +762,8 @@ rules:
     base: userCache
     location: ["terraform"]
     reason: 可能包含离线提供程序和自定义构件，保留本地副本。
+    translations:
+      en: {name: "Terraform tool cache", description: "Measures the default tool cache without entering project folders.", reason: "May contain offline providers and custom artifacts. Keep local copies."}
     under: []
     source: "Mole v1.78.0 dev.sh:5455-5456"
     mode: inventory
@@ -705,6 +783,8 @@ rules:
     base: userCache
     location: ["bazel"]
     reason: 缓存可能与常驻构建服务和活动工作区共用，无法安全确认空闲。
+    translations:
+      en: {name: "Bazel workspace cache", description: "Measures the default build cache without running build tools.", reason: "Build servers and active workspaces may share this cache. Idle status cannot be verified safely."}
     under: []
     source: "Mole v1.78.0 dev.sh:5446"
     mode: inventory
@@ -724,6 +804,8 @@ rules:
     base: caches
     location: ["deno"]
     reason: 该目录可能保留站点持久化数据，不能整体作为可重建缓存。
+    translations:
+      en: {name: "Deno runtime and site data", description: "Counts dependencies, downloads and site data in the default runtime folder.", reason: "May contain persistent site data. The entire folder cannot be treated as rebuildable cache."}
     under: []
     source: "Mole v1.78.0 dev.sh:5448-5450, core/base.sh:393-396"
     mode: inventory
@@ -738,6 +820,8 @@ rules:
     action: inspect
     defaultSelected: false
     reason: 仅统计占用，保留离线依赖、构建服务状态和版本缓存。
+    translations:
+      en: {name: "Gradle dependencies and transforms", description: "Counts transforms, compiled scripts, generated Gradle JARs and repositories by version. Review the shared build cache separately.", reason: "Size only. Keeps offline dependencies, build service state and version caches."}
     effect: unknown
     permission: toolread
     root: gradleUserCache
@@ -757,6 +841,8 @@ rules:
     action: inspect
     defaultSelected: false
     reason: 程序可能仍在运行，当前只统计可执行文件。
+    translations:
+      en: {name: "Go executable cache", description: "Finds Go cache object folders ending in -d that contain only one executable.", reason: "The program may still be running. Executable size only."}
     effect: rebuild
     permission: toolread
     root: goExecutableCache
@@ -775,6 +861,8 @@ rules:
     action: inspect
     defaultSelected: false
     reason: 可能包含 IDE 正在使用的项目状态，仅统计。
+    translations:
+      en: {name: "Android Studio working cache", description: "Finds caches folders by IDE version. Skips indexes, plug-ins and local history.", reason: "May contain project state in use by the IDE. Size only."}
     effect: rebuild
     permission: toolread
     root: androidStudioData
@@ -793,6 +881,8 @@ rules:
     action: inspect
     defaultSelected: false
     reason: 暂未确认编译文件的使用状态，仅统计。
+    translations:
+      en: {name: "Kimi Code compile cache", description: "Measures the default compile folder only. Keeps sessions and user settings.", reason: "Usage of compiled files is unknown. Size only."}
     effect: rebuild
     permission: toolread
     root: tool.kimi-compile
@@ -811,6 +901,8 @@ rules:
     action: inspect
     defaultSelected: false
     reason: 保留当前运行环境使用的转译缓存。
+    translations:
+      en: {name: "Bun transpiler cache", description: "Counts standalone .pile files separately from the package manager’s download cache.", reason: "Keeps the transpiler cache used by the current runtime."}
     effect: rebuild
     permission: toolread
     root: tool.bun-transpile

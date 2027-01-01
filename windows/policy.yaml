@@ -5,7 +5,14 @@ policy:
     tools: "请检查当前账户对主目录及本地应用数据中工具缓存的读取权限。保留依赖仓库、凭据和配置。"
     projects: "需要读取工作区内的项目标记和构建目录。只读检查，不运行构建脚本。"
     analysis: "仅查看所选目录的使用情况，无访问权限的位置会跳过。"
+  permissionTranslations:
+    en:
+      apps: "Allow read access to the local application data folder. Only known app cache layouts are measured."
+      tools: "Allow read access to tool folders in your home and local application data folders. Repositories, credentials and settings are kept."
+      projects: "Reads project markers and build folders without running build scripts. Read only."
+      analysis: "Measures the selected folder only. Inaccessible locations are skipped."
   sections: []
+
   workspaces: ["source", "repos", "Projects", "AndroidStudioProjects", "IdeaProjects"]
   maxDepth: 6
   skip: ["vendor", "node_modules", "target", "build", "dist", "out", "coverage", "venv", "__pycache__", "zig-out"]
@@ -31,6 +38,8 @@ policy:
     action: inspect
     permission: analysis
     description: 只统计用户明确选择的目录。
+    translations:
+      en: {description: "Measures only the folder you explicitly select."}
     protectNames: [".git", ".hg", ".svn", ".ssh", ".gnupg", ".env", "credentials"]
     protectExtensions: [".pem", ".p12", ".pfx", ".jks", ".keystore"]
     installers: []
