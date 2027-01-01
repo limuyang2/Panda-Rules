@@ -1,338 +1,251 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Panda 规则包 v2（引擎 1–11）",
+  "title": "Panda 规则包 v3",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "revision", "platform", "minEngine", "rules", "protect"],
+  "required": ["schemaVersion", "revision", "platform", "minEngine", "rules", "protect", "types", "policy"],
   "properties": {
-    "schemaVersion": { "const": 2 },
-    "revision": { "$ref": "#/$defs/positive" },
-    "platform": { "enum": ["darwin", "windows", "linux"] },
-    "minEngine": { "$ref": "#/$defs/positive" },
-    "policy": { "$ref": "#/$defs/policy" },
+    "schemaVersion": {"const": 3},
+    "revision": {"$ref": "#/$defs/positive"},
+    "platform": {"enum": ["darwin", "windows", "linux"]},
+    "minEngine": {"$ref": "#/$defs/positive", "minimum": 12},
+    "policy": {"$ref": "#/$defs/policy"},
     "rules": {
       "type": "object",
       "minProperties": 1,
       "maxProperties": 4096,
       "propertyNames": {
-        "type": "string", "maxLength": 96,
+        "type": "string",
+        "maxLength": 96,
         "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*$",
-        "not": { "pattern": "[^a-z0-9.-]" }
+        "not": {"pattern": "[^a-z0-9.-]"}
       },
-      "additionalProperties": { "$ref": "#/$defs/rule" }
+      "additionalProperties": {"$ref": "#/$defs/rule"}
     },
     "protect": {
-      "type": "array", "maxItems": 1024, "uniqueItems": true,
+      "type": "array",
+      "maxItems": 1024,
+      "uniqueItems": true,
       "items": {
-        "type": "object", "additionalProperties": false,
+        "type": "object",
+        "additionalProperties": false,
         "required": ["root", "path", "reason"],
         "properties": {
-          "root": { "$ref": "#/$defs/root" },
-          "path": { "$ref": "#/$defs/path" },
-          "reason": { "$ref": "#/$defs/text" }
+          "root": {"$ref": "#/$defs/root"},
+          "path": {"$ref": "#/$defs/path"},
+          "reason": {"$ref": "#/$defs/text"},
+          "translations": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 48,
+            "propertyNames": {"$ref": "#/$defs/locale"},
+            "additionalProperties": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {"reason": {"$ref": "#/$defs/text"}}
+            }
+          }
         }
+      }
+    },
+    "types": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1024,
+      "propertyNames": {"$ref": "#/$defs/typeId"},
+      "additionalProperties": {"$ref": "#/$defs/fileType"}
+    },
+    "fileGroups": {
+      "type": "array",
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type"],
+        "properties": {
+          "type": {"$ref": "#/$defs/typeId"},
+          "extensions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$", "not": {"pattern": "[^a-z0-9._-]"}}
+          },
+          "inApp": {"const": true},
+          "description": {"$ref": "#/$defs/text"},
+          "translations": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 48,
+            "propertyNames": {"$ref": "#/$defs/locale"},
+            "additionalProperties": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {"description": {"$ref": "#/$defs/text"}}
+            }
+          }
+        },
+        "oneOf": [{"required": ["extensions"]}, {"required": ["inApp"]}]
       }
     }
   },
   "allOf": [
     {
-      "if": { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 11 } } },
-      "then": { "properties": { "rules": { "additionalProperties": {
-        "if": { "properties": { "root": { "$ref": "#/$defs/sdkRoot" } } },
-        "then": {
-          "required": ["reason"],
-          "properties": {
-            "category": { "const": "sdk" }, "mode": { "const": "inventory" },
-            "action": { "enum": ["protect","review"] }, "effect": { "const": "reinstall" },
-            "recursive": { "const": true }, "under": { "maxItems": 0 },
-            "match": { "maxProperties": 0 }, "owner": false, "location": false,
-            "base": false, "layout": false, "smart": false
-          },
-          "if": { "properties": { "root": { "enum": ["androidSDK", "xcodeSDK"] } } },
-          "then": { "required": ["components"] },
-          "else": { "properties": { "components": false } }
-        },
-        "else": { "properties": { "category": { "not": { "const": "sdk" } }, "components": false } }
-      } } } },
-      "else": { "properties": {
-        "rules": { "additionalProperties": { "properties": {
-          "root": { "not": { "$ref": "#/$defs/sdkRoot" } },
-          "category": { "not": { "const": "sdk" } }, "components": false, "versionedChildren": false
-        } } },
-        "policy": { "properties": { "gradle": false, "projects": { "items": { "properties": { "versionedOutputs": false } } } } },
-        "protect": { "items": { "properties": { "root": { "not": { "$ref": "#/$defs/sdkRoot" } } } } }
-      } }
-    },
-    {
-      "if": { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 9 } } },
+      "if": {"properties": {"platform": {"const": "darwin"}}},
       "then": {
         "properties": {
-          "rules": { "additionalProperties": {
-            "if": { "properties": { "root": { "$ref": "#/$defs/toolRootV9" } } },
-            "then": {
-              "required": ["reason"],
-              "properties": {
-                "action": { "$ref": "#/$defs/inspectAction" },
-                "under": { "maxItems": 0 }, "recursive": { "const": true }
-              }
+          "rules": {
+            "additionalProperties": {
+              "if": {"properties": {"root": {"$ref": "#/$defs/sdkRoot"}}},
+              "then": {
+                "required": ["reason"],
+                "properties": {
+                  "mode": {"const": "inventory"},
+                  "action": {"enum": ["protect", "review"]},
+                  "effect": {"const": "reinstall"},
+                  "recursive": {"const": true},
+                  "under": {"maxItems": 0},
+                  "match": {"maxProperties": 0},
+                  "owner": false,
+                  "location": false,
+                  "base": false,
+                  "layout": false,
+                  "smart": false
+                },
+                "if": {"properties": {"root": {"enum": ["androidSDK", "xcodeSDK"]}}},
+                "then": {"required": ["components"]},
+                "else": {"properties": {"components": false}}
+              },
+              "else": {"properties": {"components": false}}
             }
-          } },
-          "policy": { "properties": { "projects": { "items": {
-            "if": { "properties": { "layout": { "$ref": "#/$defs/gradleSummary" } } },
-            "then": {
-              "required": ["reason", "outputs"],
-              "properties": { "action": { "$ref": "#/$defs/inspectAction" } }
-            }
-          } } } }
+          }
         }
       },
       "else": {
         "properties": {
-          "rules": { "additionalProperties": { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV9" } } } } },
-          "protect": { "items": { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV9" } } } } },
-          "policy": { "properties": { "projects": { "items": {
-            "properties": { "layout": { "not": { "$ref": "#/$defs/gradleSummary" } } }
-          } } } }
+          "rules": {
+            "additionalProperties": {
+              "properties": {"root": {"not": {"$ref": "#/$defs/sdkRoot"}}, "components": false, "versionedChildren": false}
+            }
+          },
+          "policy": {"properties": {"gradle": false, "projects": {"items": {"properties": {"versionedOutputs": false}}}}},
+          "protect": {"items": {"properties": {"root": {"not": {"$ref": "#/$defs/sdkRoot"}}}}}
         }
       }
     },
     {
-      "if": { "$ref": "#/$defs/portableTarget" },
+      "if": {"properties": {"platform": {"const": "darwin"}}},
+      "then": {
+        "properties": {
+          "rules": {
+            "additionalProperties": {
+              "if": {"properties": {"root": {"$ref": "#/$defs/sharedToolRoot"}}},
+              "then": {
+                "required": ["reason"],
+                "properties": {"under": {"maxItems": 0}, "recursive": {"const": true}},
+                "if": {"properties": {"action": {"const": "review"}}},
+                "then": {"required": ["processes"]}
+              }
+            }
+          },
+          "policy": {
+            "properties": {
+              "projects": {
+                "items": {
+                  "if": {"properties": {"layout": {"$ref": "#/$defs/gradleSummary"}}},
+                  "then": {
+                    "required": ["reason", "outputs"],
+                    "properties": {"action": {"$ref": "#/$defs/inspectAction"}}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "rules": {"additionalProperties": {"properties": {"root": {"not": {"$ref": "#/$defs/sharedToolRoot"}}}}},
+          "protect": {"items": {"properties": {"root": {"not": {"$ref": "#/$defs/sharedToolRoot"}}}}},
+          "policy": {
+            "properties": {"projects": {"items": {"properties": {"layout": {"not": {"$ref": "#/$defs/gradleSummary"}}}}}}
+          }
+        }
+      }
+    },
+    {
+      "if": {"$ref": "#/$defs/portableTarget"},
       "then": {
         "properties": {
           "policy": {
             "properties": {
-              "sections": { "maxItems": 0 },
+              "sections": {"maxItems": 0},
               "projects": {
                 "items": {
                   "properties": {
-                    "action": { "$ref": "#/$defs/inspectAction" },
-                    "layout": { "enum": ["artifact", "gradle", "gradleCache"] }
+                    "action": {"$ref": "#/$defs/inspectAction"},
+                    "layout": {"enum": ["artifact", "gradle", "gradleCache"]}
                   }
                 }
               },
-              "associations": { "maxItems": 0 },
-              "vendors": { "maxProperties": 0 },
-              "analysis": {
-                "properties": {
-                  "action": { "const": "inspect" },
-                  "installers": { "maxItems": 0 }
-                }
-              }
+              "associations": {"maxItems": 0},
+              "vendors": {"maxProperties": 0},
+              "analysis": {"properties": {"action": {"const": "inspect"}, "installers": {"maxItems": 0}}},
+              "orphans": false
             }
           },
-          "rules": { "additionalProperties": { "$ref": "#/$defs/portableRule" } },
-          "protect": { "items": { "properties": { "root": { "$ref": "#/$defs/portableRoot" } } } }
+          "rules": {"additionalProperties": {"$ref": "#/$defs/portableRule"}},
+          "protect": {"items": {"properties": {"root": {"$ref": "#/$defs/portableRoot"}}}}
         }
       },
       "else": {
         "properties": {
-          "rules": { "additionalProperties": { "properties": { "appId": false } } },
+          "rules": {"additionalProperties": {"properties": {"appId": false}}},
           "policy": {
-            "properties": {
-              "sections": { "minItems": 1 },
-              "analysis": { "properties": { "installers": { "minItems": 1 } } }
-            }
+            "properties": {"sections": {"minItems": 1}, "analysis": {"properties": {"installers": {"minItems": 1}}}}
           }
-        },
-        "not": { "properties": { "minEngine": { "const": 7 }, "platform": { "enum": ["windows", "linux"] } } }
+        }
       }
     },
     {
-      "if": { "properties": { "platform": { "const": "windows" } } },
-      "then": { "properties": { "rules": { "additionalProperties": { "properties": { "appId": { "pattern": "[.][eE][xX][eE]$" } } } } } },
-      "else": { "properties": { "rules": { "additionalProperties": { "properties": { "appId": { "pattern": "[.]desktop$" } } } } } }
-    },
-    {
-      "if": {
-        "properties": {
-          "minEngine": {
-            "minimum": 7
-          }
-        }
+      "if": {"properties": {"platform": {"const": "windows"}}},
+      "then": {
+        "properties": {"rules": {"additionalProperties": {"properties": {"appId": {"pattern": "[.][eE][xX][eE]$"}}}}}
       },
-      "then": {
-        "required": [
-          "policy"
-        ],
-        "properties": {
-          "rules": {
-            "additionalProperties": {
-              "required": [
-                "category",
-                "action",
-                "effect",
-                "permission"
-              ]
-            }
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "policy": false,
-          "protect": { "items": { "properties": { "root": { "not": { "pattern": "^tool[.]" } } } } },
-          "rules": {
-            "additionalProperties": {
-              "properties": {
-                "root": { "not": { "pattern": "^tool[.]" } },
-                "category": false,
-                "action": false,
-                "effect": false,
-                "permission": false,
-                "reason": false,
-                "section": false,
-                "owner": false,
-                "layout": false,
-                "base": false,
-                "location": false,
-                "source": false,
-                "processes": false,
-                "children": false
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": { "properties": { "minEngine": { "maximum": 4 } } },
-      "then": { "properties": { "rules": { "additionalProperties": { "not": { "required": ["appCache"] } } } } }
-    },
-    {
-      "if": { "properties": { "minEngine": { "maximum": 5 } } },
-      "then": {
-        "properties": {
-          "rules": {
-            "additionalProperties": {
-              "allOf": [
-                { "properties": { "root": { "not": { "const": "appSupport" } } } },
-                { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV6" } } } },
-                {
-                  "if": { "required": ["smart"] },
-                  "then": {
-                    "properties": {
-                      "match": {
-                        "required": ["olderThanDays"],
-                        "properties": { "olderThanDays": { "minimum": 30 } }
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "protect": {
-            "items": {
-              "allOf": [
-                { "properties": { "root": { "not": { "const": "appSupport" } } } },
-                { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV6" } } } }
-              ]
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": { "anyOf": [
-        { "$ref": "#/$defs/portableTarget" },
-        { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 6 } } }
-      ] },
-      "else": {
-        "properties": {
-          "rules": {
-            "additionalProperties": {
-              "allOf": [
-                { "properties": { "root": { "not": { "const": "appSupport" } } } },
-                { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV6" } } } }
-              ]
-            }
-          },
-          "protect": {
-            "items": {
-              "allOf": [
-                { "properties": { "root": { "not": { "const": "appSupport" } } } },
-                { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV6" } } } }
-              ]
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 4 } } },
-      "else": { "properties": { "rules": { "additionalProperties": { "not": { "required": ["smart"] } } } } }
-    },
-    {
-      "if": { "properties": { "minEngine": { "maximum": 2 } } },
-      "then": {
-        "properties": {
-          "rules": { "additionalProperties": { "properties": { "root": { "not": { "const": "goBuildCache" } } } } },
-          "protect": { "items": { "properties": { "root": { "not": { "const": "goBuildCache" } } } } }
-        }
-      }
-    },
-    {
-      "if": { "anyOf": [
-        { "$ref": "#/$defs/portableTarget" },
-        { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 2 } } }
-      ] },
-      "else": {
-        "properties": {
-          "rules": { "additionalProperties": { "properties": { "root": { "not": { "$ref": "#/$defs/toolRoot" } } } } },
-          "protect": { "items": { "properties": { "root": { "not": { "$ref": "#/$defs/toolRoot" } } } } }
-        }
-      }
-    },
-    {
-      "if": { "properties": { "platform": { "not": { "const": "darwin" } } } },
-      "then": {
-        "properties": {
-          "rules": {
-            "additionalProperties": {
-              "properties": { "root": { "not": { "const": "xcodeDerivedData" } } },
-              "not": { "required": ["appClosed"] }
-            }
-          },
-          "protect": {
-            "items": { "properties": { "root": { "not": { "const": "xcodeDerivedData" } } } }
-          }
-        }
-      }
+      "else": {"properties": {"rules": {"additionalProperties": {"properties": {"appId": {"pattern": "[.]desktop$"}}}}}}
     }
   ],
   "$defs": {
-    "componentNames": { "type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true, "items": { "$ref": "#/$defs/segment" } },
-    "sdkRoot": { "enum": ["androidSDK", "xcodeSDK", "userJDK", "systemJDK", "userDotnetSDK", "systemDotnetSDK"] },
-    "toolRootV9": { "enum": ["goExecutableCache", "gradleUserCache", "androidStudioData"] },
-    "gradleSummary": { "enum": ["gradleLocal", "gradleOutputs"] },
-    "portableTarget": {
-      "properties": { "platform": { "enum": ["windows", "linux"] }, "minEngine": { "minimum": 8 } }
-    },
-    "inspectAction": { "enum": ["inspect", "protect"] },
+    "componentNames": {"type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true, "items": {"$ref": "#/$defs/segment"}},
+    "sdkRoot": {"enum": ["androidSDK", "xcodeSDK", "userJDK", "systemJDK", "userDotnetSDK", "systemDotnetSDK"]},
+    "gradleSummary": {"enum": ["gradleLocal", "gradleOutputs"]},
+    "portableTarget": {"properties": {"platform": {"enum": ["windows", "linux"]}}},
+    "inspectAction": {"enum": ["inspect", "protect"]},
     "portableRoot": {
       "anyOf": [
-        { "enum": ["caches", "npmCache", "goBuildCache", "pipCache", "cargoCache", "mavenCache", "androidCache"] },
-        { "$ref": "#/$defs/namedTool" }
+        {"enum": ["caches", "npmCache", "goBuildCache", "pipCache", "cargoCache", "mavenCache", "androidCache"]},
+        {"$ref": "#/$defs/namedTool"}
       ]
     },
     "portableRule": {
       "properties": {
-        "mode": { "const": "inventory" },
-        "action": { "$ref": "#/$defs/inspectAction" },
-        "root": { "$ref": "#/$defs/portableRoot" },
-        "base": { "const": "caches" },
-        "appCache": false, "smart": false, "appClosed": false, "section": false
+        "mode": {"const": "inventory"},
+        "action": {"$ref": "#/$defs/inspectAction"},
+        "root": {"$ref": "#/$defs/portableRoot"},
+        "base": {"const": "caches"},
+        "appCache": false,
+        "smart": false,
+        "appClosed": false,
+        "section": false
       },
-      "if": { "properties": { "root": { "const": "caches" } } },
+      "if": {"properties": {"root": {"const": "caches"}}},
       "then": {
         "required": ["appId", "layout"],
-        "properties": {
-          "under": { "minItems": 1 },
-          "layout": { "enum": ["chromium", "firefox", "electron", "partition"] }
-        }
+        "properties": {"under": {"minItems": 1}, "layout": {"enum": ["chromium", "firefox", "electron", "partition"]}}
       },
-      "else": { "properties": { "appId": false, "layout": false } }
+      "else": {"properties": {"appId": false, "layout": false}}
     },
     "policy": {
       "type": "object",
@@ -350,12 +263,19 @@
       ],
       "properties": {
         "gradle": {
-          "type": "object", "additionalProperties": false,
+          "type": "object",
+          "additionalProperties": false,
           "required": ["moduleMarkers", "rootMarkers", "outputPaths"],
           "properties": {
-            "moduleMarkers": { "$ref": "#/$defs/componentNames" },
-            "rootMarkers": { "$ref": "#/$defs/componentNames" },
-            "outputPaths": { "type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true, "items": { "$ref": "#/$defs/path" } }
+            "moduleMarkers": {"$ref": "#/$defs/componentNames"},
+            "rootMarkers": {"$ref": "#/$defs/componentNames"},
+            "outputPaths": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "uniqueItems": true,
+              "items": {"$ref": "#/$defs/path"}
+            }
           }
         },
         "sections": {
@@ -365,25 +285,30 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-              "id",
-              "name",
-              "description"
-            ],
+            "required": ["id", "name", "description"],
             "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9.-]{0,95}$",
-                "not": {
-                  "pattern": "[^a-z0-9.-]"
+              "id": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
+              "name": {"$ref": "#/$defs/text"},
+              "description": {"$ref": "#/$defs/text"},
+              "translations": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 48,
+                "propertyNames": {"$ref": "#/$defs/locale"},
+                "additionalProperties": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": false,
+                  "properties": {"description": {"$ref": "#/$defs/text"}, "name": {"$ref": "#/$defs/text"}}
                 }
               },
-              "name": {
-                "$ref": "#/$defs/text"
+              "symbol": {
+                "type": "string",
+                "maxLength": 96,
+                "pattern": "^[a-z0-9]+(\\.[a-z0-9]+)*$",
+                "not": {"pattern": "[^a-z0-9.]"}
               },
-              "description": {
-                "$ref": "#/$defs/text"
-              }
+              "tone": {"$ref": "#/$defs/tone"}
             }
           }
         },
@@ -391,39 +316,23 @@
           "type": "object",
           "minProperties": 1,
           "maxProperties": 96,
-          "propertyNames": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9.-]{0,95}$",
-            "not": {
-              "pattern": "[^a-z0-9.-]"
-            }
-          },
-          "additionalProperties": {
-            "$ref": "#/$defs/text"
-          }
+          "propertyNames": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
+          "additionalProperties": {"$ref": "#/$defs/text"}
         },
         "workspaces": {
           "type": "array",
           "minItems": 1,
           "maxItems": 128,
           "uniqueItems": true,
-          "items": {
-            "$ref": "#/$defs/segment"
-          }
+          "items": {"$ref": "#/$defs/segment"}
         },
-        "maxDepth": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 8
-        },
+        "maxDepth": {"type": "integer", "minimum": 1, "maximum": 8},
         "skip": {
           "type": "array",
           "minItems": 1,
           "maxItems": 128,
           "uniqueItems": true,
-          "items": {
-            "$ref": "#/$defs/segment"
-          }
+          "items": {"$ref": "#/$defs/segment"}
         },
         "projects": {
           "type": "array",
@@ -433,112 +342,40 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-              "id",
-              "name",
-              "description",
-              "action",
-              "category",
-              "effect",
-              "permission",
-              "layout"
-            ],
+            "required": ["id", "name", "description", "action", "effect", "permission", "layout", "type", "defaultSelected"],
             "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9.-]{0,95}$",
-                "not": {
-                  "pattern": "[^a-z0-9.-]"
-                }
-              },
-              "name": {
-                "$ref": "#/$defs/text"
-              },
-              "description": {
-                "$ref": "#/$defs/text"
-              },
-              "action": {
-                "enum": [
-                  "review",
-                  "inspect",
-                  "protect"
-                ]
-              },
-              "permission": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9.-]{0,95}$",
-                "not": {
-                  "pattern": "[^a-z0-9.-]"
-                }
-              },
-              "reason": {
-                "$ref": "#/$defs/text"
-              },
-              "category": {
-                "enum": [
-                  "projectOutput",
-                  "projectDependency",
-                  "buildCache",
-                  "index",
-                  "temporary"
-                ]
-              },
+              "id": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
+              "name": {"$ref": "#/$defs/text"},
+              "description": {"$ref": "#/$defs/text"},
+              "action": {"enum": ["review", "inspect", "protect"]},
+              "permission": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
+              "reason": {"$ref": "#/$defs/text"},
               "effect": {
-                "enum": [
-                  "rebuild",
-                  "download",
-                  "reinstall",
-                  "diagnostics",
-                  "unknown",
-                  "settings",
-                  "session",
-                  "none"
-                ]
+                "enum": ["rebuild", "download", "reinstall", "diagnostics", "unknown", "settings", "session", "none"]
               },
-              "layout": {
-                "enum": [
-                  "artifact",
-                  "gradle",
-                  "gradleCache",
-                  "gradleLocal",
-                  "gradleOutputs",
-                  "xcode"
-                ]
-              },
-              "source": {
-                "$ref": "#/$defs/text"
-              },
+              "layout": {"enum": ["artifact", "gradle", "gradleCache", "gradleLocal", "gradleOutputs", "xcode"]},
+              "source": {"$ref": "#/$defs/text"},
               "markers": {
                 "type": "array",
                 "minItems": 1,
                 "maxItems": 128,
                 "uniqueItems": true,
-                "items": {
-                  "$ref": "#/$defs/segment"
-                }
+                "items": {"$ref": "#/$defs/segment"}
               },
-              "versionedOutputs": { "$ref": "#/$defs/componentNames" },
+              "versionedOutputs": {"$ref": "#/$defs/componentNames"},
               "outputs": {
                 "type": "array",
                 "minItems": 1,
                 "maxItems": 128,
                 "uniqueItems": true,
-                "items": {
-                  "$ref": "#/$defs/segment"
-                }
+                "items": {"$ref": "#/$defs/segment"}
               },
               "processes": {
                 "type": "array",
                 "minItems": 1,
                 "maxItems": 24,
                 "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "pattern": "^[a-zA-Z0-9._+-]{1,96}$",
-                  "not": {
-                    "pattern": "[^a-zA-Z0-9._+-]"
-                  }
-                }
+                "items": {"type": "string", "pattern": "^[a-zA-Z0-9._+-]{1,96}$", "not": {"pattern": "[^a-zA-Z0-9._+-]"}}
               },
               "extensions": {
                 "type": "array",
@@ -548,12 +385,35 @@
                 "items": {
                   "type": "string",
                   "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$",
-                  "not": {
-                    "pattern": "[^a-z0-9._-]"
+                  "not": {"pattern": "[^a-z0-9._-]"}
+                }
+              },
+              "type": {"$ref": "#/$defs/typeId"},
+              "defaultSelected": {"type": "boolean"},
+              "translations": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 48,
+                "propertyNames": {"$ref": "#/$defs/locale"},
+                "additionalProperties": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": false,
+                  "properties": {
+                    "description": {"$ref": "#/$defs/text"},
+                    "reason": {"$ref": "#/$defs/text"},
+                    "name": {"$ref": "#/$defs/text"}
                   }
                 }
               }
-            }
+            },
+            "allOf": [
+              {
+                "if": {"properties": {"defaultSelected": {"const": true}}},
+                "then": {"properties": {"action": {"const": "review"}}}
+              },
+              {"if": {"properties": {"action": {"const": "protect"}}}, "then": {"required": ["reason"]}}
+            ]
           }
         },
         "associations": {
@@ -564,43 +424,13 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-              "id",
-              "description",
-              "action",
-              "permission",
-              "root",
-              "selector",
-              "category"
-            ],
+            "required": ["id", "description", "action", "permission", "root", "selector", "type", "defaultSelected"],
             "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9.-]{0,95}$",
-                "not": {
-                  "pattern": "[^a-z0-9.-]"
-                }
-              },
-              "description": {
-                "$ref": "#/$defs/text"
-              },
-              "action": {
-                "enum": [
-                  "review",
-                  "inspect",
-                  "protect"
-                ]
-              },
-              "permission": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9.-]{0,95}$",
-                "not": {
-                  "pattern": "[^a-z0-9.-]"
-                }
-              },
-              "reason": {
-                "$ref": "#/$defs/text"
-              },
+              "id": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
+              "description": {"$ref": "#/$defs/text"},
+              "action": {"enum": ["review", "inspect", "protect"]},
+              "permission": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
+              "reason": {"$ref": "#/$defs/text"},
               "root": {
                 "enum": [
                   "application",
@@ -614,49 +444,53 @@
                   "containers"
                 ]
               },
-              "selector": {
-                "enum": [
-                  "bundle",
-                  "name",
-                  "vendor"
-                ]
-              },
-              "category": {
-                "enum": [
-                  "application",
-                  "appCache",
-                  "log",
-                  "appData",
-                  "session",
-                  "preferences",
-                  "container"
-                ]
-              },
+              "selector": {"enum": ["bundle", "name", "vendor"]},
               "suffix": {
-                "enum": [
-                  ".ShipIt",
-                  ".plist",
-                  ".savedState",
-                  ".binarycookies"
-                ]
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^\\.[a-zA-Z0-9][a-zA-Z0-9_-]*(\\.[a-zA-Z0-9][a-zA-Z0-9_-]*)*$",
+                "not": {"pattern": "[^a-zA-Z0-9._-]"}
               },
-              "orphan": {
-                "type": "boolean"
+              "orphan": {"type": "boolean"},
+              "type": {"$ref": "#/$defs/typeId"},
+              "defaultSelected": {"type": "boolean"},
+              "translations": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 48,
+                "propertyNames": {"$ref": "#/$defs/locale"},
+                "additionalProperties": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": false,
+                  "properties": {"description": {"$ref": "#/$defs/text"}, "reason": {"$ref": "#/$defs/text"}}
+                }
               },
-              "preselect": {
-                "type": "boolean"
+              "splitFileExtensions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 64,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$",
+                  "not": {"pattern": "[^a-z0-9._-]"}
+                }
               }
-            }
+            },
+            "allOf": [
+              {
+                "if": {"properties": {"defaultSelected": {"const": true}}},
+                "then": {"properties": {"action": {"const": "review"}}}
+              },
+              {"if": {"properties": {"action": {"const": "protect"}}}, "then": {"required": ["reason"]}}
+            ]
           }
         },
         "vendors": {
           "type": "object",
           "maxProperties": 1024,
-          "propertyNames": {
-            "type": "string",
-            "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$",
-            "maxLength": 255
-          },
+          "propertyNames": {"type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$", "maxLength": 255},
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
@@ -667,297 +501,430 @@
                 "minItems": 1,
                 "maxItems": 12,
                 "uniqueItems": true,
-                "items": {
-                  "$ref": "#/$defs/path"
-                }
+                "items": {"$ref": "#/$defs/path"}
               },
               "logs": {
                 "type": "array",
                 "minItems": 1,
                 "maxItems": 12,
                 "uniqueItems": true,
-                "items": {
-                  "$ref": "#/$defs/path"
-                }
+                "items": {"$ref": "#/$defs/path"}
               },
               "support": {
                 "type": "array",
                 "minItems": 1,
                 "maxItems": 12,
                 "uniqueItems": true,
-                "items": {
-                  "$ref": "#/$defs/path"
-                }
+                "items": {"$ref": "#/$defs/path"}
               },
-              "versioned": {
-                "type": "boolean"
-              }
+              "versioned": {"type": "boolean"}
             }
           }
         },
         "analysis": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "action",
-            "description",
-            "permission",
-            "protectNames",
-            "protectExtensions",
-            "installers"
-          ],
+          "required": ["action", "description", "permission", "protectNames", "protectExtensions", "installers", "type"],
           "properties": {
-            "action": {
-              "enum": [
-                "review",
-                "inspect"
-              ]
-            },
-            "description": {
-              "$ref": "#/$defs/text"
-            },
-            "permission": {
-              "type": "string",
-              "pattern": "^[a-z][a-z0-9.-]{0,95}$",
-              "not": {
-                "pattern": "[^a-z0-9.-]"
-              }
-            },
-            "exclude": { "type":"array", "maxItems":128, "uniqueItems":true, "items":{"$ref":"#/$defs/path"} },
+            "action": {"enum": ["review", "inspect"]},
+            "description": {"$ref": "#/$defs/text"},
+            "permission": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
+            "exclude": {"type": "array", "maxItems": 128, "uniqueItems": true, "items": {"$ref": "#/$defs/path"}},
             "protectNames": {
               "type": "array",
               "minItems": 1,
               "maxItems": 128,
               "uniqueItems": true,
-              "items": {
-                "$ref": "#/$defs/segment"
-              }
+              "items": {"$ref": "#/$defs/segment"}
             },
             "protectExtensions": {
               "type": "array",
               "minItems": 1,
               "maxItems": 64,
               "uniqueItems": true,
-              "items": {
-                "type": "string",
-                "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$",
-                "not": {
-                  "pattern": "[^a-z0-9._-]"
-                }
-              }
+              "items": {"type": "string", "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$", "not": {"pattern": "[^a-z0-9._-]"}}
             },
             "installers": {
               "type": "array",
               "maxItems": 64,
               "uniqueItems": true,
-              "items": {
-                "type": "string",
-                "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$",
-                "not": {
-                  "pattern": "[^a-z0-9._-]"
-                }
+              "items": {"type": "string", "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$", "not": {"pattern": "[^a-z0-9._-]"}}
+            },
+            "type": {"$ref": "#/$defs/typeId"},
+            "translations": {
+              "type": "object",
+              "minProperties": 1,
+              "maxProperties": 48,
+              "propertyNames": {"$ref": "#/$defs/locale"},
+              "additionalProperties": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": false,
+                "properties": {"description": {"$ref": "#/$defs/text"}}
               }
+            }
+          }
+        },
+        "permissionTranslations": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 48,
+          "propertyNames": {"$ref": "#/$defs/locale"},
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 96,
+            "propertyNames": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
+            "additionalProperties": {"$ref": "#/$defs/text"}
+          }
+        },
+        "orphans": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["domains", "excludePrefixes"],
+          "properties": {
+            "domains": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "uniqueItems": true,
+              "items": {"type": "string", "maxLength": 255, "pattern": "^[a-z]{2,32}$"}
+            },
+            "excludePrefixes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 512,
+              "uniqueItems": true,
+              "items": {"type": "string", "maxLength": 255, "pattern": "^[a-z0-9.-]+$"}
             }
           }
         }
       }
     },
-    "positive": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
-    "toolRootV6": {
-      "enum": [
-        "pipCache",
-        "uvCache",
-        "pnpmCache",
-        "yarnCache",
-        "bunCache",
-        "cargoCache",
-        "mavenCache",
-        "swiftPMCache",
-        "pubCache",
-        "xcodeCache",
-        "simulatorCache",
-        "androidCache",
-        "dockerBuildxCache",
-        "playwrightCache",
-        "typescriptCache",
-        "electronCache"
-      ]
-    },
-    "namedTool": { "type": "string", "pattern": "^tool[.][a-z][a-z0-9-]{1,46}$", "not": { "pattern": "[^a-z0-9.-]" } },
+    "positive": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "namedTool": {"type": "string", "pattern": "^tool[.][a-z][a-z0-9-]{1,46}$", "not": {"pattern": "[^a-z0-9.-]"}},
     "toolRoot": {
       "anyOf": [
-        { "enum": ["homebrewCache", "npmCache", "cocoaPodsCache", "androidStudioCache", "jetBrainsCache", "goBuildCache"] },
-        { "$ref": "#/$defs/toolRootV6" },
-        { "$ref": "#/$defs/toolRootV9" },
-        { "$ref": "#/$defs/namedTool" }
+        {
+          "enum": [
+            "homebrewCache",
+            "npmCache",
+            "cocoaPodsCache",
+            "androidStudioCache",
+            "jetBrainsCache",
+            "goBuildCache",
+            "pipCache",
+            "uvCache",
+            "pnpmCache",
+            "yarnCache",
+            "bunCache",
+            "cargoCache",
+            "mavenCache",
+            "swiftPMCache",
+            "pubCache",
+            "xcodeCache",
+            "simulatorCache",
+            "androidCache",
+            "dockerBuildxCache",
+            "playwrightCache",
+            "typescriptCache",
+            "electronCache"
+          ]
+        },
+        {"$ref": "#/$defs/sharedToolRoot"},
+        {"$ref": "#/$defs/namedTool"}
       ]
     },
     "root": {
       "anyOf": [
-        { "enum": ["caches", "appSupport", "logs", "downloads", "gradleBuild", "gradleBuildCache", "xcodeDerivedData"] },
-        { "$ref": "#/$defs/toolRoot" },
-        { "$ref": "#/$defs/sdkRoot" }
+        {
+          "enum": ["caches", "appSupport", "logs", "downloads", "gradleBuild", "gradleBuildCache", "xcodeDerivedData"]
+        },
+        {"$ref": "#/$defs/toolRoot"},
+        {"$ref": "#/$defs/sdkRoot"}
       ]
     },
     "text": {
-      "type": "string", "minLength": 1, "maxLength": 240, "pattern": "\\S",
-      "not": { "pattern": "[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]" }
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "\\S",
+      "not": {"pattern": "[\u0000-\u001f-‪-‮⁦-⁩]"}
     },
-    "segment": {
-      "allOf": [
-        { "$ref": "#/$defs/text" },
-        { "not": { "pattern": "[/\\\\:*?\"<>|$%~\\[\\]]|^ |[. ]$" } }
-      ]
-    },
-    "segments": {
-      "type": "array", "maxItems": 16,
-      "items": { "$ref": "#/$defs/segment" }
-    },
-    "path": { "$ref": "#/$defs/segments", "minItems": 1 },
+    "segment": {"allOf": [{"$ref": "#/$defs/text"}, {"not": {"pattern": "[/\\\\:*?\"<>|$%~\\[\\]]|^ |[. ]$"}}]},
+    "segments": {"type": "array", "maxItems": 16, "items": {"$ref": "#/$defs/segment"}},
+    "path": {"$ref": "#/$defs/segments", "minItems": 1},
     "match": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "names": {
-          "type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true,
-          "items": { "$ref": "#/$defs/segment" }
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/segment"}
         },
         "extensions": {
-          "type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true,
-          "items": {
-            "type": "string", "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$",
-            "not": { "pattern": "[^a-z0-9._-]" }
-          }
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^\\.[a-z0-9][a-z0-9_-]{0,31}$", "not": {"pattern": "[^a-z0-9._-]"}}
         },
-        "olderThanDays": { "type": "integer", "minimum": 1, "maximum": 36500 },
-        "minBytes": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+        "olderThanDays": {"type": "integer", "minimum": 1, "maximum": 36500},
+        "minBytes": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}
       }
     },
     "rule": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "description", "mode", "root", "under", "recursive", "match"],
+      "required": [
+        "name",
+        "description",
+        "mode",
+        "root",
+        "under",
+        "recursive",
+        "match",
+        "action",
+        "effect",
+        "permission",
+        "type",
+        "defaultSelected"
+      ],
       "properties": {
-        "name": { "$ref": "#/$defs/text", "maxLength": 80 },
-        "description": { "$ref": "#/$defs/text" },
-        "mode": { "enum": ["inventory", "candidate"] },
-        "category": {"enum": ["appCache", "browser", "editor", "ai", "media", "thumbnail", "temporary", "log", "diagnostic", "installer", "partialDownload", "update", "index", "dependency", "runtime", "toolCache", "buildCache", "sdk"]},
-        "action": {"enum": ["smart", "review", "inspect", "protect"]},
+        "name": {"$ref": "#/$defs/text", "maxLength": 80},
+        "description": {"$ref": "#/$defs/text"},
+        "mode": {"enum": ["inventory", "candidate"]},
+        "action": {"enum": ["review", "inspect", "protect"]},
         "effect": {"enum": ["rebuild", "download", "reinstall", "diagnostics", "unknown", "settings", "session", "none"]},
         "permission": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
         "reason": {"$ref": "#/$defs/text"},
         "section": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
         "owner": {"$ref": "#/$defs/text"},
-        "layout": {"enum": ["chromium", "chromiumSupport", "firefox", "electron", "editor", "editorLogs", "partition", "figma", "url", "lark", "sublime", "zed", "spotify", "iina", "codex", "t3Preview"]},
+        "layout": {
+          "enum": [
+            "chromium",
+            "chromiumSupport",
+            "firefox",
+            "electron",
+            "editor",
+            "editorLogs",
+            "partition",
+            "figma",
+            "url",
+            "lark",
+            "sublime",
+            "zed",
+            "spotify",
+            "iina",
+            "codex",
+            "t3Preview"
+          ]
+        },
         "base": {"enum": ["caches", "userCache", "dart", "nuget"]},
         "location": {"$ref": "#/$defs/path"},
         "source": {"$ref": "#/$defs/text"},
-        "processes": {"type": "array", "minItems": 1, "maxItems": 24, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-zA-Z0-9._+-]{1,96}$", "not": {"pattern": "[^a-zA-Z0-9._+-]"}}},
-        "versionedChildren": { "$ref": "#/$defs/componentNames" },
+        "processes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-zA-Z0-9._+-]{1,96}$", "not": {"pattern": "[^a-zA-Z0-9._+-]"}}
+        },
+        "versionedChildren": {"$ref": "#/$defs/componentNames"},
         "components": {
-          "type": "object", "minProperties": 1, "maxProperties": 128, "propertyNames": { "$ref": "#/$defs/segment" },
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 128,
+          "propertyNames": {"$ref": "#/$defs/segment"},
           "additionalProperties": {
-            "type": "object", "additionalProperties": false, "required": ["name", "layout", "action"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "layout", "action", "type", "defaultSelected"],
             "properties": {
-              "name": { "$ref": "#/$defs/text", "maxLength": 80 },
-              "layout": { "enum": ["single","version","versionOrLatest","api","image","directory","pair","applePlatform"] },
-              "action": { "enum": ["review","protect"] },
-              "reason": { "$ref": "#/$defs/text" },
-              "javaPackages": { "type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/path" } },
-              "internalLinks": { "type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": { "$ref": "#/$defs/path" } }
-            }
+              "name": {"$ref": "#/$defs/text", "maxLength": 80},
+              "layout": {
+                "enum": ["single", "version", "versionOrLatest", "api", "image", "directory", "pair", "applePlatform"]
+              },
+              "action": {"enum": ["review", "protect"]},
+              "reason": {"$ref": "#/$defs/text"},
+              "javaPackages": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 32,
+                "uniqueItems": true,
+                "items": {"$ref": "#/$defs/path"}
+              },
+              "internalLinks": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true,
+                "items": {"$ref": "#/$defs/path"}
+              },
+              "type": {"$ref": "#/$defs/typeId"},
+              "defaultSelected": {"type": "boolean"},
+              "translations": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 48,
+                "propertyNames": {"$ref": "#/$defs/locale"},
+                "additionalProperties": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": false,
+                  "properties": {"reason": {"$ref": "#/$defs/text"}, "name": {"$ref": "#/$defs/text", "maxLength": 80}}
+                }
+              },
+              "protectedVersions": {"$ref": "#/$defs/componentNames"}
+            },
+            "allOf": [
+              {
+                "if": {"properties": {"defaultSelected": {"const": true}}},
+                "then": {"properties": {"action": {"const": "review"}}}
+              }
+            ]
           }
         },
-        "children": {"type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true, "items": {"$ref": "#/$defs/segment"}},
-
-        "smart": { "type": "boolean" },
-        "appId": { "type": "string", "maxLength": 255, "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]*$", "not": { "pattern": "[^a-zA-Z0-9._+-]" } },
-        "appCache": { "type": "string", "pattern": "^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$", "maxLength": 255 },
-        "risk": { "enum": ["low", "medium", "high"] },
-        "root": { "$ref": "#/$defs/root" },
-        "under": { "$ref": "#/$defs/segments" },
-        "recursive": { "type": "boolean" },
-        "match": { "$ref": "#/$defs/match" },
+        "children": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/segment"}
+        },
+        "smart": {"const": true},
+        "appId": {
+          "type": "string",
+          "maxLength": 255,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]*$",
+          "not": {"pattern": "[^a-zA-Z0-9._+-]"}
+        },
+        "appCache": {"type": "string", "pattern": "^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$", "maxLength": 255},
+        "risk": {"enum": ["low", "medium", "high"]},
+        "root": {"$ref": "#/$defs/root"},
+        "under": {"$ref": "#/$defs/segments"},
+        "recursive": {"type": "boolean"},
+        "match": {"$ref": "#/$defs/match"},
         "exclude": {
-          "type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true,
-          "items": { "$ref": "#/$defs/path" }
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/path"}
         },
         "appClosed": {
-          "type": "string", "maxLength": 255,
+          "type": "string",
+          "maxLength": 255,
           "pattern": "^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$",
-          "not": { "pattern": "[^A-Za-z0-9.-]" }
+          "not": {"pattern": "[^A-Za-z0-9.-]"}
+        },
+        "type": {"$ref": "#/$defs/typeId"},
+        "defaultSelected": {"type": "boolean"},
+        "translations": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 48,
+          "propertyNames": {"$ref": "#/$defs/locale"},
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "description": {"$ref": "#/$defs/text"},
+              "reason": {"$ref": "#/$defs/text"},
+              "name": {"$ref": "#/$defs/text", "maxLength": 80}
+            }
+          }
         }
       },
       "allOf": [
         {
-          "if": { "required": ["smart"] },
+          "if": {"required": ["smart"]},
           "then": {
-            "properties": {
-              "mode": { "const": "inventory" },
-              "root": { "enum": ["logs", "caches", "appSupport"] }
-            },
-            "if": { "required": ["appCache"] },
+            "properties": {"mode": {"const": "inventory"}, "root": {"enum": ["logs", "caches", "appSupport"]}},
+            "if": {"required": ["appCache"]},
             "else": {
               "properties": {
-                "root": { "enum": ["logs", "caches"] },
-                "match": {
-                  "required": ["extensions", "olderThanDays"],
-                  "properties": { "olderThanDays": { "minimum": 30 } }
-                }
+                "root": {"enum": ["logs", "caches"]},
+                "match": {"required": ["extensions", "olderThanDays"], "properties": {"olderThanDays": {"minimum": 30}}}
               }
             }
           }
         },
         {
-          "if": { "required": ["appCache"] },
+          "if": {"required": ["appCache"]},
           "then": {
             "required": ["smart"],
-            "properties": {
-              "smart": { "const": true },
-              "root": { "enum": ["caches", "appSupport"] },
-              "under": { "minItems": 1 }
-            }
+            "properties": {"smart": {"const": true}, "root": {"enum": ["caches", "appSupport"]}, "under": {"minItems": 1}}
+          }
+        },
+        {"if": {"properties": {"root": {"const": "appSupport"}}}, "then": {"required": ["appCache"]}},
+        {
+          "if": {"properties": {"root": {"$ref": "#/$defs/toolRoot"}}},
+          "then": {"properties": {"mode": {"const": "inventory"}}}
+        },
+        {
+          "if": {"properties": {"mode": {"const": "candidate"}}},
+          "then": {"required": ["risk"]},
+          "else": {"properties": {"risk": false, "appClosed": false}}
+        },
+        {
+          "if": {"properties": {"root": {"const": "caches"}, "mode": {"const": "candidate"}}},
+          "then": {"required": ["appClosed"], "properties": {"under": {"minItems": 1}}},
+          "else": {"properties": {"appClosed": false, "risk": {"enum": ["medium", "high"]}}}
+        },
+        {
+          "if": {"properties": {"root": {"const": "downloads"}}},
+          "then": {
+            "properties": {"under": {"maxItems": 0}, "recursive": {"const": false}, "match": {"required": ["extensions"]}}
           }
         },
         {
-          "if": { "properties": { "root": { "const": "appSupport" } } },
-          "then": { "required": ["appCache"] }
-        },
-        {
-          "if": { "properties": { "root": { "$ref": "#/$defs/toolRoot" } } },
-          "then": { "properties": { "mode": { "const": "inventory" } } }
-        },
-        {
-          "if": { "properties": { "mode": { "const": "candidate" } } },
-          "then": { "required": ["risk"] },
-          "else": { "properties": { "risk": false, "appClosed": false } }
-        },
-        {
-          "if": { "properties": { "root": { "const": "caches" }, "mode": { "const": "candidate" } } },
-          "then": { "required": ["appClosed"], "properties": { "under": { "minItems": 1 } } },
-          "else": { "properties": { "appClosed": false, "risk": { "enum": ["medium", "high"] } } }
-        },
-        {
-          "if": { "properties": { "root": { "const": "downloads" } } },
+          "if": {"properties": {"root": {"const": "logs"}}},
           "then": {
             "properties": {
-              "under": { "maxItems": 0 }, "recursive": { "const": false },
-              "match": { "required": ["extensions"] }
+              "match": {"required": ["extensions", "olderThanDays"], "properties": {"olderThanDays": {"minimum": 30}}}
             }
           }
         },
         {
-          "if": { "properties": { "root": { "const": "logs" } } },
-          "then": {
-            "properties": {
-              "match": {
-                "required": ["extensions", "olderThanDays"],
-                "properties": { "olderThanDays": { "minimum": 30 } }
-              }
-            }
-          }
-        }
+          "if": {"properties": {"defaultSelected": {"const": true}}},
+          "then": {"properties": {"action": {"const": "review"}}}
+        },
+        {"if": {"properties": {"action": {"const": "protect"}}}, "then": {"required": ["reason"]}}
       ]
-    }
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2}|-[0-9]{3})?$",
+      "not": {"pattern": "[^a-zA-Z0-9-]"}
+    },
+    "typeId": {
+      "type": "string",
+      "maxLength": 96,
+      "pattern": "^[a-z][a-zA-Z0-9]*(\\.[a-z][a-zA-Z0-9]*){0,5}$",
+      "not": {"pattern": "[^a-zA-Z0-9.]"}
+    },
+    "fileType": {
+      "type": "object",
+      "required": ["labels"],
+      "additionalProperties": false,
+      "properties": {
+        "labels": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 48,
+          "propertyNames": {"$ref": "#/$defs/locale"},
+          "additionalProperties": {"$ref": "#/$defs/text", "maxLength": 64},
+          "required": ["zh-Hans", "en"]
+        },
+        "tone": {"$ref": "#/$defs/tone"}
+      }
+    },
+    "sharedToolRoot": {"enum": ["goExecutableCache", "gradleUserCache", "androidStudioData"]},
+    "tone": {"enum": ["accent", "indigo", "green", "amber"]}
   }
 }

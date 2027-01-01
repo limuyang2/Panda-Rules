@@ -1,7 +1,8 @@
 rules:
   logs.old:
-    category: "log"
-    action: "smart"
+    type: log.application
+    action: review
+    defaultSelected: true
     effect: "diagnostics"
     permission: "logs"
     section: "logs"
@@ -17,8 +18,9 @@ rules:
       olderThanDays: 30
 
   cache.thumbnails:
-    category: "thumbnail"
-    action: "smart"
+    type: cache.application.thumbnail
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "thumbs"
@@ -34,8 +36,9 @@ rules:
       olderThanDays: 30
 
   cache.temporary:
-    category: "temporary"
-    action: "smart"
+    type: cache.application.temporary
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "thumbs"
@@ -51,8 +54,9 @@ rules:
       olderThanDays: 30
 
   cache.sparkle:
-    category: "update"
-    action: "smart"
+    type: download.update
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "updates"
@@ -68,8 +72,9 @@ rules:
       olderThanDays: 30
 
   downloads.installers:
-    category: "installer"
-    action: "review"
+    type: download.installer
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "downloads"
     name: 安装包
@@ -84,8 +89,9 @@ rules:
   diagnostics.old:
     name: "旧诊断报告"
     description: "保留最近 30 天的诊断信息，移走旧报告可能影响故障排查。"
-    category: "diagnostic"
-    action: "smart"
+    type: log.diagnostic
+    action: review
+    defaultSelected: true
     section: "logs"
     effect: "diagnostics"
     permission: "logs"
@@ -99,8 +105,9 @@ rules:
   downloads.partial:
     name: "未完成下载"
     description: "未完成的浏览器下载，移走后无法从原进度续传，需要重新下载。"
-    category: "partialDownload"
-    action: "review"
+    type: download.partial
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "downloads"
     root: "downloads"

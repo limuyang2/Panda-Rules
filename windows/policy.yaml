@@ -27,6 +27,7 @@ policy:
   associations: []
   vendors: {}
   analysis:
+    type: data.local
     action: inspect
     permission: analysis
     description: 只统计用户明确选择的目录。

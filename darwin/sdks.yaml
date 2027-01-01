@@ -3,22 +3,25 @@ rules:
   sdk.android:
     name: Android SDK
     description: 按平台、构建工具、NDK、系统镜像等组件的安装版本统计。
-    category: sdk
+    type: sdk.android
     action: review
+    defaultSelected: false
     effect: reinstall
     permission: sdk
     reason: 共享工具与未经核实的组件受保护。移走指定版本后，依赖它的项目需要重新安装组件。
     root: androidSDK
     components:
-      platforms: {name: Android 平台, layout: api, action: review}
-      build-tools: {name: Build Tools, layout: version, action: review}
-      cmdline-tools: {name: Command-line Tools, layout: versionOrLatest, action: review}
-      system-images: {name: 系统镜像, layout: image, action: review}
-      cmake: {name: CMake, layout: version, action: review}
+      platforms: {name: Android 平台, layout: api, type: sdk.android.platform, defaultSelected: false, action: review}
+      build-tools: {name: Build Tools, layout: version, type: sdk.android.buildTools, defaultSelected: false, action: review}
+      cmdline-tools: {name: Command-line Tools, layout: versionOrLatest, protectedVersions: [latest], type: sdk.android.tools, defaultSelected: false, action: review}
+      system-images: {name: 系统镜像, layout: image, type: sdk.android.image, defaultSelected: false, action: review}
+      cmake: {name: CMake, layout: version, type: sdk.android.tools, defaultSelected: false, action: review}
       sources:
         name: Android 源码
         layout: api
+        type: sdk.android.source
         action: review
+        defaultSelected: false
         # 仅放行这些包中的 Java 源文件。账户、数据库和密钥不属于源码。
         javaPackages:
           - [android, credentials]
@@ -28,19 +31,21 @@ rules:
       ndk:
         name: Android NDK
         layout: version
+        type: sdk.android.ndk
         action: review
+        defaultSelected: false
         internalLinks:
           - [toolchains, llvm, prebuilt, darwin-x86_64]
           - [toolchains, llvm, prebuilt, darwin-arm64]
-      platform-tools: {name: Platform Tools, layout: single, action: protect, reason: 多个开发工具共用 adb 和 fastboot。}
-      emulator: {name: Android Emulator, layout: single, action: protect, reason: 模拟器程序由不同虚拟设备共用。}
-      tools: {name: SDK Tools, layout: single, action: protect}
-      ndk-bundle: {name: Android NDK, layout: single, action: protect}
-      extras: {name: 扩展组件, layout: pair, action: protect}
-      patcher: {name: SDK 补丁工具, layout: directory, action: protect}
-      add-ons: {name: 平台扩展, layout: directory, action: protect}
-      skins: {name: 模拟器外观, layout: single, action: protect}
-      fonts: {name: 字体, layout: single, action: protect}
+      platform-tools: {name: Platform Tools, layout: single, type: sdk.android.tools, defaultSelected: false, action: protect, reason: 多个开发工具共用 adb 和 fastboot。}
+      emulator: {name: Android Emulator, layout: single, type: sdk.android.emulator, defaultSelected: false, action: protect, reason: 模拟器程序由不同虚拟设备共用。}
+      tools: {name: SDK Tools, layout: single, type: sdk.android.tools, defaultSelected: false, action: protect}
+      ndk-bundle: {name: Android NDK, layout: single, type: sdk.android.ndk, defaultSelected: false, action: protect}
+      extras: {name: 扩展组件, layout: pair, type: sdk.android.extension, defaultSelected: false, action: protect}
+      patcher: {name: SDK 补丁工具, layout: directory, type: sdk.android.tools, defaultSelected: false, action: protect}
+      add-ons: {name: 平台扩展, layout: directory, type: sdk.android.extension, defaultSelected: false, action: protect}
+      skins: {name: 模拟器外观, layout: single, type: sdk.android.extension, defaultSelected: false, action: protect}
+      fonts: {name: 字体, layout: single, type: sdk.android.extension, defaultSelected: false, action: protect}
     processes: [sdkmanager, avdmanager]
     under: []
     recursive: true
@@ -51,23 +56,24 @@ rules:
   sdk.xcode:
     name: Xcode SDK
     description: 按 Apple 平台区分设备和模拟器 SDK，只统计实际安装的开发包。
-    category: sdk
+    type: sdk.apple
     action: protect
+    defaultSelected: false
     effect: reinstall
     permission: sdk
     reason: 组件由 Xcode 管理，移走会影响编译和模拟器开发。
     root: xcodeSDK
     components:
-      MacOSX: {name: macOS, layout: applePlatform, action: protect}
-      iPhoneOS: {name: iOS, layout: applePlatform, action: protect}
-      iPhoneSimulator: {name: iOS 模拟器, layout: applePlatform, action: protect}
-      AppleTVOS: {name: tvOS, layout: applePlatform, action: protect}
-      AppleTVSimulator: {name: tvOS 模拟器, layout: applePlatform, action: protect}
-      WatchOS: {name: watchOS, layout: applePlatform, action: protect}
-      WatchSimulator: {name: watchOS 模拟器, layout: applePlatform, action: protect}
-      XROS: {name: visionOS, layout: applePlatform, action: protect}
-      XRSimulator: {name: visionOS 模拟器, layout: applePlatform, action: protect}
-      DriverKit: {name: DriverKit, layout: applePlatform, action: protect}
+      MacOSX: {name: macOS, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      iPhoneOS: {name: iOS, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      iPhoneSimulator: {name: iOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      AppleTVOS: {name: tvOS, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      AppleTVSimulator: {name: tvOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      WatchOS: {name: watchOS, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      WatchSimulator: {name: watchOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      XROS: {name: visionOS, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      XRSimulator: {name: visionOS 模拟器, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
+      DriverKit: {name: DriverKit, layout: applePlatform, type: sdk.apple, defaultSelected: false, action: protect}
     under: []
     recursive: true
     match: {}
@@ -76,8 +82,9 @@ rules:
   sdk.jdk-user:
     name: Java JDK · 当前用户
     description: 按当前用户安装的 JDK 版本统计。
-    category: sdk
+    type: sdk.jdk
     action: review
+    defaultSelected: false
     effect: reinstall
     permission: sdk
     reason: 项目可能指定此 JDK。移走后需重新安装或修改构建配置。
@@ -90,8 +97,9 @@ rules:
   sdk.jdk-system:
     name: Java JDK · 系统
     description: 按系统共享的 JDK 安装版本统计。
-    category: sdk
+    type: sdk.jdk
     action: protect
+    defaultSelected: false
     effect: reinstall
     permission: sdk
     reason: 系统 JDK 可供多个用户和项目共用，保留安装目录。
@@ -104,8 +112,9 @@ rules:
   sdk.dotnet-user:
     name: .NET SDK · 当前用户
     description: 按当前用户安装的 .NET SDK 版本统计，跳过运行时和包缓存。
-    category: sdk
+    type: sdk.dotnet
     action: review
+    defaultSelected: false
     effect: reinstall
     permission: sdk
     reason: 项目可能依赖此版本，移走后需重新安装或修改 global.json。
@@ -118,8 +127,9 @@ rules:
   sdk.dotnet-system:
     name: .NET SDK · 系统
     description: 按系统共享的 .NET SDK 安装版本统计，跳过运行时和包缓存。
-    category: sdk
+    type: sdk.dotnet
     action: protect
+    defaultSelected: false
     effect: reinstall
     permission: sdk
     reason: 共享工具链由安装程序管理，保留安装目录。

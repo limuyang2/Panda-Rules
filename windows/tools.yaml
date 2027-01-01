@@ -2,10 +2,11 @@ rules:
   tool.directx:
     name: DirectX 着色器缓存
     description: 仅统计当前用户的着色器缓存。
-    category: toolCache
+    type: cache.tool
     owner: DirectX
     effect: rebuild
     action: inspect
+    defaultSelected: false
     permission: tools
     mode: inventory
     root: tool.directx

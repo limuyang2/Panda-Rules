@@ -1,0 +1,91 @@
+# 点号分隔父子层级。类型只负责展示，勾选与操作由命中规则决定。
+types:
+  application: {labels: {zh-Hans: "应用", en: "Application"}, tone: accent}
+  application.bundle: {labels: {zh-Hans: "应用本体", en: "App bundle"}}
+  cache: {labels: {zh-Hans: "缓存", en: "Cache"}, tone: indigo}
+  cache.application: {labels: {zh-Hans: "应用缓存", en: "App cache"}}
+  cache.application.network: {labels: {zh-Hans: "网络缓存", en: "Network cache"}}
+  cache.application.browser: {labels: {zh-Hans: "浏览器缓存", en: "Browser cache"}}
+  cache.application.graphics: {labels: {zh-Hans: "图形缓存", en: "Graphics cache"}}
+  cache.application.editor: {labels: {zh-Hans: "编辑器缓存", en: "Editor cache"}}
+  cache.application.ai: {labels: {zh-Hans: "AI 缓存", en: "AI cache"}}
+  cache.application.media: {labels: {zh-Hans: "媒体缓存", en: "Media cache"}}
+  cache.application.thumbnail: {labels: {zh-Hans: "缩略图", en: "Thumbnails"}}
+  cache.application.temporary: {labels: {zh-Hans: "临时文件", en: "Temporary files"}}
+  cache.application.updater: {labels: {zh-Hans: "更新缓存", en: "Updater cache"}}
+  cache.tool: {labels: {zh-Hans: "工具缓存", en: "Tool cache"}}
+  cache.tool.build: {labels: {zh-Hans: "构建缓存", en: "Build cache"}}
+  cache.tool.index: {labels: {zh-Hans: "索引缓存", en: "Index cache"}}
+  cache.tool.dependency: {labels: {zh-Hans: "依赖缓存", en: "Dependency cache"}}
+  cache.tool.runtime: {labels: {zh-Hans: "运行时缓存", en: "Runtime cache"}}
+  cache.tool.executable: {labels: {zh-Hans: "可执行缓存", en: "Executable cache"}}
+  cache.tool.repository: {labels: {zh-Hans: "本地仓库", en: "Local repository"}}
+  cache.tool.state: {labels: {zh-Hans: "构建状态", en: "Build state"}}
+  log: {labels: {zh-Hans: "日志", en: "Logs"}, tone: green}
+  log.application: {labels: {zh-Hans: "应用日志", en: "App logs"}}
+  log.editor: {labels: {zh-Hans: "编辑器日志", en: "Editor logs"}}
+  log.diagnostic: {labels: {zh-Hans: "诊断报告", en: "Diagnostic reports"}}
+  configuration: {labels: {zh-Hans: "配置", en: "Configuration"}, tone: amber}
+  configuration.loginState: {labels: {zh-Hans: "登录状态", en: "Sign-in state"}}
+  configuration.preferences: {labels: {zh-Hans: "偏好设置", en: "Preferences"}}
+  configuration.networkStorage: {labels: {zh-Hans: "网络存储", en: "Network storage"}}
+  configuration.webStorage: {labels: {zh-Hans: "网页存储", en: "Web storage"}}
+  configuration.savedState: {labels: {zh-Hans: "窗口状态", en: "Window state"}}
+  data: {labels: {zh-Hans: "数据", en: "Data"}, tone: amber}
+  data.support: {labels: {zh-Hans: "支持数据", en: "Support data"}}
+  data.container: {labels: {zh-Hans: "沙盒容器", en: "Sandbox container"}}
+  data.local: {labels: {zh-Hans: "其他数据", en: "Other data"}}
+  download: {labels: {zh-Hans: "下载", en: "Downloads"}, tone: indigo}
+  download.installer: {labels: {zh-Hans: "安装包", en: "Installer"}}
+  download.partial: {labels: {zh-Hans: "未完成下载", en: "Incomplete download"}}
+  download.update: {labels: {zh-Hans: "更新包", en: "App update"}}
+  project: {labels: {zh-Hans: "项目", en: "Project"}, tone: green}
+  project.output: {labels: {zh-Hans: "构建产物", en: "Build output"}}
+  project.dependency: {labels: {zh-Hans: "项目依赖", en: "Project dependencies"}}
+  project.environment: {labels: {zh-Hans: "虚拟环境", en: "Virtual environment"}}
+  project.cache: {labels: {zh-Hans: "项目缓存", en: "Project cache"}}
+  project.intermediate: {labels: {zh-Hans: "中间产物", en: "Intermediate files"}}
+  sdk: {labels: {zh-Hans: "开发套件", en: "SDK"}, tone: accent}
+  sdk.android: {labels: {zh-Hans: "Android 开发套件", en: "Android SDK"}}
+  sdk.android.platform: {labels: {zh-Hans: "平台版本", en: "Platform"}}
+  sdk.android.buildTools: {labels: {zh-Hans: "构建工具", en: "Build tools"}}
+  sdk.android.image: {labels: {zh-Hans: "系统镜像", en: "System image"}}
+  sdk.android.source: {labels: {zh-Hans: "平台源码", en: "Platform sources"}}
+  sdk.android.ndk: {labels: {zh-Hans: "原生工具链", en: "Native toolchain"}}
+  sdk.android.tools: {labels: {zh-Hans: "开发工具", en: "SDK tools"}}
+  sdk.android.emulator: {labels: {zh-Hans: "模拟器", en: "Emulator"}}
+  sdk.android.extension: {labels: {zh-Hans: "扩展组件", en: "Extensions"}}
+  sdk.apple: {labels: {zh-Hans: "Apple 开发套件", en: "Apple SDK"}}
+  sdk.jdk: {labels: {zh-Hans: "Java 开发套件", en: "Java development kit"}}
+  sdk.dotnet: {labels: {zh-Hans: ".NET 开发套件", en: ".NET SDK"}}
+  media: {labels: {zh-Hans: 媒体, en: Media}, tone: green}
+  media.video: {labels: {zh-Hans: 视频, en: Video}}
+  media.image: {labels: {zh-Hans: 图像, en: Images}}
+  media.audio: {labels: {zh-Hans: 音频, en: Audio}}
+  data.document: {labels: {zh-Hans: 文稿, en: Documents}}
+  data.archive: {labels: {zh-Hans: 压缩包与映像, en: Archives and disk images}}
+  application.contents: {labels: {zh-Hans: 应用程序, en: Applications}}
+
+# 空间分析优先匹配扩展名，再识别应用内部文件，其余使用 policy.analysis.type。
+fileGroups:
+  - type: media.video
+    extensions: [.mp4, .m4v, .mov, .avi, .mkv, .webm, .wmv, .mpg, .mpeg]
+    description: 原始素材可能只有这一份，引用它的项目可能找不到源文件。
+    translations:
+      en: {description: This may be the only copy. Projects that reference the original file may lose access.}
+  - type: media.image
+    extensions: [.jpg, .jpeg, .png, .heic, .heif, .webp, .gif, .tif, .tiff, .raw, .psd, .psb, .dng, .svg]
+    description: 原始素材可能只有这一份，引用它的项目可能找不到源文件。
+    translations:
+      en: {description: This may be the only copy. Projects that reference the original file may lose access.}
+  - type: media.audio
+    extensions: [.mp3, .wav, .aiff, .flac, .m4a, .aac, .ogg]
+    description: 原始素材可能只有这一份，引用它的项目可能找不到源文件。
+    translations:
+      en: {description: This may be the only copy. Projects that reference the original file may lose access.}
+  - type: data.document
+    extensions: [.pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .pages, .numbers, .key, .txt, .md, .rtf, .sketch, .csv]
+  - type: data.archive
+    extensions: [.zip, .rar, .7z, .gz, .tgz, .xz, .tar, .dmg, .pkg, .iso, .apk, .aar]
+  - type: application.contents
+    inApp: true

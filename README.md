@@ -1,26 +1,67 @@
 # Panda-Rules
 
-Panda 的扫描与清理规则源。生产规则只在这里编写。每个平台清单显式引用共享片段和本系统的 YAML，编译后生成一份完整的 v2 快照。Panda 携带离线快照和可信公钥，通过 HTTPS 检查本仓库的签名包。
+Panda 的扫描与清理规则源。生产规则只在这里编写。每个平台清单显式引用共享片段和本系统的 YAML，编译后生成一份完整的 v3 快照。Panda 携带离线快照和可信公钥，通过 HTTPS 检查本仓库的签名包。
 
 | 平台 | 最低引擎 | 发布文件 |
 | --- | --- | --- |
-| [macOS](darwin.yaml) | 11 | [darwin](releases/darwin/panda-rules.json) |
-| [Windows](windows.yaml) | 8 | [windows](releases/windows/panda-rules.json) · 只读验证 |
-| [Linux](linux.yaml) | 8 | [linux](releases/linux/panda-rules.json) · 只读验证 |
+| [macOS](darwin.yaml) | 12 | [darwin](releases/darwin/panda-rules.json) |
+| [Windows](windows.yaml) | 12 | [windows](releases/windows/panda-rules.json) · 只读验证 |
+| [Linux](linux.yaml) | 12 | [linux](releases/linux/panda-rules.json) · 只读验证 |
 
 ## 在哪里改
 
 | 内容 | 规则文件 |
 | --- | --- |
+| 分层类型、中英文标签、空间分析扩展名分组 | [common/types.yaml](common/types.yaml) |
 | SDK 组件、版本目录、展示名、是否允许逐项核对 | [darwin/sdks.yaml](darwin/sdks.yaml) |
 | macOS 工作区、项目标记、Gradle 目录、权限提示、智能清理分组、应用关联和空间分析保护 | [darwin/policy.yaml](darwin/policy.yaml) |
 | 通用项目模板和六类跨平台工具 | [common/projects.yaml](common/projects.yaml)、[common/tools.yaml](common/tools.yaml) |
 | 工具缓存、版本化缓存、占用检查所用进程名 | [darwin/tools.yaml](darwin/tools.yaml) |
 | 应用识别、缓存子目录、网络响应保留期 | [darwin/applications.yaml](darwin/applications.yaml)、[darwin/network-caches.yaml](darwin/network-caches.yaml) |
 | 缓存统计、日志、安装包和排除项 | [common/cache.yaml](common/cache.yaml)、[darwin/inventory.yaml](darwin/inventory.yaml)、[darwin/protection.yaml](darwin/protection.yaml) |
-| 客户端可解析的 v2 字段 | [schema/catalog.schema.json](schema/catalog.schema.json) |
+| 客户端可解析的 v3 字段 | [schema/catalog.schema.json](schema/catalog.schema.json) |
 
-每条规则声明 `category`、`action`、`effect` 和 `permission`。权限提示引用同一份包的 `policy.permissions`。保护规则声明 `reason`。共享片段不能覆盖同 ID 的其他规则。Windows 和 Linux 使用 `inspectionOnly: true`，不启用系统授权或自动清理。
+## 类型、操作和默认勾选
+
+`type` 引用[类型字典](common/types.yaml)。用点号表示层级，每个节点都要声明中英文标签。可继续增加语言。标签用于列表与确认页，分类 ID 只表达内容含义。新增同一布局下的类型、调整文案或勾选策略时，只需修改并重新签发快照。
+
+```yaml
+types:
+  configuration: {labels: {zh-Hans: 配置, en: Configuration}, tone: amber}
+  configuration.loginState: {labels: {zh-Hans: 登录状态, en: Sign-in state}}
+```
+
+下面是 [macOS 应用关联规则](darwin/policy.yaml)中的一项。勾选本体时会保留登录状态。用户可在应用退出后手选它。
+
+```yaml
+- id: assoc.cookies
+  root: http
+  selector: bundle
+  suffix: .binarycookies
+  type: configuration.loginState
+  action: review
+  defaultSelected: false
+  orphan: false
+  permission: associated
+  description: 移走 Cookie 可能导致退出登录，下次使用时需重新登录。
+  translations:
+    en: {description: "Removing cookies may sign you out. You may need to sign in again."}
+```
+
+| 字段 | 约定 |
+| --- | --- |
+| `type` | 最多 6 层，引用的每一级都要存在。标签含 `zh-Hans` 和 `en`，`tone` 向下继承 |
+| `action` | `review` 可勾选，`inspect` 仅统计，`protect` 保留并说明原因 |
+| `defaultSelected` | 扫描、项目、应用关联和 SDK 组件必须声明布尔值。只有 `review` 可以为真。不可越过会话权限、占用、归属、排除项和执行前检查 |
+| `smart`、`section` | `smart: true` 参加智能清理。`section` 指向 `policy.sections`，分组提供标题、说明、图标和颜色 |
+| `effect`、`description`、`reason` | 记录恢复代价、影响说明和受保护原因。组件可继承安装根的保护原因 |
+| `permission` | 引用 `policy.permissions` 中的说明。其他语言放在 `policy.permissionTranslations.<语言>` 下 |
+| `translations` | 按语言覆盖可展示字段，如 `translations.en.description`。依次回落到父语言和默认中文。操作、路径和授权不能通过翻译覆盖 |
+| `orphan` | 仅精确标识可参与残留扫描。按同根最长后缀归属，先确定规则再检查此开关。未启用的后缀不会被宽泛规则重新收录 |
+
+空间分析的 `fileGroups` 先按扩展名匹配，再检查 `inApp`，未命中时使用 `policy.analysis.type`。最多 7 个自定义分组和 1 个回落组。空间分析只接受用户主动选择。
+
+Windows 和 Linux 的清单使用 `inspectionOnly: true`，将共享规则的 `review` 收窄到 `inspect` 并取消默认勾选。只读目标不启用应用管理和文件回收。共享片段改动后，核对并递增所有受影响平台的修订号。
 
 ## SDK 示例
 
@@ -28,12 +69,12 @@ Panda 的扫描与清理规则源。生产规则只在这里编写。每个平�
 
 ```yaml
 components:
-  build-tools: {name: Build Tools, layout: version, action: review}
-  platform-tools: {name: Platform Tools, layout: single, action: protect, reason: 多个开发工具共用 adb 和 fastboot。}
+  build-tools: {name: Build Tools, layout: version, type: sdk.android.buildTools, action: review, defaultSelected: false}
+  platform-tools: {name: Platform Tools, layout: single, type: sdk.android.tools, defaultSelected: false, action: protect, reason: 多个开发工具共用 adb 和 fastboot。}
 ```
 
 - 移除某一项就不再扫描该组件。新增同类组件直接声明名称、布局和动作。支持 `single`、`version`、`versionOrLatest`、`api`、`image`、`directory`、`pair` 和 Xcode 的 `applePlatform`。
-- `review` 允许用户手动核对。根规则和组件都必须允许，仍需通过安装清单、身份、占用、排除项和整棵目录复核。系统安装及应用内置 SDK 始终只读。配置不能执行脚本、提权、自动选择 SDK 或永久删除。
+- `review` 允许用户手动核对。根规则和组件都必须允许，仍需通过安装清单、身份、占用、排除项和整棵目录复核。系统安装及应用内置 SDK 始终只读。配置不能执行脚本、提权、绕过确认或永久删除。当前 SDK 组件均默认不勾选。`protectedVersions: [latest]` 允许保留命令行工具的共享版本。
 - `javaPackages` 只豁免指定 Android 源码包的目录及直属 Java 源文件。数据库、密钥及其他子目录仍受保护。`internalLinks` 限定工具链别名所在的前缀，目标必须在同一安装包中，不能越界。
 - Gradle 的 `children`、`outputs` 选择普通子目录，`versionedChildren`、`versionedOutputs` 选择版本目录下的子项。与受锁保护的共享构建缓存分开统计。
 

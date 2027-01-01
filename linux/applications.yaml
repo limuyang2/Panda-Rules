@@ -14,7 +14,8 @@ rules:
     layout: chromium
     recursive: true
     match: {}
-    category: browser
+    type: cache.application.browser
     effect: download
     action: inspect
+    defaultSelected: false
     permission: apps

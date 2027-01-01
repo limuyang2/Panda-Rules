@@ -1,8 +1,9 @@
 # 首次进入开发空间时检查。规则只能缩小客户端允许的范围。
 rules:
   homebrew.downloads:
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "Homebrew"
@@ -15,8 +16,9 @@ rules:
     match: {}
 
   cocoapods.sources:
-    category: "dependency"
-    action: "review"
+    type: cache.tool.dependency
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "CocoaPods"
@@ -30,8 +32,9 @@ rules:
     match: {}
 
   android-studio.index:
-    category: "index"
-    action: "review"
+    type: cache.tool.index
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     permission: "tools"
     owner: "Android Studio"
@@ -44,8 +47,9 @@ rules:
     match: {}
 
   jetbrains.index:
-    category: "index"
-    action: "review"
+    type: cache.tool.index
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     permission: "tools"
     owner: "JetBrains IDE"
@@ -58,8 +62,9 @@ rules:
     match: {}
 
   uv.cache:
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "uv"
@@ -72,8 +77,9 @@ rules:
     match: {}
 
   pnpm.store:
-    category: "dependency"
-    action: "review"
+    type: cache.tool.dependency
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "pnpm"
@@ -87,8 +93,9 @@ rules:
     match: {}
 
   yarn.cache:
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "Yarn"
@@ -102,8 +109,9 @@ rules:
     match: {}
 
   bun.cache:
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "Bun"
@@ -116,8 +124,9 @@ rules:
     match: {}
 
   swiftpm.cache:
-    category: "dependency"
-    action: "review"
+    type: cache.tool.dependency
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "SwiftPM"
@@ -131,8 +140,9 @@ rules:
     match: {}
 
   pub.cache:
-    category: "dependency"
-    action: "review"
+    type: cache.tool.dependency
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "Dart / Flutter Pub"
@@ -146,8 +156,9 @@ rules:
     match: {}
 
   xcode.cache:
-    category: "buildCache"
-    action: "review"
+    type: cache.tool.build
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     permission: "tools"
     owner: "Xcode"
@@ -161,8 +172,9 @@ rules:
     match: {}
 
   simulator.dyld:
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     permission: "tools"
     owner: "iOS 模拟器"
@@ -176,8 +188,9 @@ rules:
     match: {}
 
   docker.buildx:
-    category: "buildCache"
-    action: "review"
+    type: cache.tool.build
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     permission: "tools"
     owner: "Docker Buildx"
@@ -191,8 +204,9 @@ rules:
     match: {}
 
   playwright.browsers:
-    category: "runtime"
-    action: "review"
+    type: cache.tool.runtime
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "Playwright"
@@ -206,8 +220,9 @@ rules:
     match: {}
 
   typescript.typings:
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     permission: "tools"
     owner: "TypeScript"
@@ -221,8 +236,9 @@ rules:
     match: {}
 
   electron.cache:
-    category: "runtime"
-    action: "review"
+    type: cache.tool.runtime
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "Electron"
@@ -237,8 +253,9 @@ rules:
   tool.dart-analysis:
     name: "Dart 缓存"
     description: "分析服务器会重新建立索引，首次分析可能变慢。"
-    category: "index"
-    action: "review"
+    type: cache.tool.index
+    action: review
+    defaultSelected: false
     owner: "Dart"
     effect: "rebuild"
     permission: "tools"
@@ -255,8 +272,9 @@ rules:
   tool.nuget-http:
     name: "NuGet HTTP 缓存"
     description: "仅检查 HTTP 下载缓存，保留凭据插件和已安装包。"
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     owner: "NuGet HTTP"
     effect: "download"
     permission: "tools"
@@ -273,8 +291,9 @@ rules:
   tool.nuget-v3:
     name: "NuGet v3 缓存"
     description: "旧版 HTTP 下载缓存，离线还原可能受影响。"
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     owner: "NuGet v3"
     effect: "download"
     permission: "tools"
@@ -291,8 +310,9 @@ rules:
   tool.corepack:
     name: "Corepack 缓存"
     description: "包管理器版本缓存，缺失时可能需要联网安装。"
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     owner: "Corepack"
     effect: "download"
     permission: "tools"
@@ -310,8 +330,9 @@ rules:
   tool.gh:
     name: "GitHub CLI 缓存"
     description: "只检查默认 HTTP 缓存，不包括认证和用户配置。"
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     owner: "GitHub CLI"
     effect: "download"
     permission: "tools"
@@ -328,8 +349,9 @@ rules:
   tool.poetry:
     name: Poetry 包与构建缓存
     description: 只检查构建归档和软件源缓存，保留已创建的虚拟环境。离线安装可能需要本地副本。
-    category: dependency
+    type: cache.tool.dependency
     action: review
+    defaultSelected: false
     effect: download
     permission: tools
     owner: "Poetry"
@@ -347,8 +369,9 @@ rules:
   tool.pdm:
     name: PDM 下载与元数据缓存
     description: 仅检查哈希、HTTP、wheel 和元数据缓存。保留项目依赖与已安装的插件。
-    category: dependency
+    type: cache.tool.dependency
     action: review
+    defaultSelected: false
     effect: download
     permission: tools
     owner: "PDM"
@@ -366,8 +389,9 @@ rules:
   tool.ruff:
     name: Ruff 检查缓存
     description: 只检查用户级代码检查缓存。下次分析时需要重新建立索引。
-    category: index
+    type: cache.tool.index
     action: review
+    defaultSelected: false
     effect: rebuild
     permission: tools
     owner: "Ruff"
@@ -384,8 +408,9 @@ rules:
   tool.mypy:
     name: mypy 类型检查缓存
     description: 类型检查器会在下一次运行时重新生成分析结果。
-    category: index
+    type: cache.tool.index
     action: review
+    defaultSelected: false
     effect: rebuild
     permission: tools
     owner: "mypy"
@@ -402,8 +427,9 @@ rules:
   tool.pnpm-metadata:
     name: pnpm 包元数据缓存
     description: 只检查已知版本的软件源元数据，保留 dlx 运行环境和依赖存储。
-    category: toolCache
+    type: cache.tool
     action: review
+    defaultSelected: false
     effect: download
     permission: tools
     owner: "pnpm"
@@ -421,8 +447,9 @@ rules:
   tool.node-gyp:
     name: node-gyp 编译头文件
     description: Node 原生模块编译需要的版本头文件和下载内容。
-    category: dependency
+    type: cache.tool.dependency
     action: inspect
+    defaultSelected: false
     effect: download
     permission: toolread
     owner: "node-gyp"
@@ -439,8 +466,9 @@ rules:
   tool.vite:
     name: Vite 全局缓存
     description: 只检查用户级的 Vite 缓存，项目内的构建结果单独核对。
-    category: buildCache
+    type: cache.tool.build
     action: review
+    defaultSelected: false
     effect: rebuild
     permission: tools
     owner: "Vite"
@@ -457,8 +485,9 @@ rules:
   tool.webpack:
     name: webpack 全局构建缓存
     description: 下次打包需要重新构建部分模块，不涉及项目源码。
-    category: buildCache
+    type: cache.tool.build
     action: review
+    defaultSelected: false
     effect: rebuild
     permission: tools
     owner: "webpack"
@@ -475,8 +504,9 @@ rules:
   tool.eslint:
     name: ESLint 全局检查缓存
     description: 下次检查时会重新分析代码，保留项目内配置。
-    category: index
+    type: cache.tool.index
     action: review
+    defaultSelected: false
     effect: rebuild
     permission: tools
     owner: "ESLint"
@@ -493,8 +523,9 @@ rules:
   tool.prettier:
     name: Prettier 全局格式化缓存
     description: 移走缓存后需要重新判断文件是否已格式化。
-    category: toolCache
+    type: cache.tool
     action: review
+    defaultSelected: false
     effect: rebuild
     permission: tools
     owner: "Prettier"
@@ -511,8 +542,9 @@ rules:
   tool.composer:
     name: Composer 软件包与元数据
     description: 只检查软件包归档和仓库元数据。保留版本库副本、认证配置与项目依赖。
-    category: dependency
+    type: cache.tool.dependency
     action: review
+    defaultSelected: false
     effect: download
     permission: tools
     owner: "Composer"
@@ -530,8 +562,9 @@ rules:
   tool.zig:
     name: Zig 全局编译缓存
     description: 编译器会按需重建全局缓存，首次编译可能变慢。
-    category: buildCache
+    type: cache.tool.build
     action: review
+    defaultSelected: false
     effect: rebuild
     permission: tools
     owner: "Zig"
@@ -548,8 +581,9 @@ rules:
   tool.mise:
     name: mise 工具版本缓存
     description: 统计默认缓存目录，保留安装目录和工具版本配置。
-    category: toolCache
+    type: cache.tool
     action: inspect
+    defaultSelected: false
     effect: download
     permission: toolread
     owner: "mise"
@@ -566,8 +600,9 @@ rules:
   tool.pre-commit:
     name: pre-commit 钩子环境
     description: 检查 Git 钩子使用的本地环境与下载副本。
-    category: runtime
+    type: cache.tool.runtime
     action: inspect
+    defaultSelected: false
     effect: reinstall
     permission: toolread
     owner: "pre-commit"
@@ -584,8 +619,9 @@ rules:
   tool.prisma:
     name: Prisma 引擎下载缓存
     description: 统计本地下载的数据库引擎文件，不扫描项目数据库。
-    category: runtime
+    type: cache.tool.runtime
     action: inspect
+    defaultSelected: false
     effect: download
     permission: toolread
     owner: "Prisma"
@@ -602,8 +638,9 @@ rules:
   tool.opencode:
     name: OpenCode 工具缓存
     description: 仅查看默认工具缓存，不访问会话、还原快照和诊断日志目录。
-    category: toolCache
+    type: cache.tool
     action: inspect
+    defaultSelected: false
     effect: unknown
     permission: toolread
     owner: "OpenCode"
@@ -620,8 +657,9 @@ rules:
   tool.gitlab-runner:
     name: GitLab Runner 作业缓存
     description: 仅统计本机持续集成作业缓存。
-    category: buildCache
+    type: cache.tool.build
     action: inspect
+    defaultSelected: false
     effect: unknown
     permission: toolread
     owner: "GitLab Runner"
@@ -638,8 +676,9 @@ rules:
   tool.terraform:
     name: Terraform 工具缓存
     description: 统计默认工具缓存，不进入项目目录。
-    category: toolCache
+    type: cache.tool
     action: protect
+    defaultSelected: false
     effect: unknown
     permission: toolread
     owner: "Terraform"
@@ -656,8 +695,9 @@ rules:
   tool.bazel:
     name: Bazel 构建工作区缓存
     description: 查看默认构建缓存占用，不运行构建工具。
-    category: buildCache
+    type: cache.tool.build
     action: protect
+    defaultSelected: false
     effect: unknown
     permission: toolread
     owner: "Bazel"
@@ -674,8 +714,9 @@ rules:
   tool.deno:
     name: Deno 运行时与站点数据
     description: 统计默认运行时目录中的依赖、下载和站点数据。
-    category: runtime
+    type: cache.tool.runtime
     action: protect
+    defaultSelected: false
     effect: unknown
     permission: toolread
     owner: "Deno"
@@ -692,13 +733,15 @@ rules:
   gradle.user:
     name: Gradle 依赖与转换缓存
     description: 按版本统计 transforms、脚本编译、生成的 Gradle JAR 和依赖仓库。共享构建缓存单独核对。
-    category: buildCache
+    type: cache.tool.build
     owner: Gradle
     action: inspect
+    defaultSelected: false
     reason: 仅统计占用，保留离线依赖、构建服务状态和版本缓存。
     effect: unknown
     permission: toolread
     root: gradleUserCache
+    processes: [java, gradle, kotlin]
     children: [modules-2, jars-9, transforms-3, transforms-4]
     versionedChildren: [transforms, generated-gradle-jars, kotlin-dsl, groovy-dsl, javaCompile, dependencies-accessors, fileHashes, workerMain]
     under: []
@@ -709,13 +752,15 @@ rules:
   go.executables:
     name: Go 可执行缓存
     description: 识别 Go 构建缓存中以 -d 结尾、只包含一个可执行文件的对象目录。
-    category: buildCache
+    type: cache.tool.executable
     owner: Go
     action: inspect
+    defaultSelected: false
     reason: 程序可能仍在运行，当前只统计可执行文件。
     effect: rebuild
     permission: toolread
     root: goExecutableCache
+    processes: [go, compile, link]
     under: []
     recursive: true
     match: {}
@@ -725,13 +770,15 @@ rules:
   android-studio.data:
     name: Android Studio 工作缓存
     description: 按 IDE 版本识别 caches 子目录，跳过索引、插件及本地历史。
-    category: toolCache
+    type: cache.tool
     owner: Android Studio
     action: inspect
+    defaultSelected: false
     reason: 可能包含 IDE 正在使用的项目状态，仅统计。
     effect: rebuild
     permission: toolread
     root: androidStudioData
+    processes: [studio]
     under: []
     recursive: true
     match: {}
@@ -741,9 +788,10 @@ rules:
   tool.kimi-compile:
     name: Kimi Code 编译缓存
     description: 只统计默认的 compile 目录，保留会话和用户配置。
-    category: buildCache
+    type: cache.tool.build
     owner: Kimi Code
     action: inspect
+    defaultSelected: false
     reason: 暂未确认编译文件的使用状态，仅统计。
     effect: rebuild
     permission: toolread
@@ -758,9 +806,10 @@ rules:
   tool.bun-transpile:
     name: Bun 转译缓存
     description: 只统计独立的 .pile 文件，与包管理器的下载缓存分开。
-    category: buildCache
+    type: cache.tool.build
     owner: Bun
     action: inspect
+    defaultSelected: false
     reason: 保留当前运行环境使用的转译缓存。
     effect: rebuild
     permission: toolread

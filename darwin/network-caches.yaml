@@ -5,8 +5,9 @@ rules:
   network.wechat:
     name: 微信旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -24,8 +25,9 @@ rules:
   network.wecom:
     name: 企业微信旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -43,8 +45,9 @@ rules:
   network.teams:
     name: Microsoft Teams 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -62,8 +65,9 @@ rules:
   network.whatsapp:
     name: WhatsApp 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -81,8 +85,9 @@ rules:
   network.ding-express:
     name: 钉钉专属版旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -100,8 +105,9 @@ rules:
   network.notion:
     name: Notion 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -119,8 +125,9 @@ rules:
   network.obsidian:
     name: Obsidian 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -138,8 +145,9 @@ rules:
   network.todoist:
     name: Todoist 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -157,8 +165,9 @@ rules:
   network.spark:
     name: Spark 邮件旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -176,8 +185,9 @@ rules:
   network.miaoyan:
     name: 妙言旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -195,8 +205,9 @@ rules:
   network.flomo:
     name: flomo 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -214,8 +225,9 @@ rules:
   network.filo:
     name: Filo 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -235,8 +247,9 @@ rules:
   network.sequel-ace:
     name: Sequel Ace 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -254,8 +267,9 @@ rules:
   network.sequel-pro:
     name: Sequel Pro 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -273,8 +287,9 @@ rules:
   network.redisinsight:
     name: Redis Insight 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -292,8 +307,9 @@ rules:
   network.postman:
     name: Postman 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -311,8 +327,9 @@ rules:
   network.insomnia:
     name: Insomnia 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -330,8 +347,9 @@ rules:
   network.tableplus:
     name: TablePlus 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -349,8 +367,9 @@ rules:
   network.paw:
     name: Paw 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -368,8 +387,9 @@ rules:
   network.charles:
     name: Charles 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -387,8 +407,9 @@ rules:
   network.proxyman:
     name: Proxyman 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -406,8 +427,9 @@ rules:
   network.mongodb-compass:
     name: MongoDB Compass 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -425,8 +447,9 @@ rules:
   network.github-desktop:
     name: GitHub Desktop 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -446,8 +469,9 @@ rules:
   network.edge:
     name: Microsoft Edge 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: browser
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: browsers
@@ -465,8 +489,9 @@ rules:
   network.arc:
     name: Arc 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: browser
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: browsers
@@ -484,8 +509,9 @@ rules:
   network.dia:
     name: Dia 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: browser
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: browsers
@@ -503,8 +529,9 @@ rules:
   network.vivaldi:
     name: Vivaldi 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: browser
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: browsers
@@ -522,8 +549,9 @@ rules:
   network.orion:
     name: Orion 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: browser
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: browsers
@@ -541,8 +569,9 @@ rules:
   network.qq-browser:
     name: QQ 浏览器旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: browser
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: browsers
@@ -562,8 +591,9 @@ rules:
   network.screenflow:
     name: ScreenFlow 10 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -581,8 +611,9 @@ rules:
   network.cinema4d:
     name: Cinema 4D 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -600,8 +631,9 @@ rules:
   network.plex:
     name: Plex 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -619,8 +651,9 @@ rules:
   network.kugou:
     name: 酷狗音乐旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -638,8 +671,9 @@ rules:
   network.kuwo:
     name: 酷我音乐旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -657,8 +691,9 @@ rules:
   network.vlc:
     name: VLC 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -676,8 +711,9 @@ rules:
   network.iqiyi:
     name: 爱奇艺旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -695,8 +731,9 @@ rules:
   network.tencent-video:
     name: 腾讯视频旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -714,8 +751,9 @@ rules:
   network.bilibili:
     name: 哔哩哔哩旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -733,8 +771,9 @@ rules:
   network.steam:
     name: Steam 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -752,8 +791,9 @@ rules:
   network.epic:
     name: Epic Games Launcher 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -771,8 +811,9 @@ rules:
   network.battle-net:
     name: 战网旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -790,8 +831,9 @@ rules:
   network.gog:
     name: GOG Galaxy 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: media
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -811,8 +853,9 @@ rules:
   network.warp:
     name: Warp 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -830,8 +873,9 @@ rules:
   network.ghostty:
     name: Ghostty 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -849,8 +893,9 @@ rules:
   network.youdao:
     name: 有道词典旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -868,8 +913,9 @@ rules:
   network.bob:
     name: Bob 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -887,8 +933,9 @@ rules:
   network.xnip:
     name: Xnip 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -906,8 +953,9 @@ rules:
   network.transmission:
     name: Transmission 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -925,8 +973,9 @@ rules:
   network.qbittorrent:
     name: qBittorrent 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -944,8 +993,9 @@ rules:
   network.unarchiver:
     name: The Unarchiver 旧网络缓存
     description: 仅移走超过 30 天的网络响应缓存。下次访问时可能需要重新下载。
-    category: appCache
-    action: smart
+    type: cache.application.network
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps

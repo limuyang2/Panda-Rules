@@ -2,8 +2,9 @@
 rules:
   # 浏览器（Library/Caches）
   browser.chrome:
-    category: "browser"
-    action: "smart"
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -19,8 +20,9 @@ rules:
     match: {}
 
   browser.chrome.support:
-    category: "browser"
-    action: "smart"
+    type: cache.application.graphics
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -36,8 +38,9 @@ rules:
     match: {}
 
   browser.chromium:
-    category: "browser"
-    action: "smart"
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -53,8 +56,9 @@ rules:
     match: {}
 
   browser.edge:
-    category: "browser"
-    action: "smart"
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -70,8 +74,9 @@ rules:
     match: {}
 
   browser.edge.support:
-    category: "browser"
-    action: "smart"
+    type: cache.application.graphics
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -87,8 +92,9 @@ rules:
     match: {}
 
   browser.brave:
-    category: "browser"
-    action: "smart"
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -104,8 +110,9 @@ rules:
     match: {}
 
   browser.brave.support:
-    category: "browser"
-    action: "smart"
+    type: cache.application.graphics
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -121,8 +128,9 @@ rules:
     match: {}
 
   browser.arc:
-    category: "browser"
-    action: "smart"
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -138,8 +146,9 @@ rules:
     match: {}
 
   browser.arc.support:
-    category: "browser"
-    action: "smart"
+    type: cache.application.graphics
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -155,8 +164,9 @@ rules:
     match: {}
 
   browser.dia:
-    category: "browser"
-    action: "smart"
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -172,8 +182,9 @@ rules:
     match: {}
 
   browser.dia.support:
-    category: "browser"
-    action: "smart"
+    type: cache.application.graphics
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -189,8 +200,9 @@ rules:
     match: {}
 
   browser.vivaldi:
-    category: "browser"
-    action: "smart"
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -206,8 +218,9 @@ rules:
     match: {}
 
   browser.vivaldi.support:
-    category: "browser"
-    action: "smart"
+    type: cache.application.graphics
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -223,8 +236,9 @@ rules:
     match: {}
 
   browser.opera:
-    category: "browser"
-    action: "smart"
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -240,8 +254,9 @@ rules:
     match: {}
 
   browser.firefox:
-    category: "browser"
-    action: "smart"
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -257,8 +272,9 @@ rules:
     match: {}
 
   browser.zen:
-    category: "browser"
-    action: "smart"
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "browsers"
@@ -275,8 +291,9 @@ rules:
 
   # 代码编辑器
   editor.vscode:
-    category: "editor"
-    action: "smart"
+    type: cache.application.editor
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "editors"
@@ -292,8 +309,9 @@ rules:
     match: {}
 
   editor.cursor:
-    category: "editor"
-    action: "smart"
+    type: cache.application.editor
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "editors"
@@ -309,8 +327,9 @@ rules:
     match: {}
 
   editor.windsurf:
-    category: "editor"
-    action: "smart"
+    type: cache.application.editor
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "editors"
@@ -326,8 +345,9 @@ rules:
     match: {}
 
   editor.zed:
-    category: "editor"
-    action: "smart"
+    type: cache.application.editor
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "editors"
@@ -343,8 +363,9 @@ rules:
     match: {}
 
   editor.sublime:
-    category: "editor"
-    action: "smart"
+    type: cache.application.editor
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "editors"
@@ -361,8 +382,9 @@ rules:
 
   # AI 桌面应用
   ai.chatgpt:
-    category: "ai"
-    action: "smart"
+    type: cache.application.ai
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "editors"
@@ -378,8 +400,9 @@ rules:
     match: {}
 
   ai.claude.cache:
-    category: "ai"
-    action: "smart"
+    type: cache.application.ai
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "editors"
@@ -395,8 +418,9 @@ rules:
     match: {}
 
   ai.claude.support:
-    category: "ai"
-    action: "smart"
+    type: cache.application.ai
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "editors"
@@ -412,8 +436,9 @@ rules:
     match: {}
 
   ai.lmstudio:
-    category: "ai"
-    action: "smart"
+    type: cache.application.ai
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "editors"
@@ -430,8 +455,9 @@ rules:
 
   # 媒体、设计与协作应用
   iina.thumbnails:
-    category: "thumbnail"
-    action: "smart"
+    type: cache.application.thumbnail
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "apps"
@@ -447,8 +473,9 @@ rules:
     match: {}
 
   app.figma:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "apps"
@@ -464,8 +491,9 @@ rules:
     match: {}
 
   app.notion:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "apps"
@@ -481,8 +509,9 @@ rules:
     match: {}
 
   app.obsidian:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "apps"
@@ -498,8 +527,9 @@ rules:
     match: {}
 
   app.discord:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "apps"
@@ -515,8 +545,9 @@ rules:
     match: {}
 
   app.slack:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "apps"
@@ -532,8 +563,9 @@ rules:
     match: {}
 
   app.postman:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "apps"
@@ -549,8 +581,9 @@ rules:
     match: {}
 
   app.lark:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "rebuild"
     permission: "apps"
     section: "apps"
@@ -566,8 +599,9 @@ rules:
     match: {}
 
   app.spotify:
-    category: "media"
-    action: "smart"
+    type: cache.application.media
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "apps"
@@ -583,8 +617,9 @@ rules:
     match: {}
 
   app.netease-music:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "apps"
@@ -600,8 +635,9 @@ rules:
     match: {}
 
   app.qq-music:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "apps"
@@ -617,8 +653,9 @@ rules:
     match: {}
 
   app.telegram:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "apps"
@@ -634,8 +671,9 @@ rules:
     match: {}
 
   app.zoom:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "apps"
@@ -651,8 +689,9 @@ rules:
     match: {}
 
   app.tencent-meeting:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "apps"
@@ -668,8 +707,9 @@ rules:
     match: {}
 
   app.qq:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "apps"
@@ -685,8 +725,9 @@ rules:
     match: {}
 
   app.sketch:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "apps"
@@ -702,8 +743,9 @@ rules:
     match: {}
 
   app.blender:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "apps"
@@ -719,8 +761,9 @@ rules:
     match: {}
 
   app.davinci-resolve:
-    category: "appCache"
-    action: "smart"
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: "download"
     permission: "apps"
     section: "apps"
@@ -738,8 +781,9 @@ rules:
   logs.vscode:
     name: "Code 旧会话日志"
     description: "仅检查超过 30 天的会话日志。移走后旧问题可能无法追溯。"
-    category: "log"
-    action: "smart"
+    type: log.editor
+    action: review
+    defaultSelected: true
     section: "logs"
     permission: "logs"
     layout: "editorLogs"
@@ -755,8 +799,9 @@ rules:
   logs.cursor:
     name: "Cursor 旧会话日志"
     description: "仅检查超过 30 天的会话日志。移走后旧问题可能无法追溯。"
-    category: "log"
-    action: "smart"
+    type: log.editor
+    action: review
+    defaultSelected: true
     section: "logs"
     permission: "logs"
     layout: "editorLogs"
@@ -772,8 +817,9 @@ rules:
   logs.windsurf:
     name: "Windsurf 旧会话日志"
     description: "仅检查超过 30 天的会话日志。移走后旧问题可能无法追溯。"
-    category: "log"
-    action: "smart"
+    type: log.editor
+    action: review
+    defaultSelected: true
     section: "logs"
     permission: "logs"
     layout: "editorLogs"
@@ -789,8 +835,9 @@ rules:
   ai.codex:
     name: "Codex 网页预览缓存"
     description: "仅检查预览分区的网页与代码缓存，保留会话、登录态和本地数据库。"
-    category: "ai"
-    action: "smart"
+    type: cache.application.ai
+    action: review
+    defaultSelected: true
     section: "editors"
     permission: "apps"
     layout: "codex"
@@ -807,8 +854,9 @@ rules:
   ai.t3code:
     name: "T3 Code 网页预览缓存"
     description: "仅检查预览分区的网页与代码缓存，保留会话、登录态和本地数据库。"
-    category: "ai"
-    action: "smart"
+    type: cache.application.ai
+    action: review
+    defaultSelected: true
     section: "editors"
     permission: "apps"
     layout: "t3Preview"
@@ -825,8 +873,9 @@ rules:
   ai.t3code-alpha:
     name: "T3 Code Alpha 网页预览缓存"
     description: "仅检查预览分区的网页与代码缓存，保留会话、登录态和本地数据库。"
-    category: "ai"
-    action: "smart"
+    type: cache.application.ai
+    action: review
+    defaultSelected: true
     section: "editors"
     permission: "apps"
     layout: "t3Preview"
@@ -843,8 +892,9 @@ rules:
   browser.ardia:
     name: Ardia 网页与代码缓存
     description: 仅匹配浏览器配置下的网页与代码缓存，保留站点存储和离线内容。
-    category: browser
-    action: smart
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: browsers
@@ -861,8 +911,9 @@ rules:
   browser.helium:
     name: Helium 网页与代码缓存
     description: 仅匹配已识别的 Chromium 缓存文件，保留扩展、登录状态和离线站点。
-    category: browser
-    action: smart
+    type: cache.application.browser
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: browsers
@@ -879,8 +930,9 @@ rules:
   app.filo:
     name: Filo 渲染缓存
     description: 只检查正式环境中的网页、代码和图形缓存，保留配置、账户和其他环境。
-    category: appCache
-    action: smart
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: rebuild
     permission: apps
     section: apps
@@ -897,8 +949,9 @@ rules:
   app.legcord:
     name: Legcord 网页缓存
     description: 仅检查已识别的网页响应缓存，保留会话和本地设置。
-    category: appCache
-    action: smart
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: download
     permission: apps
     section: apps
@@ -916,8 +969,9 @@ rules:
   app.ugreen-nas:
     name: 绿联云渲染缓存
     description: 仅检查网页、代码和图形缓存，保留账户、同步数据库和离线文件。
-    category: appCache
-    action: smart
+    type: cache.application
+    action: review
+    defaultSelected: true
     effect: rebuild
     permission: apps
     section: apps

@@ -1,4 +1,4 @@
-# macOS 引擎 11 的配置。所有路径分段填写，不执行命令或脚本。
+# macOS 引擎 12 的配置。所有路径分段填写，不执行命令或脚本。
 policy:
   gradle:
     moduleMarkers: ["build.gradle", "build.gradle.kts"]
@@ -14,13 +14,60 @@ policy:
     projects: "需要读取项目标记、Git 索引和构建目录。仅核对生成内容，不运行项目脚本。"
     associated: "需要读取应用目录及其关联资源库路径。应用运行中或归属不明确时禁止回收。"
     analysis: "读取所选位置的目录和文件元数据。无权访问时请检查该文件夹的系统权限。"
+  permissionTranslations:
+    en:
+      apps: "Read the applications list and cache directories to verify ownership. Quit the app first."
+      logs: "Read application logs and diagnostics. Check system permissions for skipped folders."
+      downloads: "Allow access to Downloads under Privacy & Security → Files and Folders."
+      sdk: "Reading SDK versions requires folder access. Moving a component also requires write access and confirmation."
+      tools: "Moving tool caches requires session approval and write access to the cache directory."
+      toolread: "Read-only access to the default tool directories is sufficient to measure their size."
+      projects: "Read project markers, the Git index and build outputs. No project scripts are executed."
+      associated: "Read the app bundle and associated Library paths. Quit the app before moving its files."
+      analysis: "Read metadata in the selected folder. Check system permissions if access is denied."
   sections:
-    - {"id": "browsers", "name": "浏览器缓存", "description": "Chrome / Edge / Brave / Arc / Dia / Firefox 等 · 退出后即清理"}
-    - {"id": "editors", "name": "编辑器与 AI 缓存", "description": "VS Code / Cursor / Zed / Codex / T3 Code 等"}
-    - {"id": "apps", "name": "桌面应用缓存", "description": "Figma / Notion / Obsidian / Slack / Discord / 飞书 / 音乐 / IINA 等"}
-    - {"id": "thumbs", "name": "通用缩略图与临时缓存", "description": "其他已退出应用的 30 天前缩略图与临时文件"}
-    - {"id": "updates", "name": "旧版应用更新包", "description": "已低于当前安装版本的 Sparkle 更新包"}
-    - {"id": "logs", "name": "30 天前旧日志", "description": "过期应用日志、编辑器会话日志与崩溃报告"}
+    - id: browsers
+      name: 浏览器缓存
+      description: Chrome / Edge / Brave / Arc / Dia / Firefox 等 · 退出后即清理
+      symbol: globe
+      tone: accent
+      translations:
+        en: {name: "Browser caches", description: "Chrome, Edge, Brave, Arc, Dia and Firefox after quitting."}
+    - id: editors
+      name: 编辑器与 AI 缓存
+      description: VS Code / Cursor / Zed / Codex / T3 Code 等
+      symbol: chevron.left.forwardslash.chevron.right
+      tone: indigo
+      translations:
+        en: {name: "Editor and AI caches", description: "VS Code, Cursor, Zed, Codex and T3 Code."}
+    - id: apps
+      name: 桌面应用缓存
+      description: Figma / Notion / Obsidian / Slack / Discord / 飞书 / 音乐 / IINA 等
+      symbol: square.grid.2x2
+      tone: accent
+      translations:
+        en: {name: "Desktop app caches", description: "Figma, Notion, Obsidian, Slack, Discord, Lark and media apps."}
+    - id: thumbs
+      name: 通用缩略图与临时缓存
+      description: 其他已退出应用的 30 天前缩略图与临时文件
+      symbol: photo
+      tone: indigo
+      translations:
+        en: {name: "Thumbnails and temporary files", description: "Thumbnails and temporary files older than 30 days from closed apps."}
+    - id: updates
+      name: 旧版应用更新包
+      description: 已低于当前安装版本的 Sparkle 更新包
+      symbol: shippingbox
+      tone: amber
+      translations:
+        en: {name: "Old app updates", description: "Sparkle downloads older than the installed build."}
+    - id: logs
+      name: 30 天前旧日志
+      description: 过期应用日志、编辑器会话日志与崩溃报告
+      symbol: doc.text
+      tone: green
+      translations:
+        en: {name: "Old logs", description: "App logs, editor session logs and crash reports older than 30 days."}
   workspaces: ["code", "codes", "dev", "develop", "development", "developer", "developers", "project", "projects", "workspace", "workspaces", "work", "repositories", "repos", "git", "github", "gitlab", "source", "sources", "src", "androidstudioprojects", "androidPro", "ideaprojects", "pycharmprojects", "webstormprojects", "golandprojects", "rustroverprojects", "clionprojects", "flutterprojects", "xcodeprojects", "开发", "代码", "项目", "www"]
   skip: ["vendor", "Pods", "node_modules", "target", "build", "dist", "out", "coverage", "venv", "__pycache__", "zig-out"]
   maxDepth: 6
@@ -37,10 +84,12 @@ policy:
     - id: project.pods
       name: "CocoaPods"
       layout: "artifact"
+      processes: [pod]
       markers: ["Podfile"]
       outputs: ["Pods"]
-      category: "projectDependency"
-      action: "review"
+      type: project.dependency
+      action: review
+      defaultSelected: false
       effect: "reinstall"
       description: "移走后需重新安装 Pods，私有依赖可能需要联网和认证。"
       permission: "projects"
@@ -49,8 +98,9 @@ policy:
     - id: project.xcode
       name: "Xcode"
       layout: "xcode"
-      category: "projectOutput"
-      action: "review"
+      type: project.output
+      action: review
+      defaultSelected: false
       effect: "rebuild"
       permission: "projects"
       description: "重新构建会生成中间文件。保留归档和模拟器数据。"
@@ -61,8 +111,9 @@ policy:
       layout: gradleLocal
       outputs: [configuration-cache, buildOutputCleanup]
       versionedOutputs: [executionHistory, fileHashes, checksums, dependencies-accessors]
-      category: buildCache
+      type: cache.tool.state
       action: inspect
+      defaultSelected: false
       effect: rebuild
       permission: projects
       description: 按项目统计 Gradle 的执行历史、配置缓存和文件摘要，跳过项目设置及密钥。
@@ -72,8 +123,9 @@ policy:
       name: Gradle
       layout: gradleOutputs
       outputs: [tmp, intermediates, generated, kotlin, kspCaches, kotlin-multiplatform-resources, xcode-frameworks, outputs, reports, bin, macosApp]
-      category: projectOutput
+      type: project.output
       action: inspect
+      defaultSelected: false
       effect: unknown
       permission: projects
       description: 单独统计模块的其他构建文件，不重复计算已核实的编译产物。
@@ -81,24 +133,222 @@ policy:
       source: "Mole v1.78.0 purge_shared.sh:21"
     - project.android-ndk
     - project.terragrunt
+  orphans:
+    domains: [com, org, net, io, cn, app, dev, me, co, tv, us, ru, de, fr, jp, uk, ai, gg, im, cc, xyz, top, work, tech, software, studio, company]
+    excludePrefixes:
+      - com.apple.
+      - io.github.limuyang2.panda
+      - org.cups.
+      - com.google.keystone
+      - com.google.googleupdater
+      - com.microsoft.autoupdate
+      - com.microsoft.update
+      - org.sparkle-project.
+      - com.plausiblelabs.
+      - com.crashlytics.
+      - com.sentry.
+      - com.bugsnag.
+      - com.adobe.acc.
+      - com.adobe.armdc.
+      - com.docker.
+      - org.mozilla.updater
+      - com.electron.framework
   associations:
-    - {"id": "assoc.bundle", "root": "application", "selector": "bundle", "category": "application", "action": "review", "permission": "associated", "description": "仅移走应用包，保留应用外的个人文件和配置。"}
-    - {"id": "assoc.cache", "root": "caches", "selector": "bundle", "category": "appCache", "action": "review", "permission": "associated", "description": "应用缓存，下次启动时可能重新生成。", "preselect": true, "orphan": true}
-    - {"id": "assoc.shipit", "root": "caches", "selector": "bundle", "category": "appCache", "action": "review", "permission": "associated", "description": "应用自动更新缓存。", "suffix": ".ShipIt", "preselect": true}
-    - {"id": "assoc.http", "root": "http", "selector": "bundle", "category": "session", "action": "review", "permission": "associated", "description": "网络存储，可能需要重新登录。", "orphan": true}
-    - {"id": "assoc.cookies", "root": "http", "selector": "bundle", "category": "session", "action": "protect", "permission": "associated", "description": "登录状态，默认保留。", "reason": "登录状态，默认保留。", "suffix": ".binarycookies"}
-    - {"id": "assoc.webkit", "root": "webkit", "selector": "bundle", "category": "session", "action": "review", "permission": "associated", "description": "网页存储，可能影响离线页面。", "orphan": true}
-    - {"id": "assoc.saved", "root": "savedState", "selector": "bundle", "category": "session", "action": "review", "permission": "associated", "description": "窗口恢复状态。", "suffix": ".savedState", "orphan": true}
-    - {"id": "assoc.logs", "root": "logs", "selector": "bundle", "category": "log", "action": "review", "permission": "associated", "description": "移走日志后可能影响故障排查。", "preselect": true, "orphan": true}
-    - {"id": "assoc.preferences", "root": "preferences", "selector": "bundle", "category": "preferences", "action": "review", "permission": "associated", "description": "移走后会重置应用设置。", "suffix": ".plist", "orphan": true}
-    - {"id": "assoc.support", "root": "support", "selector": "bundle", "category": "appData", "action": "review", "permission": "associated", "description": "应用支持数据，可能包含未同步的本地数据。"}
-    - {"id": "assoc.containers", "root": "containers", "selector": "bundle", "category": "container", "action": "protect", "permission": "associated", "description": "沙盒容器可能包含用户数据，默认保留。", "reason": "沙盒容器可能包含用户数据，默认保留。"}
-    - {"id": "assoc.vendor-caches", "root": "caches", "selector": "vendor", "category": "appCache", "action": "review", "permission": "associated", "description": "按应用归属识别的缓存，下次启动可能需要重新生成。", "preselect": true}
-    - {"id": "assoc.vendor-support", "root": "support", "selector": "vendor", "category": "appData", "action": "review", "permission": "associated", "description": "应用配置和插件数据，移走后可能丢失设置。", "preselect": false}
-    - {"id": "assoc.vendor-logs", "root": "logs", "selector": "vendor", "category": "log", "action": "review", "permission": "associated", "description": "应用运行日志，移走后可能影响故障排查。", "preselect": true}
-    - {"id": "assoc.name-caches", "root": "caches", "selector": "name", "category": "appCache", "action": "review", "permission": "associated", "description": "按应用归属识别的缓存，下次启动可能需要重新生成。", "preselect": true}
-    - {"id": "assoc.name-support", "root": "support", "selector": "name", "category": "appData", "action": "review", "permission": "associated", "description": "应用配置和插件数据，移走后可能丢失设置。", "preselect": false}
-    - {"id": "assoc.name-logs", "root": "logs", "selector": "name", "category": "log", "action": "review", "permission": "associated", "description": "应用运行日志，移走后可能影响故障排查。", "preselect": true}
+    - id: assoc.bundle
+      root: application
+      selector: bundle
+      type: application.bundle
+      action: review
+      defaultSelected: false
+      orphan: false
+      permission: associated
+      description: 仅移走应用包，保留应用外的个人文件和配置。
+      translations:
+        en: {description: "Move only the app bundle. Personal files and settings outside it are kept."}
+    - id: assoc.cache
+      root: caches
+      splitFileExtensions: [.cache, .tmp, .thumb, .blob]
+      selector: bundle
+      type: cache.application
+      action: review
+      defaultSelected: true
+      orphan: true
+      permission: associated
+      description: 应用缓存，下次启动时可能重新生成。
+      translations:
+        en: {description: "The app may rebuild its cache the next time it starts."}
+    - id: assoc.shipit
+      root: caches
+      splitFileExtensions: [.cache, .tmp, .thumb, .blob]
+      selector: bundle
+      suffix: .ShipIt
+      type: cache.application.updater
+      action: review
+      defaultSelected: true
+      orphan: false
+      permission: associated
+      description: 应用自动更新缓存。
+      translations:
+        en: {description: "Cached files used by the automatic updater."}
+    - id: assoc.http
+      root: http
+      selector: bundle
+      type: configuration.networkStorage
+      action: review
+      defaultSelected: false
+      orphan: true
+      permission: associated
+      description: 网络存储，可能需要重新登录。
+      translations:
+        en: {description: "Removing network storage may require signing in again."}
+    - id: assoc.cookies
+      root: http
+      selector: bundle
+      suffix: .binarycookies
+      type: configuration.loginState
+      action: review
+      defaultSelected: false
+      orphan: false
+      permission: associated
+      description: 移走 Cookie 可能导致退出登录，下次使用时需重新登录。
+      translations:
+        en: {description: "Removing cookies may sign you out. You may need to sign in again."}
+    - id: assoc.webkit
+      root: webkit
+      selector: bundle
+      type: configuration.webStorage
+      action: review
+      defaultSelected: false
+      orphan: true
+      permission: associated
+      description: 网页存储，可能影响离线页面。
+      translations:
+        en: {description: "Removing website data may affect offline pages."}
+    - id: assoc.saved
+      root: savedState
+      selector: bundle
+      suffix: .savedState
+      type: configuration.savedState
+      action: review
+      defaultSelected: false
+      orphan: true
+      permission: associated
+      description: 窗口恢复状态。
+      translations:
+        en: {description: "Saved window state will be lost."}
+    - id: assoc.logs
+      root: logs
+      selector: bundle
+      type: log.application
+      action: review
+      defaultSelected: true
+      orphan: true
+      permission: associated
+      description: 移走日志后可能影响故障排查。
+      translations:
+        en: {description: "Removing app logs may make troubleshooting harder."}
+    - id: assoc.preferences
+      root: preferences
+      selector: bundle
+      suffix: .plist
+      type: configuration.preferences
+      action: review
+      defaultSelected: false
+      orphan: true
+      permission: associated
+      description: 移走后会重置应用设置。
+      translations:
+        en: {description: "Removing preferences will reset app settings."}
+    - id: assoc.support
+      root: support
+      selector: bundle
+      type: data.support
+      action: review
+      defaultSelected: false
+      orphan: false
+      permission: associated
+      description: 应用支持数据，可能包含未同步的本地数据。
+      translations:
+        en: {description: "Support files may contain unsynced local data."}
+    - id: assoc.containers
+      root: containers
+      selector: bundle
+      type: data.container
+      action: review
+      defaultSelected: false
+      orphan: false
+      permission: associated
+      description: 沙盒容器可能包含本地文档和设置，请先确认已有备份。
+      translations:
+        en: {description: "The sandbox may contain local documents and settings. Check that you have a backup."}
+    - id: assoc.vendor-caches
+      root: caches
+      splitFileExtensions: [.cache, .tmp, .thumb, .blob]
+      selector: vendor
+      type: cache.application
+      action: review
+      defaultSelected: true
+      orphan: false
+      permission: associated
+      description: 按应用归属识别的缓存，下次启动可能需要重新生成。
+      translations:
+        en: {description: "The app may rebuild its cache the next time it starts."}
+    - id: assoc.vendor-support
+      root: support
+      selector: vendor
+      type: data.support
+      action: review
+      defaultSelected: false
+      orphan: false
+      permission: associated
+      description: 应用配置和插件数据，移走后可能丢失设置。
+      translations:
+        en: {description: "Removing app settings and plug-in data may reset preferences."}
+    - id: assoc.vendor-logs
+      root: logs
+      selector: vendor
+      type: log.application
+      action: review
+      defaultSelected: true
+      orphan: false
+      permission: associated
+      description: 应用运行日志，移走后可能影响故障排查。
+      translations:
+        en: {description: "Removing app logs may make troubleshooting harder."}
+    - id: assoc.name-caches
+      root: caches
+      splitFileExtensions: [.cache, .tmp, .thumb, .blob]
+      selector: name
+      type: cache.application
+      action: review
+      defaultSelected: true
+      orphan: false
+      permission: associated
+      description: 按应用归属识别的缓存，下次启动可能需要重新生成。
+      translations:
+        en: {description: "The app may rebuild its cache the next time it starts."}
+    - id: assoc.name-support
+      root: support
+      selector: name
+      type: data.support
+      action: review
+      defaultSelected: false
+      orphan: false
+      permission: associated
+      description: 应用配置和插件数据，移走后可能丢失设置。
+      translations:
+        en: {description: "Removing app settings and plug-in data may reset preferences."}
+    - id: assoc.name-logs
+      root: logs
+      selector: name
+      type: log.application
+      action: review
+      defaultSelected: true
+      orphan: false
+      permission: associated
+      description: 应用运行日志，移走后可能影响故障排查。
+      translations:
+        en: {description: "Removing app logs may make troubleshooting harder."}
   vendors:
     com.google.android.studio: {"caches": [["Google", "AndroidStudio"]], "support": [["Google", "AndroidStudio"]], "logs": [["Google", "AndroidStudio"]], "versioned": true}
     com.google.chrome: {"caches": [["Google", "Chrome"]], "support": [["Google", "Chrome"]]}
@@ -135,6 +385,7 @@ policy:
     com.jetbrains.phpstorm: {"caches": [["JetBrains", "PhpStorm"]], "support": [["JetBrains", "PhpStorm"]], "logs": [["JetBrains", "PhpStorm"]], "versioned": true}
     com.jetbrains.rubymine: {"caches": [["JetBrains", "RubyMine"]], "support": [["JetBrains", "RubyMine"]], "logs": [["JetBrains", "RubyMine"]], "versioned": true}
   analysis:
+    type: data.local
     action: "review"
     permission: "analysis"
     description: "仅检查选定的磁盘或文件夹，个人文件需要额外确认。"

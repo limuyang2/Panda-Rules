@@ -1,7 +1,8 @@
 rules:
   cache.inventory:
-    category: "appCache"
-    action: "inspect"
+    type: cache.application
+    action: inspect
+    defaultSelected: false
     effect: "unknown"
     permission: "apps"
     reason: "应用缓存目录可能混有离线数据，仅统计。"

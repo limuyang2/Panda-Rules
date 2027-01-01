@@ -5,8 +5,9 @@ projectTemplates:
     layout: "artifact"
     markers: ["package.json"]
     outputs: ["node_modules"]
-    category: "projectDependency"
-    action: "review"
+    type: project.dependency
+    action: review
+    defaultSelected: false
     effect: "reinstall"
     description: "移走后需重新安装依赖，离线环境可能无法恢复。"
     permission: "projects"
@@ -16,8 +17,9 @@ projectTemplates:
     layout: "artifact"
     markers: ["package.json"]
     outputs: [".next", ".nuxt", ".output", ".turbo", ".vite", ".parcel-cache", ".svelte-kit", ".astro", ".angular", ".expo", "dist", "coverage"]
-    category: "projectOutput"
-    action: "review"
+    type: project.output
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     description: "前端构建或框架缓存目录，下次构建或启动开发服务会自动重新生成。"
     permission: "projects"
@@ -25,10 +27,12 @@ projectTemplates:
   project.rust:
     name: "Rust"
     layout: "artifact"
+    processes: [cargo, rustc]
     markers: ["Cargo.toml"]
     outputs: ["target"]
-    category: "projectOutput"
-    action: "review"
+    type: project.output
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     description: "Cargo 编译产物目录，下次运行 cargo build 会重新编译。"
     permission: "projects"
@@ -36,10 +40,12 @@ projectTemplates:
   project.maven:
     name: "Maven"
     layout: "artifact"
+    processes: [mvn]
     markers: ["pom.xml"]
     outputs: ["target"]
-    category: "projectOutput"
-    action: "review"
+    type: project.output
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     description: "Maven 编译产物目录，下次运行 mvn compile 会重新生成。"
     permission: "projects"
@@ -49,8 +55,9 @@ projectTemplates:
     layout: "artifact"
     markers: ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"]
     outputs: [".venv", "venv"]
-    category: "projectDependency"
-    action: "review"
+    type: project.environment
+    action: review
+    defaultSelected: false
     effect: "reinstall"
     description: "虚拟环境目录，移走后可按依赖文件重新创建。"
     permission: "projects"
@@ -60,8 +67,9 @@ projectTemplates:
     layout: "artifact"
     markers: ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"]
     outputs: ["__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".tox", ".nox"]
-    category: "projectOutput"
-    action: "review"
+    type: project.cache
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     description: "Python 字节码或检查工具缓存，下次运行时会自动重建。"
     permission: "projects"
@@ -69,10 +77,12 @@ projectTemplates:
   project.swiftpm:
     name: "SwiftPM"
     layout: "artifact"
+    processes: [swift, swift-build, swift-package]
     markers: ["Package.swift"]
     outputs: [".build"]
-    category: "projectOutput"
-    action: "review"
+    type: project.output
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     description: "Swift 包编译产物目录，下次运行 swift build 会重新生成。"
     permission: "projects"
@@ -80,10 +90,12 @@ projectTemplates:
   project.dart:
     name: "Flutter"
     layout: "artifact"
+    processes: [dart, flutter]
     markers: ["pubspec.yaml"]
     outputs: [".dart_tool"]
-    category: "projectOutput"
-    action: "review"
+    type: project.cache
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     description: "Dart 工具缓存，下次运行 pub get 会自动重建。"
     permission: "projects"
@@ -91,10 +103,12 @@ projectTemplates:
   project.flutter:
     name: "Flutter"
     layout: "artifact"
+    processes: [dart, flutter]
     markers: ["pubspec.yaml"]
     outputs: ["build"]
-    category: "projectOutput"
-    action: "review"
+    type: project.output
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     description: "Flutter 构建产物目录，下次构建会自动重新生成。"
     permission: "projects"
@@ -104,8 +118,9 @@ projectTemplates:
     layout: "artifact"
     markers: ["build.zig", "build.zig.zon"]
     outputs: [".zig-cache", "zig-out"]
-    category: "projectOutput"
-    action: "review"
+    type: project.output
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     description: "Zig 编译缓存与输出目录，下次运行 zig build 会重新生成。"
     permission: "projects"
@@ -113,8 +128,9 @@ projectTemplates:
   project.gradle:
     name: "Gradle"
     layout: "gradle"
-    category: "projectOutput"
-    action: "review"
+    type: project.output
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     permission: "projects"
     description: "下次构建需要重新编译。保留源码、签名材料和依赖。"
@@ -123,8 +139,9 @@ projectTemplates:
   project.gradlecache:
     name: "Gradle"
     layout: "gradleCache"
-    category: "buildCache"
-    action: "review"
+    type: cache.tool.build
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     permission: "tools"
     description: "多个项目共享的缓存，移走后构建可能变慢。保留离线依赖。"
@@ -134,8 +151,9 @@ projectTemplates:
     layout: "artifact"
     markers: ["build.gradle", "build.gradle.kts"]
     outputs: [".cxx"]
-    category: "projectOutput"
-    action: "review"
+    type: project.intermediate
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     permission: "projects"
     description: "Android 原生构建的中间产物，下次构建需要重新生成。"
@@ -147,8 +165,9 @@ projectTemplates:
     layout: "artifact"
     markers: ["terragrunt.hcl"]
     outputs: [".terragrunt-cache"]
-    category: "projectDependency"
-    action: "inspect"
+    type: project.dependency
+    action: inspect
+    defaultSelected: false
     effect: "unknown"
     reason: "目录可能保留本地状态，暂时仅统计。"
     permission: "projects"

@@ -1,10 +1,11 @@
 # Linux 只读规则包，供平台适配和离线验证。
-schemaVersion: 2
+schemaVersion: 3
 platform: linux
-revision: 1
-minEngine: 8
+revision: 2
+minEngine: 12
 inspectionOnly: true
 sources:
+  - common/types.yaml
   - common/projects.yaml
   - common/tools.yaml
   - linux/policy.yaml

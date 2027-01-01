@@ -1,9 +1,10 @@
 # Panda-Rules 独立规则源。
-schemaVersion: 2
+schemaVersion: 3
 platform: darwin
-revision: 13
-minEngine: 11
+revision: 14
+minEngine: 12
 sources:
+  - common/types.yaml
   - darwin/policy.yaml
   - common/cache.yaml
   - common/projects.yaml

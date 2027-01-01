@@ -1,8 +1,9 @@
 # 共用识别条件。平台层负责定位实际目录。
 rules:
   npm.packages:
-    category: "dependency"
-    action: "review"
+    type: cache.tool.dependency
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "npm"
@@ -18,8 +19,9 @@ rules:
     exclude: [[tmp]]
 
   go.build:
-    category: "buildCache"
-    action: "review"
+    type: cache.tool.build
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     permission: "tools"
     owner: "Go"
@@ -32,8 +34,9 @@ rules:
     match: {}
 
   pip.cache:
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "pip"
@@ -47,8 +50,9 @@ rules:
     match: {}
 
   cargo.registry:
-    category: "dependency"
-    action: "review"
+    type: cache.tool.dependency
+    action: review
+    defaultSelected: false
     effect: "download"
     permission: "tools"
     owner: "Cargo"
@@ -61,8 +65,9 @@ rules:
     match: {}
 
   maven.repository:
-    category: "dependency"
-    action: "protect"
+    type: cache.tool.repository
+    action: protect
+    defaultSelected: false
     effect: "unknown"
     permission: "tools"
     owner: "Maven"
@@ -77,8 +82,9 @@ rules:
     match: {}
 
   android.cache:
-    category: "toolCache"
-    action: "review"
+    type: cache.tool
+    action: review
+    defaultSelected: false
     effect: "rebuild"
     permission: "tools"
     owner: "Android SDK"

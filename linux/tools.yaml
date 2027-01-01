@@ -2,10 +2,11 @@ rules:
   tool.mesa:
     name: Mesa 着色器缓存
     description: 仅统计当前用户的着色器缓存。
-    category: toolCache
+    type: cache.tool
     owner: Mesa
     effect: rebuild
     action: inspect
+    defaultSelected: false
     permission: tools
     mode: inventory
     root: tool.mesa
