@@ -8,6 +8,7 @@ sources:
   - common/types.yaml
   - common/projects.yaml
   - common/tools.yaml
+  - common/maven-readonly.yaml
   - linux/policy.yaml
   - linux/applications.yaml
   - linux/tools.yaml

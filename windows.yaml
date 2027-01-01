@@ -8,6 +8,7 @@ sources:
   - common/types.yaml
   - common/projects.yaml
   - common/tools.yaml
+  - common/maven-readonly.yaml
   - windows/policy.yaml
   - windows/applications.yaml
   - windows/tools.yaml

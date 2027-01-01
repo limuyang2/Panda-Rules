@@ -1,6 +1,7 @@
 # 共享项目规则。平台清单在 policy.projects 按 ID 引用。
 projectTemplates:
   project.node:
+    activity: files
     name: "Node.js"
     layout: "artifact"
     markers: ["package.json"]
@@ -146,6 +147,7 @@ projectTemplates:
     permission: "projects"
 
   project.gradle:
+    activity: files
     name: "Gradle"
     layout: "gradle"
     type: project.output

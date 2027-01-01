@@ -93,11 +93,13 @@ rules:
     effect: "download"
     permission: "tools"
     owner: "pnpm"
-    processes: ["pnpm", "pnpx"]
+    activity: files
     name: pnpm 包存储缓存
-    description: 识别 ~/Library/pnpm/store 中的版本化内容寻址包存储。
+    description: 分别核对各版本的包文件、索引和克隆缓存。保留项目链接和版本目录。后续安装可能需要联网重新下载。
     translations:
-      en: {name: "pnpm package store", description: "Finds versioned content-addressable package stores in ~/Library/pnpm/store."}
+      en: {name: "pnpm package store", description: "Review package files, indexes and clone caches separately for each version. Project links and version folders are kept. Future installs may require another download."}
+    versionedChildren: [files, index, dir-clone-cache]
+    linkReview: files
     mode: inventory
     root: pnpmCache
     under: []
@@ -812,20 +814,45 @@ rules:
     recursive: true
     match: {}
 
+  maven.repository:
+    type: cache.tool.repository
+    action: review
+    activity: files
+    defaultSelected: false
+    effect: download
+    permission: tools
+    owner: Maven
+    name: Maven 本地仓库缓存
+    description: 可能包含私有依赖或仅发布到本地的构件，移走后可能无法重新下载，离线构建也会受影响。请先确认已有备份。
+    translations:
+      en: {name: "Maven local repository", description: "Private dependencies and locally published artifacts may be irreplaceable. Offline builds may fail. Verify your backups first."}
+    source: "Mole v1.78.0 dev.sh:3832-3841"
+    mode: inventory
+    root: mavenCache
+    under: []
+    recursive: true
+    match: {}
+
   gradle.user:
     name: Gradle 依赖与转换缓存
-    description: 按版本统计 transforms、脚本编译、生成的 Gradle JAR 和依赖仓库。共享构建缓存单独核对。
+    description: 移走转换缓存和依赖后需要重新构建或下载。私有依赖可能无法再次取得，离线构建可能失败。
     type: cache.tool.build
     owner: Gradle
-    action: inspect
+    action: review
+    activity: files
     defaultSelected: false
-    reason: 仅统计占用，保留离线依赖、构建服务状态和版本缓存。
+    reason: 共享缓存可能包含仅本地可用的依赖，移走后可能无法离线构建。
     translations:
-      en: {name: "Gradle dependencies and transforms", description: "Counts transforms, compiled scripts, generated Gradle JARs and repositories by version. Review the shared build cache separately.", reason: "Size only. Keeps offline dependencies, build service state and version caches."}
-    effect: unknown
-    permission: toolread
+      en: {name: "Gradle dependencies and transforms", description: "Gradle may need to rebuild or download dependencies. Private artifacts may be unavailable and offline builds may fail.", reason: "Shared caches may contain local-only dependencies needed for offline builds."}
+    effect: download
+    permission: tools
     root: gradleUserCache
-    processes: [java, gradle, kotlin]
+    # 在 Gradle 转换缓存中仅豁免这些包下的 .java 源文件，不豁免其他类型。
+    javaSourcePaths:
+      - [credentials-api, org, gradle, api, credentials]
+      - [core-api, org, gradle, api, credentials]
+      - [model-core, org, gradle, internal, credentials]
+      - [credentials, org, gradle, internal, authentication]
     children: [modules-2, jars-9, transforms-3, transforms-4]
     versionedChildren: [transforms, generated-gradle-jars, kotlin-dsl, groovy-dsl, javaCompile, dependencies-accessors, fileHashes, workerMain]
     under: []

@@ -1,8 +1,13 @@
-# macOS 引擎 13 的配置。所有路径分段填写，不执行命令或脚本。
+# macOS 引擎 15 的配置。所有路径分段填写，不执行命令或脚本。
 policy:
   gradle:
     moduleMarkers: ["build.gradle", "build.gradle.kts"]
     rootMarkers: ["settings.gradle", "settings.gradle.kts", "gradlew"]
+    wholeBuild: true
+    preserveNames: [src, sources, .git, .svn, .hg, .env, .ssh, .gradle, .idea, .kotlin, credentials, cc-keystore, gradle.properties, local.properties, gradle-wrapper.properties, gradle.lockfile, keystore.properties, signing.properties, key.properties, secrets.properties, .gitignore, .gitmodules, .gitattributes, google-services.json, settings.xml, gradlew, build.gradle, build.gradle.kts, settings.gradle, settings.gradle.kts]
+    preserveExtensions: [.jks, .keystore, .p12, .pfx, .pem, .key, .mobileprovision, .kdbx, .p8, .gpg]
+    sourceExtensions: [.java, .kt, .kts, .swift, .c, .cpp, .h, .hpp, .m, .mm, .rs, .py, .go]
+    generatedSources: [generated, intermediates, tmp, kotlin, kspCaches, kotlin-multiplatform-resources, xcode-frameworks, bin]
     outputPaths: [[classes], [tmp, kotlin-classes], [intermediates]]
   permissions:
     apps: "需要读取应用清单和对应缓存目录以核对归属。请先退出相关应用。"
@@ -84,7 +89,7 @@ policy:
     - id: project.pods
       name: "CocoaPods"
       layout: "artifact"
-      processes: [pod]
+      activity: files
       markers: ["Podfile"]
       outputs: ["Pods"]
       type: project.dependency
@@ -116,29 +121,44 @@ policy:
       outputs: [configuration-cache, buildOutputCleanup]
       versionedOutputs: [executionHistory, fileHashes, checksums, dependencies-accessors]
       type: cache.tool.state
-      action: inspect
+      action: review
+      activity: files
       defaultSelected: false
       effect: rebuild
       permission: projects
       description: 按项目统计 Gradle 的执行历史、配置缓存和文件摘要，跳过项目设置及密钥。
-      reason: 仅统计构建状态，保留增量构建记录。
+      reason: 清理后需要重建增量构建记录。保留项目配置、锁文件和密钥。
       translations:
-        en: {description: "Counts Gradle execution history, configuration caches and file hashes per project. Skips settings and keys.", reason: "Measures build state only. Incremental build records are kept."}
+        en: {description: "Counts Gradle execution history, configuration caches and file hashes per project. Skips settings and keys.", reason: "Gradle will recreate incremental build records. Settings, locks and keys are kept."}
       source: "Mole v1.78.0 purge_shared.sh:30"
     - id: project.gradle-outputs
       name: Gradle
       layout: gradleOutputs
-      outputs: [tmp, intermediates, generated, kotlin, kspCaches, kotlin-multiplatform-resources, xcode-frameworks, outputs, reports, bin, macosApp]
+      outputs: [classes, tmp, intermediates, generated, kotlin, kspCaches, kotlin-multiplatform-resources, xcode-frameworks, outputs, reports, bin, macosApp, libs, distributions, resources, test-results, snapshots, compose, processedResources, transformedMetadataLibraries, kotlinProjectStructureMetadata]
       type: project.output
-      action: inspect
+      action: review
+      activity: files
+      defaultSelected: false
+      effect: rebuild
+      permission: projects
+      description: 移走模块构建产物后，下次构建会重新生成，可能耗时更长。
+      reason: 可能包含原生库、调试符号和生成资源。
+      translations:
+        en: {description: "Module outputs will be regenerated. The next build may take longer.", reason: "May include native libraries, debug symbols and generated resources."}
+      source: "Mole v1.78.0 purge_shared.sh:21"
+    - id: project.gradle-release
+      name: Gradle
+      layout: gradleRelease
+      type: project.output
+      extensions: [.apk, .aab, .aar, .apks, .ipa, .xcarchive, .dsym]
+      action: review
+      activity: files
       defaultSelected: false
       effect: unknown
       permission: projects
-      description: 单独统计模块的其他构建文件，不重复计算已核实的编译产物。
-      reason: 可能含发布包、原生库或符号文件，仅显示占用。
+      description: 含 APK、AAB、AAR 等发布包或调试符号，可能是唯一副本。请先备份，重新构建可能需要原签名和依赖。
       translations:
-        en: {description: "Counts other module build files separately, without duplicating verified outputs.", reason: "May contain release packages, native libraries or symbols. Size only."}
-      source: "Mole v1.78.0 purge_shared.sh:21"
+        en: {description: "May contain your only copy of an APK, AAB, AAR or debug symbols. Check your backups. Rebuilding may require the original signing material and dependencies."}
     - project.android-ndk
     - project.terragrunt
   orphans:

@@ -4,7 +4,7 @@ Panda 的扫描与清理规则源。生产规则只在这里编写。每个平�
 
 | 平台 | 最低引擎 | 发布文件 |
 | --- | --- | --- |
-| [macOS](darwin.yaml) | 13 | [darwin](releases/darwin/panda-rules.json) |
+| [macOS](darwin.yaml) | 15 | [darwin](releases/darwin/panda-rules.json) |
 | [Windows](windows.yaml) | 12 | [windows](releases/windows/panda-rules.json) · 只读验证 |
 | [Linux](linux.yaml) | 12 | [linux](releases/linux/panda-rules.json) · 只读验证 |
 
@@ -16,7 +16,7 @@ Panda 的扫描与清理规则源。生产规则只在这里编写。每个平�
 | 分层类型、中英文标签、空间分析扩展名分组 | [common/types.yaml](common/types.yaml) |
 | SDK 组件、版本目录、展示名、是否允许逐项核对 | [darwin/sdks.yaml](darwin/sdks.yaml) |
 | macOS 工作区、项目标记、Gradle 目录、权限提示、智能清理分组、应用关联和空间分析保护 | [darwin/policy.yaml](darwin/policy.yaml) |
-| 通用项目模板和六类跨平台工具 | [common/projects.yaml](common/projects.yaml)、[common/tools.yaml](common/tools.yaml) |
+| 通用项目模板和五类跨平台工具 | [common/projects.yaml](common/projects.yaml)、[common/tools.yaml](common/tools.yaml) |
 | 工具缓存、版本化缓存、占用检查所用进程名 | [darwin/tools.yaml](darwin/tools.yaml) |
 | 应用识别、缓存子目录、网络响应保留期 | [darwin/applications.yaml](darwin/applications.yaml)、[darwin/network-caches.yaml](darwin/network-caches.yaml) |
 | 缓存统计、日志、安装包和排除项 | [common/cache.yaml](common/cache.yaml)、[darwin/inventory.yaml](darwin/inventory.yaml)、[darwin/protection.yaml](darwin/protection.yaml) |
@@ -80,6 +80,21 @@ components:
 - `review` 允许用户手动核对。根规则和组件都必须允许，仍需通过安装清单、身份、占用、排除项和整棵目录复核。系统安装及应用内置 SDK 始终只读。配置不能执行脚本、提权、绕过确认或永久删除。当前 SDK 组件均默认不勾选。`protectedVersions: [latest]` 允许保留命令行工具的共享版本。
 - `javaPackages` 只豁免指定 Android 源码包的目录及直属 Java 源文件。数据库、密钥及其他子目录仍受保护。`internalLinks` 限定工具链别名所在的前缀，目标必须在同一安装包中，不能越界。
 - Gradle 的 `children`、`outputs` 选择普通子目录，`versionedChildren`、`versionedOutputs` 选择版本目录下的子项。与受锁保护的共享构建缓存分开统计。
+
+## 目录核对与占用
+
+macOS 引擎 15 支持 `activity: files`，根据目标目录中的实际文件判断占用，不与 `processes` 同时使用。Gradle、Maven、pnpm、node_modules、Pods 和用户级 SDK 的清理项默认不勾选。Windows 和 Linux 使用 [Maven 只读声明](common/maven-readonly.yaml)。
+
+- `policy.gradle.wholeBuild` 控制已验证 Gradle 模块的整目录入口。通过 `preserveNames`、`preserveExtensions`、`sourceExtensions` 和 `generatedSources` 声明需要保留的内容与生成源码范围。关闭整目录时使用 `gradleOutputs.outputs`。含 APK、AAB、AAR 等发布文件时展示 `gradleRelease` 的备份提示。
+- `gradleLocal` 仅选择项目中指定的缓存子目录，保留项目配置、锁和密钥。共享依赖和 Maven 本地构件可能无法重新下载。只对匹配 Gradle 转换布局和 `javaSourcePaths` 的 Java 包源码放宽名称判断。
+- `packageLinks` 限制用户 JDK 的内部工具链别名。越界链接、身份异常和占用冲突仍由客户端拒绝。
+- `scope: gradle` 使用 `build/` 或 `.gradle/` 下的合成路径，验证编译输出、发布物、状态缓存和敏感项。
+
+## 版本化缓存与符号链接
+
+macOS 引擎 14 起，`pnpm.store` 在每个 `v<数字>` 下使用 `versionedChildren: [files, index, dir-clone-cache]`。每个子目录单独核对，保留版本根、`projects` 和版本顶层文件。子目录清单决定扫描范围，`defaultSelected: false` 保持默认未选。
+
+`linkReview: files` 只对允许核对且声明占用检查策略的递归工具规则生效。遇到符号链接时，仅将核实过的普通文件加入确认清单，保留目录和链接，不进入链接目标。每组超过 50,000 个普通文件时只显示占用。硬链接、排除项、敏感内容和读取错误仍会阻止操作。未启用的工具继续保留含链接的分组。使用 `linked: true` 的工具样本验证组内含链接时普通文件的策略。
 
 ## Go 混合缓存
 

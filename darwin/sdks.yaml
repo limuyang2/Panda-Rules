@@ -50,7 +50,7 @@ rules:
       add-ons: {name: 平台扩展, layout: directory, type: sdk.android.extension, defaultSelected: false, action: protect, translations: {en: {name: "Platform add-ons"}}}
       skins: {name: 模拟器外观, layout: single, type: sdk.android.extension, defaultSelected: false, action: protect, translations: {en: {name: "Emulator skins"}}}
       fonts: {name: 字体, layout: single, type: sdk.android.extension, defaultSelected: false, action: protect, translations: {en: {name: "Fonts"}}}
-    processes: [sdkmanager, avdmanager]
+    activity: files
     under: []
     recursive: true
     match: {}
@@ -97,6 +97,8 @@ rules:
     translations:
       en: {name: "Java JDK · User", description: "Counts JDK versions installed for your account.", reason: "Projects may require this JDK. Reinstall it or change the build configuration after removal."}
     root: userJDK
+    activity: files
+    packageLinks: [[Contents, Home]]
     under: []
     recursive: true
     match: {}
@@ -131,6 +133,7 @@ rules:
     translations:
       en: {name: ".NET SDK · User", description: "Counts .NET SDK versions installed for your account. Skips runtimes and package caches.", reason: "Projects may require this version. Reinstall it or update global.json after removal."}
     root: userDotnetSDK
+    activity: files
     under: []
     recursive: true
     match: {}

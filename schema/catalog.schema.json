@@ -93,6 +93,32 @@
   },
   "allOf": [
     {
+      "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 15}}},
+      "else": {"properties": {
+        "rules": {"additionalProperties": {"properties": {"activity": false, "javaSourcePaths": false, "packageLinks": false}}},
+        "policy": {"properties": {
+          "gradle": {"properties": {"wholeBuild": false, "preserveNames": false, "preserveExtensions": false, "sourceExtensions": false, "generatedSources": false}},
+          "projects": {"items": {
+            "properties": {"activity": false, "layout": {"not": {"const": "gradleRelease"}}},
+            "if": {"properties": {"layout": {"$ref": "#/$defs/gradleSummary"}}},
+            "then": {"properties": {"action": {"$ref": "#/$defs/inspectAction"}}}
+          }}
+        }}
+      }}
+    },
+    {
+      "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 14}}},
+      "then": {"properties": {"rules": {"additionalProperties": {
+        "if": {"properties": {"root": {"const": "pnpmCache"}}},
+        "then": {"required": ["versionedChildren"]}
+      }}}},
+      "else": {"properties": {"rules": {"additionalProperties": {
+        "properties": {"linkReview": false},
+        "if": {"properties": {"root": {"not": {"const": "gradleUserCache"}}}},
+        "then": {"properties": {"versionedChildren": false}}
+      }}}}
+    },
+    {
       "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 13}}},
       "else": {"properties": {"rules": {"additionalProperties": {"properties": {"mixedShardReview": false}}}}}
     },
@@ -150,7 +176,7 @@
                 "required": ["reason"],
                 "properties": {"under": {"maxItems": 0}, "recursive": {"const": true}},
                 "if": {"properties": {"action": {"const": "review"}}},
-                "then": {"required": ["processes"]}
+                "then": {"anyOf": [{"required": ["processes"]}, {"required": ["activity"]}]}
               }
             }
           },
@@ -161,7 +187,8 @@
                   "if": {"properties": {"layout": {"$ref": "#/$defs/gradleSummary"}}},
                   "then": {
                     "required": ["reason", "outputs"],
-                    "properties": {"action": {"$ref": "#/$defs/inspectAction"}}
+                    "if": {"properties": {"action": {"const": "review"}}},
+                    "then": {"required": ["activity"]}
                   }
                 }
               }
@@ -271,6 +298,11 @@
           "additionalProperties": false,
           "required": ["moduleMarkers", "rootMarkers", "outputPaths"],
           "properties": {
+            "wholeBuild": {"type": "boolean"},
+            "preserveNames": {"$ref": "#/$defs/componentNames"},
+            "preserveExtensions": {"$ref": "#/$defs/componentNames"},
+            "sourceExtensions": {"$ref": "#/$defs/componentNames"},
+            "generatedSources": {"$ref": "#/$defs/componentNames"},
             "moduleMarkers": {"$ref": "#/$defs/componentNames"},
             "rootMarkers": {"$ref": "#/$defs/componentNames"},
             "outputPaths": {
@@ -357,7 +389,8 @@
               "effect": {
                 "enum": ["rebuild", "download", "reinstall", "diagnostics", "unknown", "settings", "session", "none"]
               },
-              "layout": {"enum": ["artifact", "gradle", "gradleCache", "gradleLocal", "gradleOutputs", "xcode"]},
+              "activity": {"const": "files"},
+              "layout": {"enum": ["artifact", "gradle", "gradleCache", "gradleLocal", "gradleOutputs", "gradleRelease", "xcode"]},
               "source": {"$ref": "#/$defs/text"},
               "markers": {
                 "type": "array",
@@ -702,6 +735,10 @@
         "description": {"$ref": "#/$defs/text"},
         "mode": {"enum": ["inventory", "candidate"]},
         "mixedShardReview": {"const": "files"},
+        "packageLinks": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/path"}},
+        "javaSourcePaths": {"type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true, "items": {"$ref": "#/$defs/path"}},
+        "linkReview": {"const": "files"},
+        "activity": {"const": "files"},
         "action": {"enum": ["review", "inspect", "protect"]},
         "effect": {"enum": ["rebuild", "download", "reinstall", "diagnostics", "unknown", "settings", "session", "none"]},
         "permission": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
@@ -846,6 +883,28 @@
         }
       },
       "allOf": [
+        {
+          "if": {"required": ["versionedChildren"]},
+          "then": {
+            "properties": {"root": {"enum": ["pnpmCache", "yarnCache", "gradleUserCache"]}},
+            "if": {"properties": {"root": {"enum": ["pnpmCache", "yarnCache"]}}},
+            "then": {
+              "properties": {"children": false, "under": {"maxItems": 0}, "recursive": {"const": true}},
+              "if": {"properties": {"action": {"const": "review"}}},
+              "then": {"anyOf": [{"required": ["processes"]}, {"required": ["activity"]}]}
+            }
+          }
+        },
+        {
+          "if": {"required": ["linkReview"]},
+          "then": {
+            "anyOf": [{"required": ["processes"]}, {"required": ["activity"]}],
+            "properties": {
+              "root": {"$ref": "#/$defs/toolRoot", "not": {"enum": ["goBuildCache", "goExecutableCache", "homebrewCache"]}},
+              "recursive": {"const": true}
+            }
+          }
+        },
         {
           "if": {"required": ["mixedShardReview"]},
           "then": {"properties": {"root": {"const": "goBuildCache"}}}

@@ -15,6 +15,58 @@ cases:
     root: caches
     path: "Google/Chrome/Default/Login Data"
     expect: miss
+  pnpm-files:
+    scope: tool
+    root: pnpmCache
+    path: "v10/files/ab/object"
+    expect: {rule: pnpm.store, type: cache.tool.dependency, action: review, defaultSelected: false}
+  pnpm-file-beside-link:
+    scope: tool
+    root: pnpmCache
+    path: "v10/files/ab/other"
+    linked: true
+    expect: {rule: pnpm.store, type: cache.tool.dependency, action: review, defaultSelected: false}
+  npm-link-not-enabled:
+    scope: tool
+    root: npmCache
+    path: "content-v2/sha512/ab/other"
+    linked: true
+    expect: {rule: npm.packages, type: cache.tool.dependency, action: protect, defaultSelected: false}
+  pnpm-index:
+    scope: tool
+    root: pnpmCache
+    path: "v10/index/ab/pkg.json"
+    expect: {rule: pnpm.store, type: cache.tool.dependency, action: review, defaultSelected: false}
+  pnpm-clones:
+    scope: tool
+    root: pnpmCache
+    path: "v11/dir-clone-cache/pkg/index.js"
+    expect: {rule: pnpm.store, type: cache.tool.dependency, action: review, defaultSelected: false}
+  pnpm-project-links:
+    scope: tool
+    root: pnpmCache
+    path: "v10/projects/id/package.json"
+    expect: miss
+  pnpm-version-database:
+    scope: tool
+    root: pnpmCache
+    path: "v11/store.db"
+    expect: miss
+  pnpm-unknown:
+    scope: tool
+    root: pnpmCache
+    path: "v11/files-backup/object"
+    expect: miss
+  pnpm-non-version:
+    scope: tool
+    root: pnpmCache
+    path: "latest/files/ab/object"
+    expect: miss
+  pnpm-loose-file:
+    scope: tool
+    root: pnpmCache
+    path: "v10/files"
+    expect: miss
   npm-package:
     scope: tool
     root: npmCache
@@ -29,7 +81,7 @@ cases:
     scope: tool
     root: mavenCache
     path: "org/example/private.jar"
-    expect: {rule: maven.repository, type: cache.tool.repository, action: protect, defaultSelected: false}
+    expect: {rule: maven.repository, type: cache.tool.repository, action: review, defaultSelected: false}
   mixed-object:
     scope: tool
     root: goBuildCache
@@ -109,16 +161,68 @@ cases:
     ageDays: 90
     path: "go-build/ab/abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-a"
     expect: miss
+  build-intermediate:
+    scope: gradle
+    path: "build/intermediates/merged/file.bin"
+    expect: {rule: project.gradle-outputs, type: project.output, action: review, defaultSelected: false}
+  build-generated:
+    scope: gradle
+    path: "build/generated/ksp/Binding.kt"
+    expect: {rule: project.gradle-outputs, type: project.output, action: review, defaultSelected: false}
+  build-apk:
+    scope: gradle
+    path: "build/outputs/apk/debug.apk"
+    expect: {rule: project.gradle-release, type: project.output, action: review, defaultSelected: false}
+  build-aab:
+    scope: gradle
+    path: "build/outputs/bundle/release.aab"
+    expect: {rule: project.gradle-release, type: project.output, action: review, defaultSelected: false}
+  build-aar:
+    scope: gradle
+    path: "build/outputs/aar/library.aar"
+    expect: {rule: project.gradle-release, type: project.output, action: review, defaultSelected: false}
+  build-signing:
+    scope: gradle
+    path: "build/outputs/release.jks"
+    expect: miss
+  build-source:
+    scope: gradle
+    path: "build/src/Source.kt"
+    expect: miss
+  build-unverified-source:
+    scope: gradle
+    path: "build/other/Source.kt"
+    expect: miss
+  build-local-properties:
+    scope: gradle
+    path: "build/local.properties"
+    expect: miss
+  project-state:
+    scope: gradle
+    path: ".gradle/9.6/executionHistory/history.bin"
+    expect: {rule: project.gradle-local, type: cache.tool.state, action: review, defaultSelected: false}
+  project-lock:
+    scope: gradle
+    path: ".gradle/9.6/fileHashes/cache.lock"
+    expect: miss
+  project-credentials:
+    scope: gradle
+    path: ".gradle/cc-keystore/key"
+    expect: miss
+  project-config:
+    scope: gradle
+    path: ".gradle/gradle.properties"
+    expect: miss
   gradle-transform:
     scope: tool
     root: gradleUserCache
     path: "9.2/transforms/key/data"
-    expect: {rule: gradle.user, type: cache.tool.build, action: inspect, defaultSelected: false}
-  gradle-lock:
+    expect: {rule: gradle.user, type: cache.tool.build, action: review, defaultSelected: false}
+  gradle-inactive-lock-in-verified-group:
     scope: tool
     root: gradleUserCache
     path: "9.2/transforms/example.lock"
-    expect: miss
+    expect: {rule: gradle.user, type: cache.tool.build, action: review, defaultSelected: false}
   shared-build-cache-separate:
     scope: tool
     root: gradleUserCache
