@@ -1,4 +1,4 @@
-# macOS 引擎 15 的配置。所有路径分段填写，不执行命令或脚本。
+# macOS 平台配置。所有路径分段填写，不执行命令或脚本。
 policy:
   gradle:
     moduleMarkers: ["build.gradle", "build.gradle.kts"]

@@ -302,3 +302,363 @@ cases:
     root: caches
     path: com.google.keystone.agent
     expect: miss
+
+  # 浏览器分段缓存、旧下载包与手选应用缓存。
+  ai-t3code-renderer:
+    scope: smart
+    root: appSupport
+    ageDays: 31
+    path: "t3code-v2/Code Cache/js/1111111111111111_0"
+    expect: {rule: ai.t3code.renderer, type: cache.application.ai, action: review, defaultSelected: false}
+  browser-arc-packages:
+    scope: smart
+    root: appSupport
+    ageDays: 31
+    path: "Arc/User Data/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: {rule: browser.arc.packages, type: cache.application.updater, action: review, defaultSelected: false}
+  browser-arc-sparse:
+    scope: smart
+    root: caches
+    path: "Arc/User Data/Default/Cache/Cache_Data/0000000000000000_s"
+    expect: {rule: browser.arc.sparse, type: cache.application.browser, action: review, defaultSelected: false}
+  browser-ardia-packages:
+    scope: smart
+    root: appSupport
+    ageDays: 31
+    path: "com.ardia.browser/Chromium/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: {rule: browser.ardia.packages, type: cache.application.updater, action: review, defaultSelected: false}
+  browser-ardia-sparse:
+    scope: smart
+    root: caches
+    path: "com.ardia.browser/Chromium/Default/Cache/Cache_Data/0000000000000000_s"
+    expect: {rule: browser.ardia.sparse, type: cache.application.browser, action: review, defaultSelected: false}
+  browser-ardia-support:
+    scope: smart
+    root: appSupport
+    path: "com.ardia.browser/Chromium/Profile 2/GPUCache/data_0"
+    expect: {rule: browser.ardia.support, type: cache.application.graphics, action: review, defaultSelected: false}
+  browser-brave-packages:
+    scope: smart
+    root: appSupport
+    ageDays: 31
+    path: "BraveSoftware/Brave-Browser/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: {rule: browser.brave.packages, type: cache.application.updater, action: review, defaultSelected: false}
+  browser-brave-sparse:
+    scope: smart
+    root: caches
+    path: "BraveSoftware/Brave-Browser/Default/Cache/Cache_Data/0000000000000000_s"
+    expect: {rule: browser.brave.sparse, type: cache.application.browser, action: review, defaultSelected: false}
+  browser-chrome-packages:
+    scope: smart
+    root: appSupport
+    ageDays: 31
+    path: "Google/Chrome/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: {rule: browser.chrome.packages, type: cache.application.updater, action: review, defaultSelected: false}
+  browser-chrome-sparse:
+    scope: smart
+    root: caches
+    path: "Google/Chrome/Default/Cache/Cache_Data/0000000000000000_s"
+    expect: {rule: browser.chrome.sparse, type: cache.application.browser, action: review, defaultSelected: false}
+  browser-chromium-sparse:
+    scope: smart
+    root: caches
+    path: "Chromium/Default/Cache/Cache_Data/0000000000000000_s"
+    expect: {rule: browser.chromium.sparse, type: cache.application.browser, action: review, defaultSelected: false}
+  browser-dia-packages:
+    scope: smart
+    root: appSupport
+    ageDays: 31
+    path: "Dia/User Data/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: {rule: browser.dia.packages, type: cache.application.updater, action: review, defaultSelected: false}
+  browser-dia-sparse:
+    scope: smart
+    root: caches
+    path: "Dia/User Data/Default/Cache/Cache_Data/0000000000000000_s"
+    expect: {rule: browser.dia.sparse, type: cache.application.browser, action: review, defaultSelected: false}
+  browser-edge-sparse:
+    scope: smart
+    root: caches
+    path: "Microsoft Edge/Default/Cache/Cache_Data/0000000000000000_s"
+    expect: {rule: browser.edge.sparse, type: cache.application.browser, action: review, defaultSelected: false}
+  browser-firefox-support:
+    scope: smart
+    root: appSupport
+    path: "Firefox/Profiles/abc.default/cache2/entries/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: {rule: browser.firefox.support, type: cache.application.browser, action: review, defaultSelected: false}
+  browser-helium-packages:
+    scope: smart
+    root: appSupport
+    ageDays: 31
+    path: "net.imput.helium/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: {rule: browser.helium.packages, type: cache.application.updater, action: review, defaultSelected: false}
+  browser-helium-sparse:
+    scope: smart
+    root: caches
+    path: "net.imput.helium/Default/Cache/Cache_Data/0000000000000000_s"
+    expect: {rule: browser.helium.sparse, type: cache.application.browser, action: review, defaultSelected: false}
+  browser-helium-support:
+    scope: smart
+    root: appSupport
+    path: "net.imput.helium/Profile 2/GPUCache/data_0"
+    expect: {rule: browser.helium.support, type: cache.application.graphics, action: review, defaultSelected: false}
+  browser-opera-sparse:
+    scope: smart
+    root: caches
+    path: "com.operasoftware.Opera/Default/Cache/Cache_Data/0000000000000000_s"
+    expect: {rule: browser.opera.sparse, type: cache.application.browser, action: review, defaultSelected: false}
+  browser-qq-browser-packages:
+    scope: smart
+    root: appSupport
+    ageDays: 31
+    path: "QQBrowser3/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: {rule: browser.qq-browser.packages, type: cache.application.updater, action: review, defaultSelected: false}
+  browser-qq-browser-support:
+    scope: smart
+    root: appSupport
+    path: "QQBrowser3/Profile 2/GPUCache/data_0"
+    expect: {rule: browser.qq-browser.support, type: cache.application.graphics, action: review, defaultSelected: false}
+  browser-vivaldi-sparse:
+    scope: smart
+    root: caches
+    path: "Vivaldi/Default/Cache/Cache_Data/0000000000000000_s"
+    expect: {rule: browser.vivaldi.sparse, type: cache.application.browser, action: review, defaultSelected: false}
+  network-codex:
+    scope: smart
+    root: caches
+    ageDays: 31
+    path: "com.openai.codex/fsCachedData/01234567-89AB-CDEF-0123-456789ABCDEF"
+    expect: {rule: network.codex, type: cache.application.network, action: review, defaultSelected: false}
+  network-easydict:
+    scope: smart
+    root: caches
+    ageDays: 31
+    path: "com.izual.Easydict/fsCachedData/01234567-89AB-CDEF-0123-456789ABCDEF"
+    expect: {rule: network.easydict, type: cache.application.network, action: review, defaultSelected: false}
+  network-iina:
+    scope: smart
+    root: caches
+    ageDays: 31
+    path: "com.colliderli.iina/fsCachedData/01234567-89AB-CDEF-0123-456789ABCDEF"
+    expect: {rule: network.iina, type: cache.application.network, action: review, defaultSelected: false}
+  chrome-old-extension-package:
+    scope: smart
+    root: appSupport
+    ageDays: 31
+    path: "Google/Chrome/extensions_crx_cache/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    expect: {rule: browser.chrome.packages, type: cache.application.updater, action: review, defaultSelected: false}
+  chrome-sparse-wrong-profile:
+    scope: smart
+    root: caches
+    ageDays: 75
+    path: "Google/Chrome/Guest Profile/Cache/Cache_Data/aaaaaaaaaaaaaaaa_s"
+    expect: miss
+  chrome-sparse-code:
+    scope: smart
+    root: caches
+    ageDays: 75
+    path: "Google/Chrome/Default/Code Cache/js/aaaaaaaaaaaaaaaa_s"
+    expect: miss
+  chrome-sparse-temporary:
+    scope: smart
+    root: caches
+    ageDays: 75
+    path: "Google/Chrome/Default/Cache/Cache_Data/0000000000000000_s.tmp"
+    expect: miss
+  chrome-sparse-short:
+    scope: smart
+    root: caches
+    ageDays: 75
+    path: "Google/Chrome/Default/Cache/Cache_Data/000000000000000_s"
+    expect: miss
+  chrome-sparse-nested:
+    scope: smart
+    root: caches
+    ageDays: 75
+    path: "Google/Chrome/Default/Cache/Cache_Data/images/0000000000000000_s"
+    expect: miss
+  chrome-sparse-offline:
+    scope: smart
+    root: caches
+    ageDays: 75
+    path: "Google/Chrome/Default/Service Worker/CacheStorage/0000000000000000_s"
+    expect: miss
+  chrome-index:
+    scope: smart
+    root: caches
+    ageDays: 75
+    path: "Google/Chrome/Default/Cache/Cache_Data/index"
+    expect: miss
+  chrome-extensions-installed:
+    scope: smart
+    root: appSupport
+    ageDays: 65
+    path: "Google/Chrome/Default/Extensions/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: miss
+  chrome-package-metadata:
+    scope: smart
+    root: appSupport
+    ageDays: 65
+    path: "Google/Chrome/component_crx_cache/metadata.json"
+    expect: miss
+  chrome-package-incomplete:
+    scope: smart
+    root: appSupport
+    ageDays: 65
+    path: "Google/Chrome/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.part"
+    expect: miss
+  chrome-package-subtree:
+    scope: smart
+    root: appSupport
+    ageDays: 65
+    path: "Google/Chrome/component_crx_cache/old/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: miss
+  chrome-package-wrong-key:
+    scope: smart
+    root: appSupport
+    ageDays: 65
+    path: "Google/Chrome/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: miss
+  chrome-package-wrong-root:
+    scope: smart
+    root: appSupport
+    ageDays: 65
+    path: "Google/Chrome/Default/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: miss
+  chrome-package-cutoff:
+    scope: smart
+    root: appSupport
+    ageDays: 30
+    path: "Google/Chrome/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: miss
+  chrome-extension-cutoff:
+    scope: smart
+    root: appSupport
+    ageDays: 30
+    path: "Google/Chrome/extensions_crx_cache/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    expect: miss
+  t3-renderer-cutoff:
+    scope: smart
+    root: appSupport
+    ageDays: 30
+    path: "t3code-v2/Cache/Cache_Data/aaaaaaaaaaaaaaaa_0"
+    expect: miss
+  chrome-package-unscoped:
+    scope: smart
+    root: appSupport
+    ageDays: 91
+    path: "Google/Chrome Beta/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: miss
+  qq-browser-extension-excluded:
+    scope: smart
+    root: appSupport
+    ageDays: 91
+    path: "QQBrowser3/extensions_crx_cache/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    expect: miss
+  t3-session:
+    scope: smart
+    root: appSupport
+    ageDays: 91
+    path: "t3code-v2/Local Storage/leveldb/000001.log"
+    expect: miss
+  firefox-session:
+    scope: smart
+    root: appSupport
+    ageDays: 91
+    path: "Firefox/Profiles/abc.default/sessionstore.jsonlz4"
+    expect: miss
+  editor-vsix-config:
+    scope: smart
+    root: appSupport
+    ageDays: 91
+    path: "Code/CachedExtensionVSIXs/settings.json"
+    expect: miss
+  editor-vsix-backup:
+    scope: smart
+    root: appSupport
+    ageDays: 91
+    path: "Code/CachedExtensionVSIXs/pub.name-1.2.3.zip"
+    expect: miss
+  editor-database:
+    scope: smart
+    root: appSupport
+    ageDays: 91
+    path: "Cursor/CachedData/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/state.db"
+    expect: miss
+  url-webkit-state:
+    scope: smart
+    root: caches
+    ageDays: 90
+    path: "com.tencent.qq/WebKit/NetworkCache/Version 1/Records/notes.db"
+    expect: miss
+  url-malformed-key:
+    scope: smart
+    root: caches
+    ageDays: 90
+    path: "com.tencent.qq/fsCachedData/------------------------------------"
+    expect: miss
+  url-wrong-length:
+    scope: smart
+    root: caches
+    ageDays: 90
+    path: "com.openai.chat/fsCachedData/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: miss
+  zed-tool:
+    scope: smart
+    root: caches
+    ageDays: 90
+    path: "Zed/lsp/runtime"
+    expect: miss
+  zed-update:
+    scope: smart
+    root: caches
+    ageDays: 90
+    path: "Zed/auto_update/pending.zip"
+    expect: miss
+  sublime-index:
+    scope: smart
+    root: caches
+    ageDays: 90
+    path: "com.sublimetext.4/Index/account.db"
+    expect: miss
+  codex-login:
+    scope: smart
+    root: caches
+    ageDays: 90
+    path: "com.openai.codex/Cookies"
+    expect: miss
+  iina-url-nested:
+    scope: smart
+    root: caches
+    ageDays: 90
+    path: "com.colliderli.iina/fsCachedData/cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: miss
+  codex-component:
+    scope: smart
+    root: appSupport
+    ageDays: 31
+    path: "Codex/component_crx_cache/cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    expect: {rule: ai.codex.packages, type: cache.application.updater, action: review, defaultSelected: false}
+  codex-component-recent:
+    scope: smart
+    root: appSupport
+    ageDays: 30
+    path: "Codex/component_crx_cache/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    expect: miss
+  codex-extensions:
+    scope: smart
+    root: appSupport
+    ageDays: 90
+    path: "Codex/extensions_crx_cache/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    expect: miss
+  codex-session:
+    scope: smart
+    root: appSupport
+    ageDays: 90
+    path: "Codex/Session Storage/cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    expect: miss
+  codex-account:
+    scope: smart
+    root: appSupport
+    ageDays: 100
+    path: "Codex/Local Storage/leveldb/000001.log"
+    expect: miss

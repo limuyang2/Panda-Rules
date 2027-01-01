@@ -93,6 +93,12 @@
   },
   "allOf": [
     {
+      "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 16}}},
+      "else": {"properties": {"rules": {"additionalProperties": {
+        "properties": {"layout": {"not": {"enum": ["chromiumSparse", "chromiumPackages"]}}}
+      }}}}
+    },
+    {
       "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 15}}},
       "else": {"properties": {
         "rules": {"additionalProperties": {"properties": {"activity": false, "javaSourcePaths": false, "packageLinks": false}}},
@@ -749,6 +755,8 @@
           "enum": [
             "chromium",
             "chromiumSupport",
+            "chromiumSparse",
+            "chromiumPackages",
             "firefox",
             "electron",
             "editor",
@@ -883,6 +891,14 @@
         }
       },
       "allOf": [
+        {
+          "if": {"required": ["layout"], "properties": {"layout": {"const": "chromiumSparse"}}},
+          "then": {"required": ["appCache"], "properties": {"root": {"const": "caches"}, "recursive": {"const": true}}}
+        },
+        {
+          "if": {"required": ["layout"], "properties": {"layout": {"const": "chromiumPackages"}}},
+          "then": {"required": ["appCache"], "properties": {"root": {"const": "appSupport"}, "recursive": {"const": true}}}
+        },
         {
           "if": {"required": ["versionedChildren"]},
           "then": {

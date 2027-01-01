@@ -1,0 +1,448 @@
+# 组件下载包、分段响应和原有浏览器缓存分别配置，新增范围均保留手动勾选。
+# 每个目录必须能关联到唯一、已退出的本机应用。只处理命中布局的普通文件。
+rules:
+  # Chromium HTTP 分段响应。与已有网页缓存共用应用归属，不包含代码缓存和索引。
+  browser.chrome.sparse:
+    name: "Chrome 分段网页缓存"
+    description: "分段下载的网页或媒体缓存。移走后下次访问可能重新加载。保留下载目录和离线站点。"
+    translations:
+      en: {name: "Chrome sparse web cache", description: "Cached ranges of web or media responses may be fetched again. Keeps downloads and offline sites."}
+    type: cache.application.browser
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.google.Chrome"
+    root: caches
+    under: ["Google", "Chrome"]
+    layout: chromiumSparse
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2492-2519, Chromium Simple Cache sparse entries"
+
+  browser.chromium.sparse:
+    name: "Chromium 分段网页缓存"
+    description: "分段下载的网页或媒体缓存。移走后下次访问可能重新加载。保留下载目录和离线站点。"
+    translations:
+      en: {name: "Chromium sparse web cache", description: "Cached ranges of web or media responses may be fetched again. Keeps downloads and offline sites."}
+    type: cache.application.browser
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "org.chromium.Chromium"
+    root: caches
+    under: ["Chromium"]
+    layout: chromiumSparse
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2545-2556, Chromium Simple Cache sparse entries"
+
+  browser.edge.sparse:
+    name: "Microsoft Edge 分段网页缓存"
+    description: "分段下载的网页或媒体缓存。移走后下次访问可能重新加载。保留下载目录和离线站点。"
+    translations:
+      en: {name: "Microsoft Edge sparse web cache", description: "Cached ranges of web or media responses may be fetched again. Keeps downloads and offline sites."}
+    type: cache.application.browser
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.microsoft.edgemac"
+    root: caches
+    under: ["Microsoft Edge"]
+    layout: chromiumSparse
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2557-2558, Chromium Simple Cache sparse entries"
+
+  browser.brave.sparse:
+    name: "Brave 分段网页缓存"
+    description: "分段下载的网页或媒体缓存。移走后下次访问可能重新加载。保留下载目录和离线站点。"
+    translations:
+      en: {name: "Brave sparse web cache", description: "Cached ranges of web or media responses may be fetched again. Keeps downloads and offline sites."}
+    type: cache.application.browser
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.brave.Browser"
+    root: caches
+    under: ["BraveSoftware", "Brave-Browser"]
+    layout: chromiumSparse
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2628-2656, Chromium Simple Cache sparse entries"
+
+  browser.arc.sparse:
+    name: "Arc 分段网页缓存"
+    description: "分段下载的网页或媒体缓存。移走后下次访问可能重新加载。保留下载目录和离线站点。"
+    translations:
+      en: {name: "Arc sparse web cache", description: "Cached ranges of web or media responses may be fetched again. Keeps downloads and offline sites."}
+    type: cache.application.browser
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "company.thebrowser.Browser"
+    root: caches
+    under: ["Arc", "User Data"]
+    layout: chromiumSparse
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2560-2583, Chromium Simple Cache sparse entries"
+
+  browser.dia.sparse:
+    name: "Dia 分段网页缓存"
+    description: "分段下载的网页或媒体缓存。移走后下次访问可能重新加载。保留下载目录和离线站点。"
+    translations:
+      en: {name: "Dia sparse web cache", description: "Cached ranges of web or media responses may be fetched again. Keeps downloads and offline sites."}
+    type: cache.application.browser
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "company.thebrowser.dia"
+    root: caches
+    under: ["Dia", "User Data"]
+    layout: chromiumSparse
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2591-2619, Chromium Simple Cache sparse entries"
+
+  browser.vivaldi.sparse:
+    name: "Vivaldi 分段网页缓存"
+    description: "分段下载的网页或媒体缓存。移走后下次访问可能重新加载。保留下载目录和离线站点。"
+    translations:
+      en: {name: "Vivaldi sparse web cache", description: "Cached ranges of web or media responses may be fetched again. Keeps downloads and offline sites."}
+    type: cache.application.browser
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.vivaldi.Vivaldi"
+    root: caches
+    under: ["Vivaldi"]
+    layout: chromiumSparse
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2712-2732, Chromium Simple Cache sparse entries"
+
+  browser.opera.sparse:
+    name: "Opera 分段网页缓存"
+    description: "分段下载的网页或媒体缓存。移走后下次访问可能重新加载。保留下载目录和离线站点。"
+    translations:
+      en: {name: "Opera sparse web cache", description: "Cached ranges of web or media responses may be fetched again. Keeps downloads and offline sites."}
+    type: cache.application.browser
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.operasoftware.Opera"
+    root: caches
+    under: ["com.operasoftware.Opera"]
+    layout: chromiumSparse
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2711, Chromium Simple Cache sparse entries"
+
+  browser.ardia.sparse:
+    name: "Ardia 分段网页缓存"
+    description: "分段下载的网页或媒体缓存。移走后下次访问可能重新加载。保留下载目录和离线站点。"
+    translations:
+      en: {name: "Ardia sparse web cache", description: "Cached ranges of web or media responses may be fetched again. Keeps downloads and offline sites."}
+    type: cache.application.browser
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.ardia.browser"
+    root: caches
+    under: ["com.ardia.browser", "Chromium"]
+    layout: chromiumSparse
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2431-2454, Chromium Simple Cache sparse entries"
+
+  browser.helium.sparse:
+    name: "Helium 分段网页缓存"
+    description: "分段下载的网页或媒体缓存。移走后下次访问可能重新加载。保留下载目录和离线站点。"
+    translations:
+      en: {name: "Helium sparse web cache", description: "Cached ranges of web or media responses may be fetched again. Keeps downloads and offline sites."}
+    type: cache.application.browser
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "net.imput.helium"
+    root: caches
+    under: ["net.imput.helium"]
+    layout: chromiumSparse
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2659-2684, Chromium Simple Cache sparse entries"
+
+  # 只匹配下载缓存中的包文件。应用实际安装的组件、扩展及元数据不参与。
+  browser.chrome.packages:
+    name: "Chrome 组件与扩展下载缓存"
+    description: "只移走超过 30 天的组件与扩展下载包缓存。保留已安装的扩展、设置和索引，更新时可能需要重新下载。"
+    translations:
+      en: {name: "Chrome component and extension package cache", description: "Cached component and extension downloads older than 30 days may need downloading again. Keeps installed extensions, settings and indexes."}
+    type: cache.application.updater
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.google.Chrome"
+    root: appSupport
+    under: ["Google", "Chrome"]
+    layout: chromiumPackages
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "Mole v1.78.0 user.sh:2492-2519, verified Chrome extension cache layout"
+
+  browser.arc.packages:
+    name: "Arc 组件与扩展下载缓存"
+    description: "只移走超过 30 天的组件与扩展下载包缓存。保留已安装的扩展、设置和索引，更新时可能需要重新下载。"
+    translations:
+      en: {name: "Arc component and extension package cache", description: "Cached component and extension downloads older than 30 days may need downloading again. Keeps installed extensions, settings and indexes."}
+    type: cache.application.updater
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "company.thebrowser.Browser"
+    root: appSupport
+    under: ["Arc", "User Data"]
+    layout: chromiumPackages
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "Mole v1.78.0 user.sh:2560-2583"
+
+  browser.dia.packages:
+    name: "Dia 组件与扩展下载缓存"
+    description: "只移走超过 30 天的组件与扩展下载包缓存。保留已安装的扩展、设置和索引，更新时可能需要重新下载。"
+    translations:
+      en: {name: "Dia component and extension package cache", description: "Cached component and extension downloads older than 30 days may need downloading again. Keeps installed extensions, settings and indexes."}
+    type: cache.application.updater
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "company.thebrowser.dia"
+    root: appSupport
+    under: ["Dia", "User Data"]
+    layout: chromiumPackages
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "Mole v1.78.0 user.sh:2591-2619"
+
+  browser.brave.packages:
+    name: "Brave 组件下载缓存"
+    description: "只移走超过 30 天的组件下载包缓存。保留已安装的扩展、设置和索引，更新时可能需要重新下载。"
+    translations:
+      en: {name: "Brave component package cache", description: "Cached component downloads older than 30 days may need downloading again. Keeps installed extensions, settings and indexes."}
+    type: cache.application.updater
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.brave.Browser"
+    root: appSupport
+    under: ["BraveSoftware", "Brave-Browser"]
+    layout: chromiumPackages
+    exclude: [["extensions_crx_cache"]]
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "Mole v1.78.0 user.sh:2628-2656"
+
+  browser.helium.packages:
+    name: "Helium 组件与扩展下载缓存"
+    description: "只移走超过 30 天的组件与扩展下载包缓存。保留已安装的扩展、设置和索引，更新时可能需要重新下载。"
+    translations:
+      en: {name: "Helium component and extension package cache", description: "Cached component and extension downloads older than 30 days may need downloading again. Keeps installed extensions, settings and indexes."}
+    type: cache.application.updater
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "net.imput.helium"
+    root: appSupport
+    under: ["net.imput.helium"]
+    layout: chromiumPackages
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "Mole v1.78.0 user.sh:2659-2684"
+
+  browser.ardia.packages:
+    name: "Ardia 组件与扩展下载缓存"
+    description: "只移走超过 30 天的组件与扩展下载包缓存。保留已安装的扩展、设置和索引，更新时可能需要重新下载。"
+    translations:
+      en: {name: "Ardia component and extension package cache", description: "Cached component and extension downloads older than 30 days may need downloading again. Keeps installed extensions, settings and indexes."}
+    type: cache.application.updater
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.ardia.browser"
+    root: appSupport
+    under: ["com.ardia.browser", "Chromium"]
+    layout: chromiumPackages
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "Mole v1.78.0 user.sh:2431-2454"
+
+  browser.qq-browser.packages:
+    name: "QQ Browser 组件下载缓存"
+    description: "只移走超过 30 天的组件下载包缓存。保留已安装的扩展、设置和索引，更新时可能需要重新下载。"
+    translations:
+      en: {name: "QQ Browser component package cache", description: "Cached component downloads older than 30 days may need downloading again. Keeps installed extensions, settings and indexes."}
+    type: cache.application.updater
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.tencent.QQBrowser3"
+    root: appSupport
+    under: ["QQBrowser3"]
+    layout: chromiumPackages
+    exclude: [["extensions_crx_cache"]]
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "Mole v1.78.0 user.sh:2740-2750"
+
+  # 仅检查下列应用的已知支持目录。
+  browser.helium.support:
+    name: "Helium 渲染缓存"
+    description: "浏览器的渲染和着色器缓存。移走后首次绘制页面可能变慢。保留账户、密码和站点数据。"
+    translations:
+      en: {name: "Helium renderer caches", description: "Rendering and shader caches. Initial rendering may take longer. Keeps accounts, passwords and site data."}
+    type: cache.application.graphics
+    action: review
+    defaultSelected: false
+    effect: rebuild
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "net.imput.helium"
+    root: appSupport
+    under: ["net.imput.helium"]
+    layout: chromiumSupport
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2659-2684"
+
+  browser.ardia.support:
+    name: "Ardia 渲染缓存"
+    description: "浏览器的渲染和着色器缓存。移走后首次绘制页面可能变慢。保留账户、密码和站点数据。"
+    translations:
+      en: {name: "Ardia renderer caches", description: "Rendering and shader caches. Initial rendering may take longer. Keeps accounts, passwords and site data."}
+    type: cache.application.graphics
+    action: review
+    defaultSelected: false
+    effect: rebuild
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.ardia.browser"
+    root: appSupport
+    under: ["com.ardia.browser", "Chromium"]
+    layout: chromiumSupport
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2431-2454"
+
+  browser.qq-browser.support:
+    name: "QQ Browser 渲染缓存"
+    description: "浏览器的渲染和着色器缓存。移走后首次绘制页面可能变慢。保留账户、密码和站点数据。"
+    translations:
+      en: {name: "QQ Browser renderer caches", description: "Rendering and shader caches. Initial rendering may take longer. Keeps accounts, passwords and site data."}
+    type: cache.application.graphics
+    action: review
+    defaultSelected: false
+    effect: rebuild
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "com.tencent.QQBrowser3"
+    root: appSupport
+    under: ["QQBrowser3"]
+    layout: chromiumSupport
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:2740-2750"
+
+  browser.firefox.support:
+    name: "Firefox 配置目录中的网页缓存"
+    description: "仅检查配置目录下的 cache2 网页响应。保留历史记录、登录状态和站点数据。"
+    translations:
+      en: {name: "Firefox profile web cache", description: "Checks only cache2 response entries in profiles. Keeps history, sign-in state and site data."}
+    type: cache.application.browser
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: browsers
+    mode: inventory
+    smart: true
+    appCache: "org.mozilla.firefox"
+    root: appSupport
+    under: ["Firefox"]
+    layout: firefox
+    recursive: true
+    match: {}
+    source: "Mole v1.78.0 user.sh:1125-1128"

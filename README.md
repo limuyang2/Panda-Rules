@@ -4,7 +4,7 @@ Panda 的扫描与清理规则源。生产规则只在这里编写。每个平�
 
 | 平台 | 最低引擎 | 发布文件 |
 | --- | --- | --- |
-| [macOS](darwin.yaml) | 15 | [darwin](releases/darwin/panda-rules.json) |
+| [macOS](darwin.yaml) | 16 | [darwin](releases/darwin/panda-rules.json) |
 | [Windows](windows.yaml) | 12 | [windows](releases/windows/panda-rules.json) · 只读验证 |
 | [Linux](linux.yaml) | 12 | [linux](releases/linux/panda-rules.json) · 只读验证 |
 
@@ -18,6 +18,7 @@ Panda 的扫描与清理规则源。生产规则只在这里编写。每个平�
 | macOS 工作区、项目标记、Gradle 目录、权限提示、智能清理分组、应用关联和空间分析保护 | [darwin/policy.yaml](darwin/policy.yaml) |
 | 通用项目模板和五类跨平台工具 | [common/projects.yaml](common/projects.yaml)、[common/tools.yaml](common/tools.yaml) |
 | 工具缓存、版本化缓存、占用检查所用进程名 | [darwin/tools.yaml](darwin/tools.yaml) |
+| 浏览器分段响应、组件与扩展下载缓存、浏览器渲染缓存 | [darwin/browser-caches.yaml](darwin/browser-caches.yaml) |
 | 应用识别、缓存子目录、网络响应保留期 | [darwin/applications.yaml](darwin/applications.yaml)、[darwin/network-caches.yaml](darwin/network-caches.yaml) |
 | 缓存统计、日志、安装包和排除项 | [common/cache.yaml](common/cache.yaml)、[darwin/inventory.yaml](darwin/inventory.yaml)、[darwin/protection.yaml](darwin/protection.yaml) |
 | 客户端可解析的 v3 字段 | [schema/catalog.schema.json](schema/catalog.schema.json) |
@@ -65,6 +66,15 @@ types:
 含中文的规则、项目、分组、SDK 组件、关联项和保护说明应在对应对象的 `translations.en` 下填写 `name`、`description` 或 `reason`。产品名等通用文本可沿用原文。类型使用 `labels.zh-Hans` 和 `labels.en`，权限提示使用 `policy.permissionTranslations.en`。发布检查会报告缺少英文或英文仍含汉字的字段。翻译仅用于展示，扫描条件、授权和勾选策略由独立字段决定。
 
 Windows 和 Linux 的清单使用 `inspectionOnly: true`，将共享规则的 `review` 收窄到 `inspect` 并取消默认勾选。只读目标不启用应用管理和文件回收。共享片段改动后，核对并递增所有受影响平台的修订号。
+
+## 智能清理的应用缓存
+
+macOS 修订 19 使用引擎 16。每条应用规则用 `appCache` 指定 Bundle ID，`under` 给出相对逻辑根的应用目录，`layout` 选择文件格式。应用须唯一安装并已退出，文件还要通过本机占用、身份和排除项检查。
+
+- `chromiumSparse` 在 `caches` 下识别浏览器配置中的 `Cache/Cache_Data/<16 位小写十六进制键>_s`。与原有网页缓存分开勾选。
+- `chromiumPackages` 在 `appSupport` 下只匹配 `component_crx_cache` 和 `extensions_crx_cache` 的直属文件，文件名为 64 位小写十六进制键。当前保留最近 30 天的数据。可配置 `exclude: [[extensions_crx_cache]]` 只统计组件下载包。
+- 两个新布局均声明 `recursive: true`，默认不勾选。应用主目录、已安装扩展、登录状态、离线站点和更新中的临时文件均不参与。已安装应用的标识、可选范围和默认值在规则内配置。
+- `url` 限制为 `fsCachedData` 下的 UUID 或 32、40、64 位十六进制键。保留 WebKit 目录和数据库。新增的三个网络缓存规则均保留最近 30 天并默认不选。
 
 ## SDK 示例
 

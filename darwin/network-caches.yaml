@@ -1109,3 +1109,70 @@ rules:
     recursive: true
     match: {olderThanDays: 30}
     source: "Mole v1.78.0 app_caches.sh:2440"
+
+  # 仅检查以应用标识命名的 URLCache 目录。新增网络缓存默认手选。
+  network.easydict:
+    name: "Easydict 旧网络缓存"
+    description: "仅移走超过 30 天的网络响应缓存，下次访问时可能需要重新下载。保留应用数据库和登录状态。"
+    translations:
+      en: {name: "Old Easydict network cache", description: "Only cached responses older than 30 days. Responses may need downloading again. Keeps the app database and sign-in state."}
+    type: cache.application.network
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: apps
+    mode: inventory
+    smart: true
+    appCache: "com.izual.Easydict"
+    root: caches
+    under: ["com.izual.Easydict"]
+    layout: url
+    exclude: [["WebKit"]]
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "Easydict CFBundleIdentifier and URLCache fsCachedData layout"
+
+  network.iina:
+    name: "IINA 旧网络缓存"
+    description: "仅移走超过 30 天的网络响应缓存，下次访问时可能需要重新下载。保留应用数据库和登录状态。"
+    translations:
+      en: {name: "Old IINA network cache", description: "Only cached responses older than 30 days. Responses may need downloading again. Keeps the app database and sign-in state."}
+    type: cache.application.network
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: apps
+    mode: inventory
+    smart: true
+    appCache: "com.colliderli.iina"
+    root: caches
+    under: ["com.colliderli.iina"]
+    layout: url
+    exclude: [["WebKit"]]
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "IINA CFBundleIdentifier and URLCache fsCachedData layout"
+
+  network.codex:
+    name: "Codex 旧网络缓存"
+    description: "仅移走超过 30 天的网络响应缓存，下次访问时可能需要重新下载。保留应用数据库和登录状态。"
+    translations:
+      en: {name: "Old Codex network cache", description: "Only cached responses older than 30 days. Responses may need downloading again. Keeps the app database and sign-in state."}
+    type: cache.application.network
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: editors
+    mode: inventory
+    smart: true
+    appCache: "com.openai.codex"
+    root: caches
+    under: ["com.openai.codex"]
+    layout: url
+    exclude: [["WebKit"]]
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "Codex CFBundleIdentifier and URLCache fsCachedData layout"

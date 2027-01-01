@@ -383,22 +383,23 @@ rules:
     match: {}
 
   editor.zed:
-    type: cache.application.editor
+    type: cache.application.network
     action: review
     defaultSelected: true
-    effect: "rebuild"
+    effect: "download"
     permission: "apps"
     section: "editors"
     layout: "zed"
     name: Zed 编辑器缓存
-    description: Zed 的网络缓存、语言服务缓存与自动更新缓存，保留编辑器数据库。
+    description: 只检查 Zed 的网络响应缓存，保留语言服务、更新包和数据库。
     translations:
-      en: {name: "Zed editor cache", description: "Zed network, language server and update caches. Keeps editor databases."}
+      en: {name: "Zed editor cache", description: "Checks cached network responses only. Keeps language servers, update packages and databases."}
     mode: inventory
     smart: true
     appCache: dev.zed.Zed
     root: caches
     under: [Zed]
+    exclude: [[auto_update], [lsp], [node_cache]]
     recursive: true
     match: {}
 
@@ -411,14 +412,15 @@ rules:
     section: "editors"
     layout: "sublime"
     name: Sublime Text 缓存
-    description: Sublime Text 4 的语法编译缓存与项目符号索引缓存。
+    description: 仅检查 Sublime Text 4 的编译缓存，保留项目索引。
     translations:
-      en: {name: "Sublime Text cache", description: "Sublime Text 4 compiled syntax and project symbol index caches."}
+      en: {name: "Sublime Text cache", description: "Checks only compiled caches for Sublime Text 4. Keeps project indexes."}
     mode: inventory
     smart: true
     appCache: com.sublimetext.4
     root: caches
     under: [com.sublimetext.4]
+    exclude: [[Index]]
     recursive: true
     match: {}
 
@@ -440,6 +442,7 @@ rules:
     appCache: com.openai.chat
     root: caches
     under: [com.openai.chat]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
@@ -460,6 +463,7 @@ rules:
     appCache: com.anthropic.claudefordesktop
     root: caches
     under: [com.anthropic.claudefordesktop]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
@@ -500,6 +504,7 @@ rules:
     appCache: com.lmstudio.lmstudio
     root: caches
     under: [com.lmstudio.lmstudio]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
@@ -685,7 +690,7 @@ rules:
     match: {}
 
   app.netease-music:
-    type: cache.application
+    type: cache.application.network
     action: review
     defaultSelected: true
     effect: "download"
@@ -693,19 +698,20 @@ rules:
     section: "apps"
     layout: "url"
     name: 网易云音乐网络缓存
-    description: 网易云音乐的系统网络与 WebKit 缓存。
+    description: 网易云音乐的URLCache 网络响应缓存。
     translations:
-      en: {name: "NetEase Cloud Music network cache", description: "NetEase Cloud Music system network and WebKit caches."}
+      en: {name: "NetEase Cloud Music network cache", description: "NetEase Cloud Music URLCache response files."}
     mode: inventory
     smart: true
     appCache: com.netease.163music
     root: caches
     under: [com.netease.163music]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
   app.qq-music:
-    type: cache.application
+    type: cache.application.network
     action: review
     defaultSelected: true
     effect: "download"
@@ -713,19 +719,20 @@ rules:
     section: "apps"
     layout: "url"
     name: QQ 音乐网络缓存
-    description: QQ 音乐桌面端的系统网络与 WebKit 缓存。
+    description: QQ 音乐桌面端的URLCache 网络响应缓存。
     translations:
-      en: {name: "QQ Music network cache", description: "QQ Music desktop system network and WebKit caches."}
+      en: {name: "QQ Music network cache", description: "QQ Music desktop URLCache response files."}
     mode: inventory
     smart: true
     appCache: com.tencent.QQMusicMac
     root: caches
     under: [com.tencent.QQMusicMac]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
   app.telegram:
-    type: cache.application
+    type: cache.application.network
     action: review
     defaultSelected: true
     effect: "download"
@@ -741,11 +748,12 @@ rules:
     appCache: ru.keepcoder.Telegram
     root: caches
     under: [ru.keepcoder.Telegram]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
   app.zoom:
-    type: cache.application
+    type: cache.application.network
     action: review
     defaultSelected: true
     effect: "download"
@@ -753,19 +761,20 @@ rules:
     section: "apps"
     layout: "url"
     name: Zoom 网络缓存
-    description: Zoom 的系统网络与 WebKit 缓存。
+    description: Zoom 的URLCache 网络响应缓存。
     translations:
-      en: {name: "Zoom network cache", description: "Zoom system network and WebKit caches."}
+      en: {name: "Zoom network cache", description: "Zoom URLCache response files."}
     mode: inventory
     smart: true
     appCache: us.zoom.xos
     root: caches
     under: [us.zoom.xos]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
   app.tencent-meeting:
-    type: cache.application
+    type: cache.application.network
     action: review
     defaultSelected: true
     effect: "download"
@@ -773,19 +782,20 @@ rules:
     section: "apps"
     layout: "url"
     name: 腾讯会议网络缓存
-    description: 腾讯会议的系统网络与 WebKit 缓存。
+    description: 腾讯会议的URLCache 网络响应缓存。
     translations:
-      en: {name: "Tencent Meeting network cache", description: "Tencent Meeting system network and WebKit caches."}
+      en: {name: "Tencent Meeting network cache", description: "Tencent Meeting URLCache response files."}
     mode: inventory
     smart: true
     appCache: com.tencent.meeting
     root: caches
     under: [com.tencent.meeting]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
   app.qq:
-    type: cache.application
+    type: cache.application.network
     action: review
     defaultSelected: true
     effect: "download"
@@ -793,19 +803,20 @@ rules:
     section: "apps"
     layout: "url"
     name: QQ 网络缓存
-    description: QQ 桌面端的系统网络与 WebKit 缓存，保留聊天记录。
+    description: QQ 桌面端的URLCache 网络响应缓存，保留聊天记录。
     translations:
-      en: {name: "QQ network cache", description: "QQ desktop system network and WebKit caches. Keeps chat history."}
+      en: {name: "QQ network cache", description: "QQ desktop URLCache response files. Keeps chat history."}
     mode: inventory
     smart: true
     appCache: com.tencent.qq
     root: caches
     under: [com.tencent.qq]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
   app.sketch:
-    type: cache.application
+    type: cache.application.network
     action: review
     defaultSelected: true
     effect: "download"
@@ -813,19 +824,20 @@ rules:
     section: "apps"
     layout: "url"
     name: Sketch 网络缓存
-    description: Sketch 的系统网络与 WebKit 缓存。
+    description: Sketch 的URLCache 网络响应缓存。
     translations:
-      en: {name: "Sketch network cache", description: "Sketch system network and WebKit caches."}
+      en: {name: "Sketch network cache", description: "Sketch URLCache response files."}
     mode: inventory
     smart: true
     appCache: com.bohemiancoding.sketch3
     root: caches
     under: [com.bohemiancoding.sketch3]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
   app.blender:
-    type: cache.application
+    type: cache.application.network
     action: review
     defaultSelected: true
     effect: "download"
@@ -841,11 +853,12 @@ rules:
     appCache: org.blenderfoundation.blender
     root: caches
     under: [org.blenderfoundation.blender]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
   app.davinci-resolve:
-    type: cache.application
+    type: cache.application.network
     action: review
     defaultSelected: true
     effect: "download"
@@ -861,6 +874,7 @@ rules:
     appCache: com.blackmagic-design.DaVinciResolve
     root: caches
     under: [com.blackmagic-design.DaVinciResolve]
+    exclude: [[WebKit]]
     recursive: true
     match: {}
 
@@ -1092,3 +1106,46 @@ rules:
     recursive: true
     match: {}
     source: "UGREEN NAS 1.21.0 Info.plist CFBundleIdentifier, app.asar package.json name, app-update.yml:3"
+
+  ai.t3code.renderer:
+    name: "T3 Code 旧渲染缓存"
+    description: "仅检查超过 30 天的网页、代码和图形缓存。预览缓存单独列出，保留登录状态、会话和本地数据库。"
+    translations:
+      en: {name: "Old T3 Code renderer caches", description: "Checks web, code and graphics caches older than 30 days. Preview caches are listed separately. Keeps sign-in state, conversations and local databases."}
+    type: cache.application.ai
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: editors
+    mode: inventory
+    smart: true
+    appCache: "com.t3tools.t3code"
+    root: appSupport
+    under: ["t3code-v2"]
+    layout: electron
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "T3 Code desktop renderer cache layout, verified against installed application metadata"
+
+  ai.codex.packages:
+    name: Codex 旧组件下载缓存
+    description: 仅检查超过 30 天的组件下载包，下次更新可能需要重新下载。保留已安装组件、扩展、会话和设置。
+    translations:
+      en: {name: "Old Codex component downloads", description: "Cached component packages older than 30 days may need downloading again. Keeps installed components, extensions, conversations and settings."}
+    type: cache.application.updater
+    action: review
+    defaultSelected: false
+    effect: download
+    permission: apps
+    section: editors
+    mode: inventory
+    smart: true
+    appCache: com.openai.codex
+    root: appSupport
+    under: [Codex]
+    layout: chromiumPackages
+    exclude: [[extensions_crx_cache]]
+    recursive: true
+    match: {olderThanDays: 30}
+    source: "Codex CFBundleIdentifier and Chromium component_crx_cache layout"
