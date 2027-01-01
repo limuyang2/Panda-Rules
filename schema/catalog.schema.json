@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Panda 规则包 v2（引擎 1–8）",
+  "title": "Panda 规则包 v2（引擎 1–10）",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "revision", "platform", "minEngine", "rules", "protect"],
@@ -35,6 +35,71 @@
     }
   },
   "allOf": [
+    {
+      "if": { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 10 } } },
+      "then": { "properties": { "rules": { "additionalProperties": {
+        "if": { "properties": { "root": { "$ref": "#/$defs/sdkRoot" } } },
+        "then": {
+          "required": ["reason"],
+          "properties": {
+            "category": { "const": "sdk" }, "mode": { "const": "inventory" },
+            "action": { "enum": ["protect","review"] }, "effect": { "const": "reinstall" },
+            "recursive": { "const": true }, "under": { "maxItems": 0 },
+            "match": { "maxProperties": 0 }, "owner": false, "location": false,
+            "base": false, "layout": false, "smart": false
+          },
+          "if": { "properties": { "action": { "const": "review" } } },
+          "then": {
+            "properties": { "root": { "enum": ["androidSDK", "userJDK", "userDotnetSDK"] } },
+            "if": { "properties": { "root": { "const": "androidSDK" } } },
+            "then": { "required": ["reviewChildren"] },
+            "else": { "properties": { "reviewChildren": false } }
+          },
+          "else": { "properties": { "reviewChildren": false, "processes": false } }
+        },
+        "else": { "properties": { "category": { "not": { "const": "sdk" } }, "reviewChildren": false } }
+      } } } },
+      "else": { "properties": {
+        "rules": { "additionalProperties": { "properties": {
+          "root": { "not": { "$ref": "#/$defs/sdkRoot" } },
+          "category": { "not": { "const": "sdk" } }, "reviewChildren": false
+        } } },
+        "protect": { "items": { "properties": { "root": { "not": { "$ref": "#/$defs/sdkRoot" } } } } }
+      } }
+    },
+    {
+      "if": { "properties": { "platform": { "const": "darwin" }, "minEngine": { "minimum": 9 } } },
+      "then": {
+        "properties": {
+          "rules": { "additionalProperties": {
+            "if": { "properties": { "root": { "$ref": "#/$defs/toolRootV9" } } },
+            "then": {
+              "required": ["reason"],
+              "properties": {
+                "action": { "$ref": "#/$defs/inspectAction" },
+                "under": { "maxItems": 0 }, "recursive": { "const": true }
+              }
+            }
+          } },
+          "policy": { "properties": { "projects": { "items": {
+            "if": { "properties": { "layout": { "$ref": "#/$defs/gradleSummary" } } },
+            "then": {
+              "required": ["reason", "outputs"],
+              "properties": { "action": { "$ref": "#/$defs/inspectAction" } }
+            }
+          } } } }
+        }
+      },
+      "else": {
+        "properties": {
+          "rules": { "additionalProperties": { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV9" } } } } },
+          "protect": { "items": { "properties": { "root": { "not": { "$ref": "#/$defs/toolRootV9" } } } } },
+          "policy": { "properties": { "projects": { "items": {
+            "properties": { "layout": { "not": { "$ref": "#/$defs/gradleSummary" } } }
+          } } } }
+        }
+      }
+    },
     {
       "if": { "$ref": "#/$defs/portableTarget" },
       "then": {
@@ -241,6 +306,9 @@
     }
   ],
   "$defs": {
+    "sdkRoot": { "enum": ["androidSDK", "xcodeSDK", "userJDK", "systemJDK", "userDotnetSDK", "systemDotnetSDK"] },
+    "toolRootV9": { "enum": ["goExecutableCache", "gradleUserCache", "androidStudioData"] },
+    "gradleSummary": { "enum": ["gradleLocal", "gradleOutputs"] },
     "portableTarget": {
       "properties": { "platform": { "enum": ["windows", "linux"] }, "minEngine": { "minimum": 8 } }
     },
@@ -426,6 +494,8 @@
                   "artifact",
                   "gradle",
                   "gradleCache",
+                  "gradleLocal",
+                  "gradleOutputs",
                   "xcode"
                 ]
               },
@@ -711,13 +781,15 @@
       "anyOf": [
         { "enum": ["homebrewCache", "npmCache", "cocoaPodsCache", "androidStudioCache", "jetBrainsCache", "goBuildCache"] },
         { "$ref": "#/$defs/toolRootV6" },
+        { "$ref": "#/$defs/toolRootV9" },
         { "$ref": "#/$defs/namedTool" }
       ]
     },
     "root": {
       "anyOf": [
         { "enum": ["caches", "appSupport", "logs", "downloads", "gradleBuild", "gradleBuildCache", "xcodeDerivedData"] },
-        { "$ref": "#/$defs/toolRoot" }
+        { "$ref": "#/$defs/toolRoot" },
+        { "$ref": "#/$defs/sdkRoot" }
       ]
     },
     "text": {
@@ -762,7 +834,7 @@
         "name": { "$ref": "#/$defs/text", "maxLength": 80 },
         "description": { "$ref": "#/$defs/text" },
         "mode": { "enum": ["inventory", "candidate"] },
-        "category": {"enum": ["appCache", "browser", "editor", "ai", "media", "thumbnail", "temporary", "log", "diagnostic", "installer", "partialDownload", "update", "index", "dependency", "runtime", "toolCache", "buildCache"]},
+        "category": {"enum": ["appCache", "browser", "editor", "ai", "media", "thumbnail", "temporary", "log", "diagnostic", "installer", "partialDownload", "update", "index", "dependency", "runtime", "toolCache", "buildCache", "sdk"]},
         "action": {"enum": ["smart", "review", "inspect", "protect"]},
         "effect": {"enum": ["rebuild", "download", "reinstall", "diagnostics", "unknown", "settings", "session", "none"]},
         "permission": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{0,95}$", "not": {"pattern": "[^a-z0-9.-]"}},
@@ -774,6 +846,7 @@
         "location": {"$ref": "#/$defs/path"},
         "source": {"$ref": "#/$defs/text"},
         "processes": {"type": "array", "minItems": 1, "maxItems": 24, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-zA-Z0-9._+-]{1,96}$", "not": {"pattern": "[^a-zA-Z0-9._+-]"}}},
+        "reviewChildren": {"type":"array", "minItems":1, "uniqueItems":true, "items":{"enum":["platforms","sources","system-images","build-tools","ndk","cmake","cmdline-tools"]}},
         "children": {"type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true, "items": {"$ref": "#/$defs/segment"}},
 
         "smart": { "type": "boolean" },

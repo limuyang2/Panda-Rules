@@ -1,0 +1,90 @@
+# 仅明确列出的用户级组件允许手动复核，根目录与系统工具链保持保护。
+rules:
+  sdk.android:
+    name: Android SDK
+    description: 按平台、构建工具、NDK、系统镜像等组件的安装版本统计。
+    category: sdk
+    action: review
+    effect: reinstall
+    permission: sdk
+    reason: 共享工具与未经核实的组件受保护。移走指定版本后，依赖它的项目需要重新安装组件。
+    root: androidSDK
+    children: [platforms, build-tools, platform-tools, cmdline-tools, emulator, system-images, sources, ndk, ndk-bundle, cmake, tools, extras, patcher, add-ons, skins, fonts]
+    reviewChildren: [platforms, build-tools, cmdline-tools, system-images, sources, ndk, cmake]
+    processes: [sdkmanager, avdmanager]
+    under: []
+    recursive: true
+    match: {}
+    mode: inventory
+    source: "https://developer.android.com/tools"
+
+  sdk.xcode:
+    name: Xcode SDK
+    description: 按 Apple 平台区分设备和模拟器 SDK，只统计实际安装的开发包。
+    category: sdk
+    action: protect
+    effect: reinstall
+    permission: sdk
+    reason: 组件由 Xcode 管理，移走会影响编译和模拟器开发。
+    root: xcodeSDK
+    children: [MacOSX, iPhoneOS, iPhoneSimulator, AppleTVOS, AppleTVSimulator, WatchOS, WatchSimulator, XROS, XRSimulator, DriverKit]
+    under: []
+    recursive: true
+    match: {}
+    mode: inventory
+
+  sdk.jdk-user:
+    name: Java JDK · 当前用户
+    description: 按当前用户安装的 JDK 版本统计。
+    category: sdk
+    action: review
+    effect: reinstall
+    permission: sdk
+    reason: 项目可能指定此 JDK。移走后需重新安装或修改构建配置。
+    root: userJDK
+    under: []
+    recursive: true
+    match: {}
+    mode: inventory
+
+  sdk.jdk-system:
+    name: Java JDK · 系统
+    description: 按系统共享的 JDK 安装版本统计。
+    category: sdk
+    action: protect
+    effect: reinstall
+    permission: sdk
+    reason: 系统 JDK 可供多个用户和项目共用，保留安装目录。
+    root: systemJDK
+    under: []
+    recursive: true
+    match: {}
+    mode: inventory
+
+  sdk.dotnet-user:
+    name: .NET SDK · 当前用户
+    description: 按当前用户安装的 .NET SDK 版本统计，跳过运行时和包缓存。
+    category: sdk
+    action: review
+    effect: reinstall
+    permission: sdk
+    reason: 项目可能依赖此版本，移走后需重新安装或修改 global.json。
+    root: userDotnetSDK
+    under: []
+    recursive: true
+    match: {}
+    mode: inventory
+
+  sdk.dotnet-system:
+    name: .NET SDK · 系统
+    description: 按系统共享的 .NET SDK 安装版本统计，跳过运行时和包缓存。
+    category: sdk
+    action: protect
+    effect: reinstall
+    permission: sdk
+    reason: 共享工具链由安装程序管理，保留安装目录。
+    root: systemDotnetSDK
+    under: []
+    recursive: true
+    match: {}
+    mode: inventory

@@ -1,9 +1,10 @@
-# 引擎 7 的通用配置。所有路径分段填写，不执行命令或脚本。
+# macOS 引擎 10 的配置。所有路径分段填写，不执行命令或脚本。
 policy:
   permissions:
     apps: "需要读取应用清单和对应缓存目录以核对归属。请先退出相关应用。"
     logs: "需要读取应用日志和诊断目录。无权读取的位置会跳过，可在系统设置中检查访问权限。"
     downloads: "需要访问下载文件夹。若被拒绝，请在系统设置的“隐私与安全性 → 文件与文件夹”中允许访问下载文件夹。"
+    sdk: "查看时读取 SDK 安装目录和版本信息。移走组件需本次会话授权、目录写入权限和最终确认。"
     tools: "清理工具缓存需要本次会话授权和缓存目录写入权限。"
     toolread: "仅需读取默认工具目录以统计占用。此范围不能勾选清理，无需写入权限。"
     projects: "需要读取项目标记、Git 索引和构建目录。仅核对生成内容，不运行项目脚本。"
@@ -16,7 +17,7 @@ policy:
     - {"id": "thumbs", "name": "通用缩略图与临时缓存", "description": "其他已退出应用的 30 天前缩略图与临时文件"}
     - {"id": "updates", "name": "旧版应用更新包", "description": "已低于当前安装版本的 Sparkle 更新包"}
     - {"id": "logs", "name": "30 天前旧日志", "description": "过期应用日志、编辑器会话日志与崩溃报告"}
-  workspaces: ["code", "codes", "dev", "develop", "development", "developer", "developers", "project", "projects", "workspace", "workspaces", "work", "repositories", "repos", "git", "github", "gitlab", "source", "sources", "src", "androidstudioprojects", "ideaprojects", "pycharmprojects", "webstormprojects", "golandprojects", "rustroverprojects", "clionprojects", "flutterprojects", "xcodeprojects", "开发", "代码", "项目", "www"]
+  workspaces: ["code", "codes", "dev", "develop", "development", "developer", "developers", "project", "projects", "workspace", "workspaces", "work", "repositories", "repos", "git", "github", "gitlab", "source", "sources", "src", "androidstudioprojects", "androidPro", "ideaprojects", "pycharmprojects", "webstormprojects", "golandprojects", "rustroverprojects", "clionprojects", "flutterprojects", "xcodeprojects", "开发", "代码", "项目", "www"]
   skip: ["vendor", "Pods", "node_modules", "target", "build", "dist", "out", "coverage", "venv", "__pycache__", "zig-out"]
   maxDepth: 6
   projects:
@@ -51,6 +52,28 @@ policy:
       description: "重新构建会生成中间文件。保留归档和模拟器数据。"
       extensions: [".o", ".pcm", ".swiftmodule", ".swiftdeps"]
     - project.gradlecache
+    - id: project.gradle-local
+      name: Gradle
+      layout: gradleLocal
+      outputs: [executionHistory, fileHashes, checksums, configuration-cache, buildOutputCleanup, dependencies-accessors]
+      category: buildCache
+      action: inspect
+      effect: rebuild
+      permission: projects
+      description: 按项目统计 Gradle 的执行历史、配置缓存和文件摘要，跳过项目设置及密钥。
+      reason: 仅统计构建状态，保留增量构建记录。
+      source: "Mole v1.78.0 purge_shared.sh:30"
+    - id: project.gradle-outputs
+      name: Gradle
+      layout: gradleOutputs
+      outputs: [tmp, intermediates, generated, kotlin, kspCaches, kotlin-multiplatform-resources, xcode-frameworks, outputs, reports, bin, macosApp]
+      category: projectOutput
+      action: inspect
+      effect: unknown
+      permission: projects
+      description: 单独统计模块的其他构建文件，不重复计算已核实的编译产物。
+      reason: 可能含发布包、原生库或符号文件，仅显示占用。
+      source: "Mole v1.78.0 purge_shared.sh:21"
     - project.android-ndk
     - project.terragrunt
   associations:

@@ -912,3 +912,21 @@ rules:
     recursive: true
     match: {}
     source: "Mole v1.78.0 app_caches.sh:1173, core/app_protection_data.sh:523"
+
+  app.ugreen-nas:
+    name: 绿联云渲染缓存
+    description: 仅检查网页、代码和图形缓存，保留账户、同步数据库和离线文件。
+    category: appCache
+    action: smart
+    effect: rebuild
+    permission: apps
+    section: apps
+    layout: electron
+    mode: inventory
+    smart: true
+    appCache: com.ugreen.pro.client
+    root: appSupport
+    under: ["com.ugreen.desktop"]
+    recursive: true
+    match: {}
+    source: "UGREEN NAS 1.21.0 Info.plist CFBundleIdentifier, app.asar package.json name, app-update.yml:3"

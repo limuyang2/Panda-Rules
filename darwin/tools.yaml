@@ -688,3 +688,85 @@ rules:
     mode: inventory
     recursive: true
     match: {}
+
+  gradle.user:
+    name: Gradle 依赖与转换缓存
+    description: 按版本统计 transforms、脚本编译、生成的 Gradle JAR 和依赖仓库。共享构建缓存单独核对。
+    category: buildCache
+    owner: Gradle
+    action: inspect
+    reason: 仅统计占用，保留离线依赖、构建服务状态和版本缓存。
+    effect: unknown
+    permission: toolread
+    root: gradleUserCache
+    children: [transforms, generated-gradle-jars, kotlin-dsl, groovy-dsl, javaCompile, dependencies-accessors, fileHashes, workerMain, modules-2, jars-9, transforms-3, transforms-4]
+    under: []
+    recursive: true
+    match: {}
+    mode: inventory
+
+  go.executables:
+    name: Go 可执行缓存
+    description: 识别 Go 构建缓存中以 -d 结尾、只包含一个可执行文件的对象目录。
+    category: buildCache
+    owner: Go
+    action: inspect
+    reason: 程序可能仍在运行，当前只统计可执行文件。
+    effect: rebuild
+    permission: toolread
+    root: goExecutableCache
+    under: []
+    recursive: true
+    match: {}
+    mode: inventory
+    source: "Go 1.27.5 src/cmd/go/internal/cache/cache.go:319-333"
+
+  android-studio.data:
+    name: Android Studio 工作缓存
+    description: 按 IDE 版本识别 caches 子目录，跳过索引、插件及本地历史。
+    category: toolCache
+    owner: Android Studio
+    action: inspect
+    reason: 可能包含 IDE 正在使用的项目状态，仅统计。
+    effect: rebuild
+    permission: toolread
+    root: androidStudioData
+    under: []
+    recursive: true
+    match: {}
+    mode: inventory
+    source: "Mole v1.78.0 dev.sh:3809"
+
+  tool.kimi-compile:
+    name: Kimi Code 编译缓存
+    description: 只统计默认的 compile 目录，保留会话和用户配置。
+    category: buildCache
+    owner: Kimi Code
+    action: inspect
+    reason: 暂未确认编译文件的使用状态，仅统计。
+    effect: rebuild
+    permission: toolread
+    root: tool.kimi-compile
+    base: caches
+    location: ["kimi-code", "compile"]
+    under: []
+    recursive: true
+    match: {}
+    mode: inventory
+
+  tool.bun-transpile:
+    name: Bun 转译缓存
+    description: 只统计独立的 .pile 文件，与包管理器的下载缓存分开。
+    category: buildCache
+    owner: Bun
+    action: inspect
+    reason: 保留当前运行环境使用的转译缓存。
+    effect: rebuild
+    permission: toolread
+    root: tool.bun-transpile
+    base: caches
+    location: ["bun", "@t@"]
+    under: []
+    recursive: true
+    match: {extensions: [".pile"]}
+    mode: inventory

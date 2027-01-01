@@ -14,3 +14,4 @@ protect:
   - {root: caches, path: ["CloudKit"], reason: "可能包含尚未完成同步的数据。"}
   # Mole v1.78.0 clean/user.sh:2456-2473。
   - {root: caches, path: ["Dew", "Accounts"], reason: "Dew 的账户目录可能包含登录状态。"}
+  - {root: caches, path: ["t3code-updater", "pending"], reason: "待安装的更新包及其元数据需要由应用自行处理。"}
