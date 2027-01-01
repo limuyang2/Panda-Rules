@@ -29,6 +29,8 @@ rules:
     description: 按分片识别默认 go-build 中的动作记录和输出文件，跳过模糊测试语料及其他目录。
     mode: inventory
     root: goBuildCache
+    # 执行时只核对混合分片中的普通对象，保留可执行缓存目录。
+    mixedShardReview: files
     under: []
     recursive: true
     match: {}

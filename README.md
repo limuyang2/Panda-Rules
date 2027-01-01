@@ -4,7 +4,7 @@ Panda 的扫描与清理规则源。生产规则只在这里编写。每个平�
 
 | 平台 | 最低引擎 | 发布文件 |
 | --- | --- | --- |
-| [macOS](darwin.yaml) | 12 | [darwin](releases/darwin/panda-rules.json) |
+| [macOS](darwin.yaml) | 13 | [darwin](releases/darwin/panda-rules.json) |
 | [Windows](windows.yaml) | 12 | [windows](releases/windows/panda-rules.json) · 只读验证 |
 | [Linux](linux.yaml) | 12 | [linux](releases/linux/panda-rules.json) · 只读验证 |
 
@@ -12,6 +12,7 @@ Panda 的扫描与清理规则源。生产规则只在这里编写。每个平�
 
 | 内容 | 规则文件 |
 | --- | --- |
+| 发布回归样本 | [macOS](tests/darwin.yaml)、[Windows](tests/windows.yaml)、[Linux](tests/linux.yaml) |
 | 分层类型、中英文标签、空间分析扩展名分组 | [common/types.yaml](common/types.yaml) |
 | SDK 组件、版本目录、展示名、是否允许逐项核对 | [darwin/sdks.yaml](darwin/sdks.yaml) |
 | macOS 工作区、项目标记、Gradle 目录、权限提示、智能清理分组、应用关联和空间分析保护 | [darwin/policy.yaml](darwin/policy.yaml) |
@@ -78,6 +79,32 @@ components:
 - `javaPackages` 只豁免指定 Android 源码包的目录及直属 Java 源文件。数据库、密钥及其他子目录仍受保护。`internalLinks` 限定工具链别名所在的前缀，目标必须在同一安装包中，不能越界。
 - Gradle 的 `children`、`outputs` 选择普通子目录，`versionedChildren`、`versionedOutputs` 选择版本目录下的子项。与受锁保护的共享构建缓存分开统计。
 
+## Go 混合缓存
+
+`go.build` 使用 `mixedShardReview: files`。它要求 macOS 引擎 13 和 `action: review`，只在核对时展开分片内的普通对象。目录式可执行缓存由 `go.executables` 单独统计。移除该字段可恢复混合分片只读。Windows、Linux 的只读编译结果不含此字段。
+
+## 回归与差异检查
+
+每个平台在 `tests/<platform>.yaml` 中维护 `cases`。使用合成路径、稳定的规则和类型 ID，不包含个人文件名或本机数据。样本文件不参与生产清单。命中样本核对 `rule`、`type`、`action` 和 `defaultSelected`，未命中写 `expect: miss`。文件分类样本直接断言类型 ID。
+
+```yaml
+cases:
+  log-expired:
+    scope: smart
+    root: logs
+    path: Sample/app.log
+    ageDays: 31
+    expect: {rule: logs.old, type: log.application, action: review, defaultSelected: true}
+  log-cutoff:
+    scope: smart
+    root: logs
+    path: Sample/app.log
+    ageDays: 30
+    expect: miss
+```
+
+`pandarelease -check` 无需私钥，验证三平台样本并与仓库中已签名的发布包比较。可加 `-json` 输出机器可读报告，加 `-fail-on-risk` 在发现新增可选范围、默认勾选、保护或路径变化等风险时返回非零状态。已重新签名时，用 `-baseline` 提供上一版完整的 releases 目录。发布前应核对所有风险项。规则测试、修订号或签名校验失败时不写入任何平台的签名包。
+
 ## 发布
 
 将本仓库和客户端工程放在同一父目录中。维护者使用客户端提供的离线编译器，也可以使用预先构建的 pandarelease。每次改动为受影响的平台递增 `revision`，保留其他平台的修订号。仅修改已支持的布局、匹配条件、保护策略和提示时无需重发应用。
@@ -86,6 +113,7 @@ components:
 
 ```sh
 go -C ../Panda run ./cmd/pandarules -all -check ../Panda-Rules
+go -C ../Panda run ./cmd/pandarelease -check ../Panda-Rules
 go -C ../Panda run ./cmd/pandarelease -publish ../Panda-Rules
 git status --short
 ```

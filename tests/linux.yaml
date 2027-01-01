@@ -1,0 +1,67 @@
+# 仅供发布前回归检查。所有路径均为相对逻辑根的合成样本。
+cases:
+  browser-cache:
+    scope: inventory
+    root: caches
+    path: "google-chrome/Default/Cache/Cache_Data/0000000000000000_0"
+    expect: {rule: browser.chrome, type: cache.application.browser, action: inspect, defaultSelected: false}
+  browser-local-storage:
+    scope: inventory
+    root: caches
+    path: "google-chrome/Default/Local Storage/leveldb/sample"
+    expect: miss
+  browser-login:
+    scope: inventory
+    root: caches
+    path: "google-chrome/Default/Login Data"
+    expect: miss
+  npm-package:
+    scope: tool
+    root: npmCache
+    path: "content-v2/sha512/ab/sample"
+    expect: {rule: npm.packages, type: cache.tool.dependency, action: inspect, defaultSelected: false}
+  npm-temporary:
+    scope: tool
+    root: npmCache
+    path: "tmp/download"
+    expect: miss
+  maven-private:
+    scope: tool
+    root: mavenCache
+    path: "org/example/private.jar"
+    expect: {rule: maven.repository, type: cache.tool.repository, action: protect, defaultSelected: false}
+  mixed-object:
+    scope: tool
+    root: goBuildCache
+    mixed: true
+    path: "ab/abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-a"
+    expect: {rule: go.build, type: cache.tool.build, action: inspect, defaultSelected: false}
+  go-wrong-shard:
+    scope: tool
+    root: goBuildCache
+    path: "cd/abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-d"
+    expect: miss
+  go-executable-tree:
+    scope: tool
+    root: goBuildCache
+    path: "ab/abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-d/command"
+    expect: miss
+  node-dependencies:
+    scope: project
+    marker: package.json
+    path: "node_modules"
+    expect: {rule: project.node, type: project.dependency, action: inspect, defaultSelected: false}
+  node-sources:
+    scope: project
+    marker: package.json
+    path: "src"
+    expect: miss
+  video-extensions:
+    scope: fileGroup
+    path: "archive/Sample.MOV"
+    expect: media.video
+  graphics:
+    scope: tool
+    root: tool.mesa
+    path: "v1/data"
+    expect: {rule: tool.mesa, type: cache.tool, action: inspect, defaultSelected: false}

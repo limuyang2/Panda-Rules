@@ -1,0 +1,200 @@
+# 仅供发布前回归检查。所有路径均为相对逻辑根的合成样本。
+cases:
+  browser-cache:
+    scope: smart
+    root: caches
+    path: "Google/Chrome/Default/Cache/Cache_Data/0000000000000000_0"
+    expect: {rule: browser.chrome, type: cache.application.browser, action: review, defaultSelected: true}
+  browser-local-storage:
+    scope: smart
+    root: caches
+    path: "Google/Chrome/Default/Local Storage/leveldb/sample"
+    expect: miss
+  browser-login:
+    scope: smart
+    root: caches
+    path: "Google/Chrome/Default/Login Data"
+    expect: miss
+  npm-package:
+    scope: tool
+    root: npmCache
+    path: "content-v2/sha512/ab/sample"
+    expect: {rule: npm.packages, type: cache.tool.dependency, action: review, defaultSelected: false}
+  npm-temporary:
+    scope: tool
+    root: npmCache
+    path: "tmp/download"
+    expect: miss
+  maven-private:
+    scope: tool
+    root: mavenCache
+    path: "org/example/private.jar"
+    expect: {rule: maven.repository, type: cache.tool.repository, action: protect, defaultSelected: false}
+  mixed-object:
+    scope: tool
+    root: goBuildCache
+    mixed: true
+    path: "ab/abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-a"
+    expect: {rule: go.build, type: cache.tool.build, action: review, defaultSelected: false}
+  go-wrong-shard:
+    scope: tool
+    root: goBuildCache
+    path: "cd/abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-d"
+    expect: miss
+  go-executable-tree:
+    scope: tool
+    root: goBuildCache
+    path: "ab/abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-d/command"
+    expect: miss
+  node-dependencies:
+    scope: project
+    marker: package.json
+    path: "node_modules"
+    expect: {rule: project.node, type: project.dependency, action: review, defaultSelected: false}
+  node-sources:
+    scope: project
+    marker: package.json
+    path: "src"
+    expect: miss
+  video-extensions:
+    scope: fileGroup
+    path: "archive/Sample.MOV"
+    expect: media.video
+  log-expired:
+    scope: smart
+    root: logs
+    ageDays: 31
+    path: "Sample/error.LOG"
+    expect: {rule: logs.old, type: log.application, action: review, defaultSelected: true}
+  log-cutoff:
+    scope: smart
+    root: logs
+    ageDays: 30
+    path: "Sample/error.log"
+    expect: miss
+  log-mismatch:
+    scope: smart
+    root: logs
+    ageDays: 45
+    path: "Sample/backup.db"
+    expect: miss
+  installer:
+    scope: inventory
+    root: downloads
+    path: "Fixture.DMG"
+    expect: {rule: downloads.installers, type: download.installer, action: review, defaultSelected: false}
+  nested-installer:
+    scope: inventory
+    root: downloads
+    path: "nested/Fixture.pkg"
+    expect: miss
+  protected-update:
+    scope: inventory
+    root: caches
+    path: "t3code-updater/pending/update.zip"
+    expect: miss
+  unprotected-neighbor:
+    scope: inventory
+    root: caches
+    path: "org.example.Sample/cache.db"
+    expect: {rule: cache.inventory, type: cache.application, action: inspect, defaultSelected: false}
+  go-executable-statistics:
+    scope: tool
+    root: goExecutableCache
+    path: "ab/abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-d/app"
+    expect: {rule: go.executables, type: cache.tool.executable, action: inspect, defaultSelected: false}
+  go-cache-not-smart:
+    scope: smart
+    root: caches
+    ageDays: 90
+    path: "go-build/ab/abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-a"
+    expect: miss
+  gradle-transform:
+    scope: tool
+    root: gradleUserCache
+    path: "9.2/transforms/key/data"
+    expect: {rule: gradle.user, type: cache.tool.build, action: inspect, defaultSelected: false}
+  gradle-lock:
+    scope: tool
+    root: gradleUserCache
+    path: "9.2/transforms/example.lock"
+    expect: miss
+  shared-build-cache-separate:
+    scope: tool
+    root: gradleUserCache
+    path: "build-cache-1/key"
+    expect: miss
+  ide-index:
+    scope: tool
+    root: androidStudioCache
+    path: "AndroidStudio2026.1/index/data"
+    expect: {rule: android-studio.index, type: cache.tool.index, action: review, defaultSelected: false}
+  ide-history:
+    scope: tool
+    root: androidStudioCache
+    path: "AndroidStudio2026.1/LocalHistory/entry"
+    expect: miss
+  login-state:
+    scope: association
+    bundle: org.example.Sample
+    root: http
+    path: "org.example.Sample.binarycookies"
+    expect: {rule: assoc.cookies, type: configuration.loginState, action: review, defaultSelected: false}
+  orphan-login-state:
+    scope: orphan
+    root: http
+    path: "org.example.Sample.binarycookies"
+    expect: miss
+  orphan-storage:
+    scope: orphan
+    root: http
+    path: "org.example.Sample"
+    expect: {rule: assoc.http, type: configuration.networkStorage, action: review, defaultSelected: false}
+  sandbox:
+    scope: association
+    bundle: org.example.Sample
+    root: containers
+    path: "org.example.Sample"
+    expect: {rule: assoc.containers, type: data.container, action: review, defaultSelected: false}
+  cache-suggestion:
+    scope: association
+    bundle: org.example.Sample
+    root: caches
+    path: "org.example.Sample"
+    expect: {rule: assoc.cache, type: cache.application, action: review, defaultSelected: true}
+  preferences:
+    scope: association
+    bundle: org.example.Sample
+    root: preferences
+    path: "org.example.Sample.plist"
+    expect: {rule: assoc.preferences, type: configuration.preferences, action: review, defaultSelected: false}
+  android-version:
+    scope: sdk
+    root: androidSDK
+    path: "build-tools/35.0.0"
+    expect: {rule: sdk.android, type: sdk.android.buildTools, action: review, defaultSelected: false}
+  android-latest:
+    scope: sdk
+    root: androidSDK
+    path: "cmdline-tools/latest"
+    expect: {rule: sdk.android, type: sdk.android.tools, action: protect, defaultSelected: false}
+  android-shared:
+    scope: sdk
+    root: androidSDK
+    path: "platform-tools"
+    expect: {rule: sdk.android, type: sdk.android.tools, action: protect, defaultSelected: false}
+  android-no-root:
+    scope: sdk
+    root: androidSDK
+    path: "build-tools"
+    expect: miss
+  android-license:
+    scope: sdk
+    root: androidSDK
+    path: "licenses"
+    expect: miss
+  orphan-excluded-agent:
+    scope: orphan
+    root: caches
+    path: com.google.keystone.agent
+    expect: miss
