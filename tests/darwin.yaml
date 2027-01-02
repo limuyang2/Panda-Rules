@@ -662,3 +662,104 @@ cases:
     ageDays: 100
     path: "Codex/Local Storage/leveldb/000001.log"
     expect: miss
+
+  # M31 新增关联路径与卸载残留样本。
+  assoc-byhost:
+    scope: association
+    bundle: org.example.Sample
+    root: byHost
+    path: "org.example.Sample.01234567-89AB-CDEF-0123-456789ABCDEF.plist"
+    expect: {rule: assoc.byhost, type: configuration.preferences, action: review, defaultSelected: false}
+  assoc-byhost-bad-host:
+    scope: association
+    bundle: org.example.Sample
+    root: byHost
+    path: "org.example.Sample.not-a-host-id.plist"
+    expect: miss
+  orphan-byhost:
+    scope: orphan
+    root: byHost
+    path: "org.example.Sample.0123456789AB.plist"
+    expect: {rule: assoc.byhost, type: configuration.preferences, action: review, defaultSelected: false}
+  assoc-cookies-legacy:
+    scope: association
+    bundle: org.example.Sample
+    root: cookies
+    path: "org.example.Sample.binarycookies"
+    expect: {rule: assoc.cookies-legacy, type: configuration.loginState, action: review, defaultSelected: false}
+  orphan-cookies-legacy-blocked:
+    scope: orphan
+    root: cookies
+    path: "org.example.Sample.binarycookies"
+    expect: miss
+  assoc-scripts:
+    scope: association
+    bundle: org.example.Sample
+    root: scripts
+    path: "org.example.Sample"
+    expect: {rule: assoc.scripts, type: data.support, action: review, defaultSelected: false}
+  orphan-scripts-blocked:
+    scope: orphan
+    root: scripts
+    path: "org.example.Sample"
+    expect: miss
+  assoc-group-container-team:
+    scope: association
+    bundle: org.example.Sample
+    root: groupContainers
+    path: "ABCDE12345.org.example.Sample"
+    expect: {rule: assoc.group-containers, type: data.container, action: review, defaultSelected: false}
+  assoc-group-container-group:
+    scope: association
+    bundle: org.example.Sample
+    root: groupContainers
+    path: "group.org.example.Sample"
+    expect: {rule: assoc.group-containers, type: data.container, action: review, defaultSelected: false}
+  assoc-group-container-other:
+    scope: association
+    bundle: org.example.Sample
+    root: groupContainers
+    path: "ABCDE12345.org.example.SampleExtra"
+    expect: miss
+  orphan-group-container-blocked:
+    scope: orphan
+    root: groupContainers
+    path: "ABCDE12345.org.example.Sample"
+    expect: miss
+  assoc-launch-agent:
+    scope: association
+    bundle: org.example.Sample
+    root: launchAgents
+    path: "org.example.Sample.plist"
+    expect: {rule: assoc.launch-agents, type: configuration, action: review, defaultSelected: false}
+  orphan-launch-agent:
+    scope: orphan
+    root: launchAgents
+    path: "org.example.Sample.plist"
+    expect: {rule: assoc.launch-agents, type: configuration, action: review, defaultSelected: false}
+  orphan-launch-agent-excluded:
+    scope: orphan
+    root: launchAgents
+    path: "com.google.keystone.agent.plist"
+    expect: miss
+  orphan-shipit:
+    scope: orphan
+    root: caches
+    path: "org.example.Sample.ShipIt"
+    expect: {rule: assoc.shipit, type: cache.application.updater, action: review, defaultSelected: true}
+  orphan-support:
+    scope: orphan
+    root: support
+    path: "org.example.Sample"
+    expect: {rule: assoc.support, type: data.support, action: review, defaultSelected: false}
+  orphan-container:
+    scope: orphan
+    root: containers
+    path: "org.example.Sample"
+    expect: {rule: assoc.containers, type: data.container, action: review, defaultSelected: false}
+  assoc-vendor-ugreen-support:
+    scope: association
+    bundle: com.ugreen.pro.client
+    root: support
+    path: "com.ugreen.desktop"
+    expect: {rule: assoc.vendor-support, type: data.support, action: review, defaultSelected: false}

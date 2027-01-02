@@ -4,7 +4,7 @@ Panda 的扫描与清理规则源。生产规则只在这里编写。每个平�
 
 | 平台 | 最低引擎 | 发布文件 |
 | --- | --- | --- |
-| [macOS](darwin.yaml) | 16 | [darwin](releases/darwin/panda-rules.json) |
+| [macOS](darwin.yaml) | 17 | [darwin](releases/darwin/panda-rules.json) |
 | [Windows](windows.yaml) | 12 | [windows](releases/windows/panda-rules.json) · 只读验证 |
 | [Linux](linux.yaml) | 12 | [linux](releases/linux/panda-rules.json) · 只读验证 |
 
@@ -67,9 +67,11 @@ types:
 
 Windows 和 Linux 的清单使用 `inspectionOnly: true`，将共享规则的 `review` 收窄到 `inspect` 并取消默认勾选。只读目标不启用应用管理和文件回收。共享片段改动后，核对并递增所有受影响平台的修订号。
 
-## 智能清理的应用缓存
+## 智能清理的应用缓存与应用关联
 
-macOS 修订 19 使用引擎 16。每条应用规则用 `appCache` 指定 Bundle ID，`under` 给出相对逻辑根的应用目录，`layout` 选择文件格式。应用须唯一安装并已退出，文件还要通过本机占用、身份和排除项检查。
+macOS 修订 20 使用引擎 17。每条应用规则用 `appCache` 指定 Bundle ID，`under` 给出相对逻辑根的应用目录，`layout` 选择文件格式。应用须唯一安装并已退出，文件还要通过本机占用、身份和排除项检查。
+
+- 引擎 17 在 `policy.associations` 下新增 `byHost`、`cookies`、`groupContainers`、`scripts` 和 `launchAgents` 五个 macOS 关联根，并开放 `assoc.support`、`assoc.containers`、`assoc.shipit`、`assoc.byhost` 与 `assoc.launch-agents` 的残留扫描（高风险项默认不勾选，客户端强制禁止 `scripts` 与 `groupContainers` 启用 `orphan: true`，`launchAgents` 残留仅在目标可执行文件确认缺失时出现）。
 
 - `chromiumSparse` 在 `caches` 下识别浏览器配置中的 `Cache/Cache_Data/<16 位小写十六进制键>_s`。与原有网页缓存分开勾选。
 - `chromiumPackages` 在 `appSupport` 下只匹配 `component_crx_cache` 和 `extensions_crx_cache` 的直属文件，文件名为 64 位小写十六进制键。当前保留最近 30 天的数据。可配置 `exclude: [[extensions_crx_cache]]` 只统计组件下载包。

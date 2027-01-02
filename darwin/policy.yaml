@@ -213,7 +213,7 @@ policy:
       type: cache.application.updater
       action: review
       defaultSelected: true
-      orphan: false
+      orphan: true
       permission: associated
       description: 应用自动更新缓存。
       translations:
@@ -287,13 +287,37 @@ policy:
       description: 移走后会重置应用设置。
       translations:
         en: {description: "Removing preferences will reset app settings."}
+    - id: assoc.cookies-legacy
+      root: cookies
+      selector: bundle
+      suffix: .binarycookies
+      type: configuration.loginState
+      action: review
+      defaultSelected: false
+      orphan: false
+      permission: associated
+      description: 旧版 Cookie 存储，移走后可能导致退出登录。
+      translations:
+        en: {description: "Removing legacy cookies may sign you out."}
+    - id: assoc.byhost
+      root: byHost
+      selector: bundle
+      suffix: .plist
+      type: configuration.preferences
+      action: review
+      defaultSelected: false
+      orphan: true
+      permission: associated
+      description: 本机专属偏好设置，移走后会重置对应设置。
+      translations:
+        en: {description: "Removing host-specific preferences resets those app settings."}
     - id: assoc.support
       root: support
       selector: bundle
       type: data.support
       action: review
       defaultSelected: false
-      orphan: false
+      orphan: true
       permission: associated
       description: 应用支持数据，可能包含未同步的本地数据。
       translations:
@@ -304,11 +328,45 @@ policy:
       type: data.container
       action: review
       defaultSelected: false
-      orphan: false
+      orphan: true
       permission: associated
       description: 沙盒容器可能包含本地文档和设置，请先确认已有备份。
       translations:
         en: {description: "The sandbox may contain local documents and settings. Check that you have a backup."}
+    - id: assoc.group-containers
+      root: groupContainers
+      selector: bundle
+      type: data.container
+      action: review
+      defaultSelected: false
+      orphan: false
+      permission: associated
+      description: 应用组共享容器，可能包含本地文档和设置，请先确认已有备份。
+      translations:
+        en: {description: "Group containers may hold local documents and settings. Check that you have a backup."}
+    - id: assoc.scripts
+      root: scripts
+      selector: bundle
+      type: data.support
+      action: review
+      defaultSelected: false
+      orphan: false
+      permission: associated
+      description: 应用沙盒脚本目录，移走后相关自定义脚本需重新配置。
+      translations:
+        en: {description: "Removing app scripts may require setting up custom scripts again."}
+    - id: assoc.launch-agents
+      root: launchAgents
+      selector: bundle
+      suffix: .plist
+      type: configuration
+      action: review
+      defaultSelected: false
+      orphan: true
+      permission: associated
+      description: 用户登录启动代理，移走后该应用将不再随登录自动启动。
+      translations:
+        en: {description: "Removing this launch agent stops the app from starting automatically at login."}
     - id: assoc.vendor-caches
       root: caches
       splitFileExtensions: [.cache, .tmp, .thumb, .blob]
@@ -400,6 +458,7 @@ policy:
     com.postmanlabs.mac: {"support": [["Postman"]]}
     com.anthropic.claudefordesktop: {"support": [["Claude"]], "logs": [["Claude"]]}
     com.electron.lark: {"caches": [["LarkShell"]], "support": [["LarkShell"]]}
+    com.ugreen.pro.client: {"support": [["com.ugreen.desktop"]]}
     com.jetbrains.goland: {"caches": [["JetBrains", "GoLand"]], "support": [["JetBrains", "GoLand"]], "logs": [["JetBrains", "GoLand"]], "versioned": true}
     com.jetbrains.intellij: {"caches": [["JetBrains", "IntelliJIdea"]], "support": [["JetBrains", "IntelliJIdea"]], "logs": [["JetBrains", "IntelliJIdea"]], "versioned": true}
     com.jetbrains.intellij.ce: {"caches": [["JetBrains", "IdeaIC"]], "support": [["JetBrains", "IdeaIC"]], "logs": [["JetBrains", "IdeaIC"]], "versioned": true}

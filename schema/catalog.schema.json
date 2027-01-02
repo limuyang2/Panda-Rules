@@ -93,6 +93,12 @@
   },
   "allOf": [
     {
+      "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 17}}},
+      "else": {"properties": {"policy": {"properties": {"associations": {"items": {
+        "properties": {"root": {"not": {"enum": ["byHost", "scripts", "groupContainers", "launchAgents", "cookies"]}}}
+      }}}}}}
+    },
+    {
       "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 16}}},
       "else": {"properties": {"rules": {"additionalProperties": {
         "properties": {"layout": {"not": {"enum": ["chromiumSparse", "chromiumPackages"]}}}
@@ -481,10 +487,15 @@
                   "support",
                   "logs",
                   "preferences",
+                  "byHost",
                   "savedState",
                   "http",
+                  "cookies",
                   "webkit",
-                  "containers"
+                  "containers",
+                  "groupContainers",
+                  "scripts",
+                  "launchAgents"
                 ]
               },
               "selector": {"enum": ["bundle", "name", "vendor"]},
