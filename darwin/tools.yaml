@@ -113,11 +113,12 @@ rules:
     effect: "download"
     permission: "tools"
     owner: "Yarn"
-    processes: ["yarn", "yarnpkg"]
+    activity: files
+    linkReview: files
     name: Yarn 包缓存
-    description: 识别 ~/Library/Caches/Yarn 中的版本化依赖缓存。
+    description: 识别 ~/Library/Caches/Yarn 中的版本化依赖缓存，仅核对普通文件并保留符号链接。
     translations:
-      en: {name: "Yarn package cache", description: "Finds versioned dependency caches in ~/Library/Caches/Yarn."}
+      en: {name: "Yarn package cache", description: "Finds versioned dependency caches in ~/Library/Caches/Yarn. Reviews ordinary files only and keeps symbolic links."}
     mode: inventory
     root: yarnCache
     under: []
@@ -490,8 +491,8 @@ rules:
     root: tool.pnpm-metadata
     base: caches
     location: ["pnpm"]
-    children: ["metadata", "metadata-v1.1", "metadata-v1.2", "metadata-v1.3"]
-    processes: ["pnpm", "pnpx", "node"]
+    children: ["metadata", "metadata-v1.1", "metadata-v1.2", "metadata-v1.3", "v12"]
+    activity: files
     under: []
     source: "Mole v1.78.0 dev.sh:921-924"
     mode: inventory

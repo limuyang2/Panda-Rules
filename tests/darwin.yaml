@@ -140,10 +140,10 @@ cases:
     root: downloads
     path: "nested/Fixture.pkg"
     expect: miss
-  protected-update:
+  protected-account:
     scope: inventory
     root: caches
-    path: "t3code-updater/pending/update.zip"
+    path: "Dew/Accounts/token.db"
     expect: miss
   unprotected-neighbor:
     scope: inventory
@@ -763,3 +763,64 @@ cases:
     root: support
     path: "com.ugreen.desktop"
     expect: {rule: assoc.vendor-support, type: data.support, action: review, defaultSelected: false}
+  electron-updater-root-zip:
+    scope: smart
+    root: caches
+    path: "@sampledesktop-updater/update.zip"
+    expect: {rule: cache.electron-updater, type: download.update, action: review, defaultSelected: false}
+  electron-updater-pending-zip:
+    scope: smart
+    root: caches
+    path: "@sampledesktop-updater/pending/Sample-4.2.4-mac-arm64.zip"
+    expect: {rule: cache.electron-updater, type: download.update, action: review, defaultSelected: false}
+  electron-updater-plain-pending:
+    scope: smart
+    root: caches
+    path: "sample-updater/pending/Sample-0.1.18-arm64.zip"
+    expect: {rule: cache.electron-updater, type: download.update, action: review, defaultSelected: false}
+  electron-updater-info-json-kept:
+    scope: smart
+    root: caches
+    path: "@sampledesktop-updater/pending/update-info.json"
+    expect: miss
+  electron-updater-other-root-zip-kept:
+    scope: smart
+    root: caches
+    path: "@sampledesktop-updater/other.zip"
+    expect: miss
+  electron-updater-nested-zip-kept:
+    scope: smart
+    root: caches
+    path: "@sampledesktop-updater/pending/sub/Sample-4.2.4-mac-arm64.zip"
+    expect: miss
+  electron-updater-non-updater-dir-kept:
+    scope: smart
+    root: caches
+    path: "org.example.App/update.zip"
+    expect: miss
+  electron-updater-partial-kept:
+    scope: smart
+    root: caches
+    path: "sample-updater/pending/Sample-0.1.18-arm64.zip.partial"
+    expect: miss
+  pnpm-metadata-v13:
+    scope: tool
+    root: tool.pnpm-metadata
+    path: "metadata-v1.3/registry.npmjs.org/pkg.json"
+    expect: {rule: tool.pnpm-metadata, type: cache.tool, action: review, defaultSelected: false}
+  pnpm-metadata-v12:
+    scope: tool
+    root: tool.pnpm-metadata
+    path: "v12/metadata/pkg.jsonl"
+    expect: {rule: tool.pnpm-metadata, type: cache.tool, action: review, defaultSelected: false}
+  pnpm-metadata-dlx-protected:
+    scope: tool
+    root: tool.pnpm-metadata
+    path: "dlx/pkg/index.js"
+    expect: miss
+  yarn-cache-linked:
+    scope: tool
+    root: yarnCache
+    path: "v6/npm-pkg/index.js"
+    linked: true
+    expect: {rule: yarn.cache, type: cache.tool, action: review, defaultSelected: false}

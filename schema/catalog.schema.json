@@ -93,6 +93,15 @@
   },
   "allOf": [
     {
+      "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 18}}},
+      "else": {"properties": {
+        "policy": {"properties": {"electronUpdater": false}},
+        "rules": {"additionalProperties": {
+          "properties": {"layout": {"not": {"const": "electronUpdater"}}}
+        }}
+      }}
+    },
+    {
       "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 17}}},
       "else": {"properties": {"policy": {"properties": {"associations": {"items": {
         "properties": {"root": {"not": {"enum": ["byHost", "scripts", "groupContainers", "launchAgents", "cookies"]}}}
@@ -236,7 +245,8 @@
               "associations": {"maxItems": 0},
               "vendors": {"maxProperties": 0},
               "analysis": {"properties": {"action": {"const": "inspect"}, "installers": {"maxItems": 0}}},
-              "orphans": false
+              "orphans": false,
+              "electronUpdater": false
             }
           },
           "rules": {"additionalProperties": {"$ref": "#/$defs/portableRule"}},
@@ -324,6 +334,25 @@
               "uniqueItems": true,
               "items": {"$ref": "#/$defs/path"}
             }
+          }
+        },
+        "electronUpdater": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dirSuffixes", "pendingDir", "manifestFile", "rootArchives", "archTokens", "prereleaseTags"],
+          "properties": {
+            "dirSuffixes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "uniqueItems": true,
+              "items": {"$ref": "#/$defs/text", "maxLength": 48}
+            },
+            "pendingDir": {"$ref": "#/$defs/segment"},
+            "manifestFile": {"$ref": "#/$defs/segment"},
+            "rootArchives": {"$ref": "#/$defs/componentNames"},
+            "archTokens": {"$ref": "#/$defs/componentNames"},
+            "prereleaseTags": {"$ref": "#/$defs/componentNames"}
           }
         },
         "sections": {
@@ -781,7 +810,8 @@
             "spotify",
             "iina",
             "codex",
-            "t3Preview"
+            "t3Preview",
+            "electronUpdater"
           ]
         },
         "base": {"enum": ["caches", "userCache", "dart", "nuget"]},
@@ -903,6 +933,21 @@
       },
       "allOf": [
         {
+          "if": {"required": ["layout"], "properties": {"layout": {"const": "electronUpdater"}}},
+          "then": {
+            "required": ["smart"],
+            "properties": {
+              "smart": {"const": true},
+              "root": {"const": "caches"},
+              "recursive": {"const": true},
+              "under": {"maxItems": 0},
+              "appCache": false,
+              "appId": false,
+              "match": {"required": ["extensions"]}
+            }
+          }
+        },
+        {
           "if": {"required": ["layout"], "properties": {"layout": {"const": "chromiumSparse"}}},
           "then": {"required": ["appCache"], "properties": {"root": {"const": "caches"}, "recursive": {"const": true}}}
         },
@@ -940,7 +985,7 @@
           "if": {"required": ["smart"]},
           "then": {
             "properties": {"mode": {"const": "inventory"}, "root": {"enum": ["logs", "caches", "appSupport"]}},
-            "if": {"required": ["appCache"]},
+            "if": {"anyOf": [{"required": ["appCache"]}, {"required": ["layout"], "properties": {"layout": {"const": "electronUpdater"}}}]},
             "else": {
               "properties": {
                 "root": {"enum": ["logs", "caches"]},

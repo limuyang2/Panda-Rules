@@ -79,6 +79,26 @@ rules:
       extensions: [.dmg, .pkg]
       olderThanDays: 30
 
+  cache.electron-updater:
+    type: download.update
+    action: review
+    defaultSelected: false
+    effect: "download"
+    permission: "apps"
+    section: "updates"
+    name: Electron 已安装更新包
+    description: 检查已退出应用的 Electron 更新缓存，仅核对已安装或更旧版本的更新包，保留待安装的新版本。
+    translations:
+      en: {name: "Installed Electron updates", description: "Checks Electron updater caches for closed apps. Keeps pending newer updates and removes only installed or older archives."}
+    mode: inventory
+    smart: true
+    layout: electronUpdater
+    root: caches
+    under: []
+    recursive: true
+    match:
+      extensions: [.zip]
+
   downloads.installers:
     type: download.installer
     action: review

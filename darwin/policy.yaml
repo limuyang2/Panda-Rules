@@ -9,6 +9,13 @@ policy:
     sourceExtensions: [.java, .kt, .kts, .swift, .c, .cpp, .h, .hpp, .m, .mm, .rs, .py, .go]
     generatedSources: [generated, intermediates, tmp, kotlin, kspCaches, kotlin-multiplatform-resources, xcode-frameworks, bin]
     outputPaths: [[classes], [tmp, kotlin-classes], [intermediates]]
+  electronUpdater:
+    dirSuffixes: ["-updater"]
+    pendingDir: "pending"
+    manifestFile: "update-info.json"
+    rootArchives: ["update.zip"]
+    archTokens: ["apple-silicon", "universal", "silicon", "darwin", "arm64", "x86_64", "amd64", "intel", "osx", "mac", "x64"]
+    prereleaseTags: ["alpha", "beta", "rc", "pre", "canary", "dev", "nightly", "next", "preview", "insiders", "snapshot"]
   permissions:
     apps: "需要读取应用清单和对应缓存目录以核对归属。请先退出相关应用。"
     logs: "需要读取应用日志和诊断目录。无权读取的位置会跳过，可在系统设置中检查访问权限。"
@@ -61,11 +68,11 @@ policy:
         en: {name: "Thumbnails & temp", description: "Thumbnails and temporary files older than 30 days from closed apps."}
     - id: updates
       name: 旧版应用更新包
-      description: 已低于当前安装版本的 Sparkle 更新包
+      description: 已低于当前版本的 Sparkle 及已安装的 Electron 更新包
       symbol: shippingbox
       tone: amber
       translations:
-        en: {name: "Old app updates", description: "Sparkle downloads older than the installed build."}
+        en: {name: "Old app updates", description: "Superseded Sparkle and already-installed Electron updater downloads."}
     - id: logs
       name: 30 天前旧日志
       description: 过期应用日志、编辑器会话日志与崩溃报告
