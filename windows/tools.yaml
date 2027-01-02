@@ -10,10 +10,7 @@ rules:
     action: inspect
     defaultSelected: false
     permission: tools
-    mode: inventory
     root: tool.directx
     base: caches
     location: ["D3DSCache"]
-    under: []
     recursive: true
-    match: {}

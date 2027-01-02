@@ -13,16 +13,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.tencent.xinWeChat"
     root: caches
     under: ["com.tencent.xinWeChat"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:1181"
+    # source: Mole v1.78.0 app_caches.sh:1181
 
   network.wecom:
     name: 企业微信旧网络缓存
@@ -35,16 +33,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.tencent.WeWorkMac"
     root: caches
     under: ["com.tencent.WeWorkMac"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:1188"
+    # source: Mole v1.78.0 app_caches.sh:1188
 
   network.teams:
     name: Microsoft Teams 旧网络缓存
@@ -57,16 +53,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.microsoft.teams2"
     root: caches
     under: ["com.microsoft.teams2"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:1184"
+    # source: Mole v1.78.0 app_caches.sh:1184
 
   network.whatsapp:
     name: WhatsApp 旧网络缓存
@@ -79,16 +73,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "net.whatsapp.WhatsApp"
     root: caches
     under: ["net.whatsapp.WhatsApp"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:1185"
+    # source: Mole v1.78.0 app_caches.sh:1185
 
   network.ding-express:
     name: 钉钉专属版旧网络缓存
@@ -101,16 +93,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "dd.work.exclusive4aliding"
     root: caches
     under: ["dd.work.exclusive4aliding"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:1213"
+    # source: Mole v1.78.0 app_caches.sh:1213
 
   network.notion:
     name: Notion 旧网络缓存
@@ -123,16 +113,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "notion.id"
     root: caches
     under: ["notion.id"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2424"
+    # source: Mole v1.78.0 app_caches.sh:2424
 
   network.obsidian:
     name: Obsidian 旧网络缓存
@@ -145,16 +133,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "md.obsidian"
     root: caches
     under: ["md.obsidian"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2425"
+    # source: Mole v1.78.0 app_caches.sh:2425
 
   network.todoist:
     name: Todoist 旧网络缓存
@@ -167,16 +153,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.todoist.mac.Todoist"
     root: caches
     under: ["com.todoist.mac.Todoist"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2277"
+    # source: Mole v1.78.0 app_caches.sh:2277
 
   network.spark:
     name: Spark 邮件旧网络缓存
@@ -189,16 +173,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.readdle.smartemail-Mac"
     root: caches
     under: ["com.readdle.smartemail-Mac"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2272"
+    # source: Mole v1.78.0 app_caches.sh:2272
 
   network.miaoyan:
     name: 妙言旧网络缓存
@@ -211,16 +193,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.tw93.MiaoYan"
     root: caches
     under: ["com.tw93.MiaoYan"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2077"
+    # source: Mole v1.78.0 app_caches.sh:2077
 
   network.flomo:
     name: flomo 旧网络缓存
@@ -233,16 +213,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.flomoapp.mac"
     root: caches
     under: ["com.flomoapp.mac"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2082"
+    # source: Mole v1.78.0 app_caches.sh:2082
 
   network.filo:
     name: Filo 旧网络缓存
@@ -255,16 +233,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.filo.client"
     root: caches
     under: ["com.filo.client"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2081"
+    # source: Mole v1.78.0 app_caches.sh:2081
 
 
   # 数据库、接口调试与开发应用
@@ -279,16 +255,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.sequel-ace.sequel-ace"
     root: caches
     under: ["com.sequel-ace.sequel-ace"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 dev.sh:5470"
+    # source: Mole v1.78.0 dev.sh:5470
 
   network.sequel-pro:
     name: Sequel Pro 旧网络缓存
@@ -301,16 +275,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.eggerapps.Sequel-Pro"
     root: caches
     under: ["com.eggerapps.Sequel-Pro"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 dev.sh:5471"
+    # source: Mole v1.78.0 dev.sh:5471
 
   network.redisinsight:
     name: Redis Insight 旧网络缓存
@@ -323,16 +295,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.redis.RedisInsight"
     root: caches
     under: ["com.redis.RedisInsight"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 dev.sh:5475"
+    # source: Mole v1.78.0 dev.sh:5475
 
   network.postman:
     name: Postman 旧网络缓存
@@ -345,16 +315,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.postmanlabs.mac"
     root: caches
     under: ["com.postmanlabs.mac"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 dev.sh:5576"
+    # source: Mole v1.78.0 dev.sh:5576
 
   network.insomnia:
     name: Insomnia 旧网络缓存
@@ -367,16 +335,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.konghq.insomnia"
     root: caches
     under: ["com.konghq.insomnia"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 dev.sh:5578"
+    # source: Mole v1.78.0 dev.sh:5578
 
   network.tableplus:
     name: TablePlus 旧网络缓存
@@ -389,16 +355,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.tinyapp.TablePlus"
     root: caches
     under: ["com.tinyapp.TablePlus"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 dev.sh:5579"
+    # source: Mole v1.78.0 dev.sh:5579
 
   network.paw:
     name: Paw 旧网络缓存
@@ -411,16 +375,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.getpaw.Paw"
     root: caches
     under: ["com.getpaw.Paw"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 dev.sh:5580"
+    # source: Mole v1.78.0 dev.sh:5580
 
   network.charles:
     name: Charles 旧网络缓存
@@ -433,16 +395,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.charlesproxy.charles"
     root: caches
     under: ["com.charlesproxy.charles"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 dev.sh:5581"
+    # source: Mole v1.78.0 dev.sh:5581
 
   network.proxyman:
     name: Proxyman 旧网络缓存
@@ -455,16 +415,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.proxyman.NSProxy"
     root: caches
     under: ["com.proxyman.NSProxy"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 dev.sh:5582"
+    # source: Mole v1.78.0 dev.sh:5582
 
   network.mongodb-compass:
     name: MongoDB Compass 旧网络缓存
@@ -477,16 +435,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.mongodb.compass"
     root: caches
     under: ["com.mongodb.compass"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 dev.sh:7372"
+    # source: Mole v1.78.0 dev.sh:7372
 
   network.github-desktop:
     name: GitHub Desktop 旧网络缓存
@@ -499,16 +455,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.github.GitHubDesktop"
     root: caches
     under: ["com.github.GitHubDesktop"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 dev.sh:7373"
+    # source: Mole v1.78.0 dev.sh:7373
 
 
   # 浏览器的独立网络缓存
@@ -523,16 +477,14 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.microsoft.edgemac"
     root: caches
     under: ["com.microsoft.edgemac"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2554"
+    # source: Mole v1.78.0 user.sh:2554
 
   network.arc:
     name: Arc 旧网络缓存
@@ -545,16 +497,14 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "company.thebrowser.Browser"
     root: caches
     under: ["company.thebrowser.Browser"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2559"
+    # source: Mole v1.78.0 user.sh:2559
 
   network.dia:
     name: Dia 旧网络缓存
@@ -567,16 +517,14 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "company.thebrowser.dia"
     root: caches
     under: ["company.thebrowser.dia"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2598"
+    # source: Mole v1.78.0 user.sh:2598
 
   network.vivaldi:
     name: Vivaldi 旧网络缓存
@@ -589,16 +537,14 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.vivaldi.Vivaldi"
     root: caches
     under: ["com.vivaldi.Vivaldi"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2714"
+    # source: Mole v1.78.0 user.sh:2714
 
   network.orion:
     name: Orion 旧网络缓存
@@ -611,16 +557,14 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.kagi.kagimacOS"
     root: caches
     under: ["com.kagi.kagimacOS"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2734"
+    # source: Mole v1.78.0 user.sh:2734
 
   network.qq-browser:
     name: QQ 浏览器旧网络缓存
@@ -633,16 +577,14 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.tencent.QQBrowser3"
     root: caches
     under: ["com.tencent.QQBrowser3"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2742"
+    # source: Mole v1.78.0 user.sh:2742
 
 
   # 设计、影音与游戏
@@ -657,16 +599,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "net.telestream.screenflow10"
     root: caches
     under: ["net.telestream.screenflow10"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:1377"
+    # source: Mole v1.78.0 app_caches.sh:1377
 
   network.cinema4d:
     name: Cinema 4D 旧网络缓存
@@ -679,16 +619,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.maxon.cinema4d"
     root: caches
     under: ["com.maxon.cinema4d"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:1996"
+    # source: Mole v1.78.0 app_caches.sh:1996
 
   network.plex:
     name: Plex 旧网络缓存
@@ -701,16 +639,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "tv.plex.player.desktop"
     root: caches
     under: ["tv.plex.player.desktop"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2103"
+    # source: Mole v1.78.0 app_caches.sh:2103
 
   network.kugou:
     name: 酷狗音乐旧网络缓存
@@ -723,16 +659,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.kugou.mac"
     root: caches
     under: ["com.kugou.mac"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2116"
+    # source: Mole v1.78.0 app_caches.sh:2116
 
   network.kuwo:
     name: 酷我音乐旧网络缓存
@@ -745,16 +679,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.kuwo.mac"
     root: caches
     under: ["com.kuwo.mac"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2117"
+    # source: Mole v1.78.0 app_caches.sh:2117
 
   network.vlc:
     name: VLC 旧网络缓存
@@ -767,16 +699,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "org.videolan.vlc"
     root: caches
     under: ["org.videolan.vlc"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2122"
+    # source: Mole v1.78.0 app_caches.sh:2122
 
   network.iqiyi:
     name: 爱奇艺旧网络缓存
@@ -789,16 +719,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.iqiyi.player"
     root: caches
     under: ["com.iqiyi.player"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2124"
+    # source: Mole v1.78.0 app_caches.sh:2124
 
   network.tencent-video:
     name: 腾讯视频旧网络缓存
@@ -811,16 +739,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.tencent.tenvideo"
     root: caches
     under: ["com.tencent.tenvideo"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2125"
+    # source: Mole v1.78.0 app_caches.sh:2125
 
   network.bilibili:
     name: 哔哩哔哩旧网络缓存
@@ -833,16 +759,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "tv.danmaku.bili"
     root: caches
     under: ["tv.danmaku.bili"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2133"
+    # source: Mole v1.78.0 app_caches.sh:2133
 
   network.steam:
     name: Steam 旧网络缓存
@@ -855,16 +779,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.valvesoftware.steam"
     root: caches
     under: ["com.valvesoftware.steam"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2219"
+    # source: Mole v1.78.0 app_caches.sh:2219
 
   network.epic:
     name: Epic Games Launcher 旧网络缓存
@@ -877,16 +799,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.epicgames.EpicGamesLauncher"
     root: caches
     under: ["com.epicgames.EpicGamesLauncher"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2227"
+    # source: Mole v1.78.0 app_caches.sh:2227
 
   network.battle-net:
     name: 战网旧网络缓存
@@ -899,16 +819,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.blizzard.Battle.net"
     root: caches
     under: ["com.blizzard.Battle.net"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2228"
+    # source: Mole v1.78.0 app_caches.sh:2228
 
   network.gog:
     name: GOG Galaxy 旧网络缓存
@@ -921,16 +839,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.gog.galaxy"
     root: caches
     under: ["com.gog.galaxy"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2233"
+    # source: Mole v1.78.0 app_caches.sh:2233
 
 
   # 终端、翻译、截图和下载
@@ -945,16 +861,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "dev.warp.Warp-Stable"
     root: caches
     under: ["dev.warp.Warp-Stable"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2287"
+    # source: Mole v1.78.0 app_caches.sh:2287
 
   network.ghostty:
     name: Ghostty 旧网络缓存
@@ -967,16 +881,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.mitchellh.ghostty"
     root: caches
     under: ["com.mitchellh.ghostty"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2290"
+    # source: Mole v1.78.0 app_caches.sh:2290
 
   network.youdao:
     name: 有道词典旧网络缓存
@@ -989,16 +901,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.youdao.YoudaoDict"
     root: caches
     under: ["com.youdao.YoudaoDict"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2260"
+    # source: Mole v1.78.0 app_caches.sh:2260
 
   network.bob:
     name: Bob 旧网络缓存
@@ -1011,16 +921,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.bob-build.Bob"
     root: caches
     under: ["com.bob-build.Bob"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2262"
+    # source: Mole v1.78.0 app_caches.sh:2262
 
   network.xnip:
     name: Xnip 旧网络缓存
@@ -1033,16 +941,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.xnipapp.xnip"
     root: caches
     under: ["com.xnipapp.xnip"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2268"
+    # source: Mole v1.78.0 app_caches.sh:2268
 
   network.transmission:
     name: Transmission 旧网络缓存
@@ -1055,16 +961,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "org.m0k.transmission"
     root: caches
     under: ["org.m0k.transmission"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2145"
+    # source: Mole v1.78.0 app_caches.sh:2145
 
   network.qbittorrent:
     name: qBittorrent 旧网络缓存
@@ -1077,16 +981,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.qbittorrent.qBittorrent"
     root: caches
     under: ["com.qbittorrent.qBittorrent"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2146"
+    # source: Mole v1.78.0 app_caches.sh:2146
 
   network.unarchiver:
     name: The Unarchiver 旧网络缓存
@@ -1099,16 +1001,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "cx.c3.theunarchiver"
     root: caches
     under: ["cx.c3.theunarchiver"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 app_caches.sh:2440"
+    # source: Mole v1.78.0 app_caches.sh:2440
 
   # 仅检查以应用标识命名的 URLCache 目录。新增网络缓存默认手选。
   network.easydict:
@@ -1122,16 +1022,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.izual.Easydict"
     root: caches
     under: ["com.izual.Easydict"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Easydict CFBundleIdentifier and URLCache fsCachedData layout"
+    # source: Easydict CFBundleIdentifier and URLCache fsCachedData layout
 
   network.iina:
     name: "IINA 旧网络缓存"
@@ -1144,16 +1042,14 @@ rules:
     effect: download
     permission: apps
     section: apps
-    mode: inventory
     smart: true
     appCache: "com.colliderli.iina"
     root: caches
     under: ["com.colliderli.iina"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "IINA CFBundleIdentifier and URLCache fsCachedData layout"
+    # source: IINA CFBundleIdentifier and URLCache fsCachedData layout
 
   network.codex:
     name: "Codex 旧网络缓存"
@@ -1166,13 +1062,11 @@ rules:
     effect: download
     permission: apps
     section: editors
-    mode: inventory
     smart: true
     appCache: "com.openai.codex"
     root: caches
     under: ["com.openai.codex"]
     layout: url
-    exclude: [["WebKit"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Codex CFBundleIdentifier and URLCache fsCachedData layout"
+    # source: Codex CFBundleIdentifier and URLCache fsCachedData layout

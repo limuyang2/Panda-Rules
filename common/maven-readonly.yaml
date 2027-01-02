@@ -8,13 +8,10 @@ rules:
     permission: "tools"
     owner: "Maven"
     reason: "本地仓库可能包含未发布的构件，无法保证重新下载。"
-    source: "Mole v1.78.0 dev.sh:3832-3841"
+    # source: Mole v1.78.0 dev.sh:3832-3841
     name: Maven 本地仓库缓存
     description: 仅统计 Maven 本地仓库，保留私有依赖和本地发布的构件。
     translations:
       en: {reason: "May contain unpublished artifacts that cannot be downloaded again.", name: "Maven local repository", description: "Measures the local Maven repository only. Keeps private dependencies and locally published artifacts."}
-    mode: inventory
     root: mavenCache
-    under: []
     recursive: true
-    match: {}

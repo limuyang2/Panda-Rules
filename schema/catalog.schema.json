@@ -93,6 +93,16 @@
   },
   "allOf": [
     {
+      "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 19}}},
+      "else": {"properties": {
+        "policy": {"properties": {
+          "electronUpdater": {"properties": {"cleanManifest": false}},
+          "projects": {"items": {"properties": {"processes": {"items": {"not": {"pattern": "\\*"}}}}}}
+        }},
+        "rules": {"additionalProperties": {"properties": {"processes": {"items": {"not": {"pattern": "\\*"}}}}}}
+      }}
+    },
+    {
       "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 18}}},
       "else": {"properties": {
         "policy": {"properties": {"electronUpdater": false}},
@@ -194,10 +204,14 @@
             "additionalProperties": {
               "if": {"properties": {"root": {"$ref": "#/$defs/sharedToolRoot"}}},
               "then": {
-                "required": ["reason"],
                 "properties": {"under": {"maxItems": 0}, "recursive": {"const": true}},
-                "if": {"properties": {"action": {"const": "review"}}},
-                "then": {"anyOf": [{"required": ["processes"]}, {"required": ["activity"]}]}
+                "allOf": [
+                  {
+                    "if": {"properties": {"action": {"const": "review"}}},
+                    "then": {"oneOf": [{"required": ["processes"]}, {"required": ["activity"]}]},
+                    "else": {"required": ["reason"]}
+                  }
+                ]
               }
             }
           },
@@ -207,9 +221,14 @@
                 "items": {
                   "if": {"properties": {"layout": {"$ref": "#/$defs/gradleSummary"}}},
                   "then": {
-                    "required": ["reason", "outputs"],
-                    "if": {"properties": {"action": {"const": "review"}}},
-                    "then": {"required": ["activity"]}
+                    "required": ["outputs"],
+                    "allOf": [
+                      {
+                        "if": {"properties": {"action": {"const": "review"}}},
+                        "then": {"required": ["activity"]},
+                        "else": {"required": ["reason"]}
+                      }
+                    ]
                   }
                 }
               }
@@ -350,6 +369,7 @@
             },
             "pendingDir": {"$ref": "#/$defs/segment"},
             "manifestFile": {"$ref": "#/$defs/segment"},
+            "cleanManifest": {"type": "boolean"},
             "rootArchives": {"$ref": "#/$defs/componentNames"},
             "archTokens": {"$ref": "#/$defs/componentNames"},
             "prereleaseTags": {"$ref": "#/$defs/componentNames"}
@@ -432,7 +452,6 @@
               },
               "activity": {"const": "files"},
               "layout": {"enum": ["artifact", "gradle", "gradleCache", "gradleLocal", "gradleOutputs", "gradleRelease", "xcode"]},
-              "source": {"$ref": "#/$defs/text"},
               "markers": {
                 "type": "array",
                 "minItems": 1,
@@ -453,7 +472,7 @@
                 "minItems": 1,
                 "maxItems": 24,
                 "uniqueItems": true,
-                "items": {"type": "string", "pattern": "^[a-zA-Z0-9._+-]{1,96}$", "not": {"pattern": "[^a-zA-Z0-9._+-]"}}
+                "items": {"type": "string", "pattern": "^([a-zA-Z0-9._+-]{1,96}|[a-zA-Z0-9._+-]{4,95}\\*)$", "not": {"pattern": "[^a-zA-Z0-9._+*-]"}}
               },
               "extensions": {
                 "type": "array",
@@ -490,7 +509,15 @@
                 "if": {"properties": {"defaultSelected": {"const": true}}},
                 "then": {"properties": {"action": {"const": "review"}}}
               },
-              {"if": {"properties": {"action": {"const": "protect"}}}, "then": {"required": ["reason"]}}
+              {"if": {"properties": {"action": {"const": "protect"}}}, "then": {"required": ["reason"]}},
+              {
+                "if": {"properties": {"action": {"const": "review"}}},
+                "else": {"properties": {"processes": false}}
+              },
+              {
+                "if": {"properties": {"action": {"const": "review"}, "layout": {"not": {"const": "gradleCache"}}}},
+                "then": {"oneOf": [{"required": ["processes"]}, {"required": ["activity"]}]}
+              }
             ]
           }
         },
@@ -816,13 +843,12 @@
         },
         "base": {"enum": ["caches", "userCache", "dart", "nuget"]},
         "location": {"$ref": "#/$defs/path"},
-        "source": {"$ref": "#/$defs/text"},
         "processes": {
           "type": "array",
           "minItems": 1,
           "maxItems": 24,
           "uniqueItems": true,
-          "items": {"type": "string", "pattern": "^[a-zA-Z0-9._+-]{1,96}$", "not": {"pattern": "[^a-zA-Z0-9._+-]"}}
+          "items": {"type": "string", "pattern": "^([a-zA-Z0-9._+-]{1,96}|[a-zA-Z0-9._+-]{4,95}\\*)$", "not": {"pattern": "[^a-zA-Z0-9._+*-]"}}
         },
         "versionedChildren": {"$ref": "#/$defs/componentNames"},
         "components": {
@@ -963,19 +989,27 @@
             "then": {
               "properties": {"children": false, "under": {"maxItems": 0}, "recursive": {"const": true}},
               "if": {"properties": {"action": {"const": "review"}}},
-              "then": {"anyOf": [{"required": ["processes"]}, {"required": ["activity"]}]}
+              "then": {"oneOf": [{"required": ["processes"]}, {"required": ["activity"]}]}
             }
           }
         },
         {
           "if": {"required": ["linkReview"]},
           "then": {
-            "anyOf": [{"required": ["processes"]}, {"required": ["activity"]}],
+            "oneOf": [{"required": ["processes"]}, {"required": ["activity"]}],
             "properties": {
               "root": {"$ref": "#/$defs/toolRoot", "not": {"enum": ["goBuildCache", "goExecutableCache", "homebrewCache"]}},
               "recursive": {"const": true}
             }
           }
+        },
+        {
+          "if": {"properties": {"action": {"const": "review"}}},
+          "else": {"properties": {"processes": false}}
+        },
+        {
+          "if": {"properties": {"action": {"const": "review"}, "root": {"anyOf": [{"$ref": "#/$defs/toolRoot"}, {"$ref": "#/$defs/sdkRoot"}]}}},
+          "then": {"oneOf": [{"required": ["processes"]}, {"required": ["activity"]}]}
         },
         {
           "if": {"required": ["mixedShardReview"]},

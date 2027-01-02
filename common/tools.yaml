@@ -13,12 +13,8 @@ rules:
     description: 识别包内容和索引（content-v2、index-v5），不含临时文件、配置和 npx 环境。
     translations:
       en: {name: "npm package cache", description: "Finds package contents and indexes (content-v2 and index-v5). Excludes temporary files, settings and npx environments."}
-    mode: inventory
     root: npmCache
-    under: []
     recursive: true
-    match: {}
-    exclude: [[tmp]]
 
   go.build:
     type: cache.tool.build
@@ -27,17 +23,15 @@ rules:
     effect: "rebuild"
     permission: "tools"
     owner: "Go"
+    processes: ["go", "compile", "link"]
     name: Go 构建缓存
     description: 按分片识别默认 go-build 中的动作记录和输出文件，跳过模糊测试语料及其他目录。
     translations:
       en: {name: "Go build cache", description: "Finds action records and outputs by shard in the default go-build cache. Skips fuzz corpora and other folders."}
-    mode: inventory
     root: goBuildCache
     # 执行时只核对混合分片中的普通对象，保留可执行缓存目录。
     mixedShardReview: files
-    under: []
     recursive: true
-    match: {}
 
   pip.cache:
     type: cache.tool
@@ -47,15 +41,13 @@ rules:
     permission: "tools"
     owner: "pip"
     children: ["http", "http-v2", "wheels", "selfcheck"]
+    processes: ["pip", "pip3"]
     name: pip 包缓存
     description: 识别 Python pip 的 HTTP 与 wheel 缓存目录。
     translations:
       en: {name: "pip package cache", description: "Finds HTTP and wheel cache folders for Python pip."}
-    mode: inventory
     root: pipCache
-    under: []
     recursive: true
-    match: {}
 
   cargo.registry:
     type: cache.tool.dependency
@@ -64,15 +56,13 @@ rules:
     effect: "download"
     permission: "tools"
     owner: "Cargo"
+    processes: ["cargo", "rustc"]
     name: Cargo Crate 缓存
     description: 识别 ~/.cargo/registry/cache 中的已下载 crate 归档。
     translations:
       en: {name: "Cargo crate cache", description: "Finds downloaded crate archives in ~/.cargo/registry/cache."}
-    mode: inventory
     root: cargoCache
-    under: []
     recursive: true
-    match: {}
 
   android.cache:
     type: cache.tool
@@ -81,12 +71,10 @@ rules:
     effect: "rebuild"
     permission: "tools"
     owner: "Android SDK"
+    activity: files
     name: Android SDK 缓存
     description: 识别 ~/.android/cache 中的模拟器与工具缓存。
     translations:
       en: {name: "Android SDK cache", description: "Finds emulator and tool caches in ~/.android/cache."}
-    mode: inventory
     root: androidCache
-    under: []
     recursive: true
-    match: {}

@@ -69,9 +69,9 @@ Windows 和 Linux 的清单使用 `inspectionOnly: true`，将共享规则的 `r
 
 ## 智能清理的应用缓存与应用关联
 
-macOS 修订 21 使用引擎 18。每条应用规则用 `appCache` 指定 Bundle ID，`under` 给出相对逻辑根的应用目录，`layout` 选择文件格式。应用须唯一安装并已退出，文件还要通过本机占用、身份和排除项检查。
+macOS 修订 22 使用引擎 19。每条应用规则用 `appCache` 指定 Bundle ID，`under` 给出相对逻辑根的应用目录，`layout` 选择文件格式。应用须唯一安装并已退出，文件还要通过本机占用、身份和排除项检查。
 
-- 引擎 18 在 `darwin/policy.yaml` 的 `policy.electronUpdater` 中声明 `dirSuffixes`、`pendingDir`、`manifestFile`、`rootArchives`、`archTokens` 和 `prereleaseTags`，配合 `darwin/inventory.yaml` 的 `cache.electron-updater`（`layout: electronUpdater`，默认不勾选）完全由规则仓库驱动；客户端只负责读取已安装应用的 `app-update.yml` 核对归属、比对语义化版本（仅放行不高于当前已安装版本）及校验 SHA-512，自动保留待安装的新版本与清单文件。
+- 引擎 18 在 `darwin/policy.yaml` 的 `policy.electronUpdater` 中声明 `dirSuffixes`、`pendingDir`、`manifestFile`、`rootArchives`、`archTokens` 和 `prereleaseTags`，配合 `darwin/inventory.yaml` 的 `cache.electron-updater`（`layout: electronUpdater`，默认不勾选）完全由规则仓库驱动；引擎 19 新增 `cleanManifest: true` 允许在同批次归档移走后再延后清理已核验旧版本的 `manifestFile`，并将所有可核对工具、项目和 SDK 的占用策略（`processes` 精确名 / 尾缀 `*` 前缀或 `activity: files`）统一收口到规则仓库，移除客户端硬编码进程表及冗余的 `source` / 无效 `exclude` / `review` 死 `reason` 字段（Windows/Linux 同步升至修订 4，剔除降级后残留的 `processes`）。客户端负责读取已安装应用的 `app-update.yml` 核对归属、比对语义化版本（仅放行不高于当前已安装版本）及校验 SHA-512，自动保留待安装的新版本及未识别文件。
 - 引擎 17 在 `policy.associations` 下新增 `byHost`、`cookies`、`groupContainers`、`scripts` 和 `launchAgents` 五个 macOS 关联根，并开放 `assoc.support`、`assoc.containers`、`assoc.shipit`、`assoc.byhost` 与 `assoc.launch-agents` 的残留扫描（高风险项默认不勾选，客户端强制禁止 `scripts` 与 `groupContainers` 启用 `orphan: true`，`launchAgents` 残留仅在目标可执行文件确认缺失时出现）。
 
 - `chromiumSparse` 在 `caches` 下识别浏览器配置中的 `Cache/Cache_Data/<16 位小写十六进制键>_s`。与原有网页缓存分开勾选。

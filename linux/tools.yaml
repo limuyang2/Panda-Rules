@@ -10,10 +10,7 @@ rules:
     action: inspect
     defaultSelected: false
     permission: tools
-    mode: inventory
     root: tool.mesa
     base: caches
     location: ["mesa_shader_cache"]
-    under: []
     recursive: true
-    match: {}

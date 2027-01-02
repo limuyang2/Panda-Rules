@@ -16,6 +16,7 @@ projectTemplates:
     permission: "projects"
 
   project.web:
+    activity: files
     name: "Web 构建"
     layout: "artifact"
     markers: ["package.json"]
@@ -60,6 +61,7 @@ projectTemplates:
     permission: "projects"
 
   project.python-env:
+    activity: files
     name: "Python"
     layout: "artifact"
     markers: ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"]
@@ -74,6 +76,7 @@ projectTemplates:
     permission: "projects"
 
   project.python-cache:
+    activity: files
     name: "Python 缓存"
     layout: "artifact"
     markers: ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"]
@@ -133,6 +136,7 @@ projectTemplates:
     permission: "projects"
 
   project.zig:
+    activity: files
     name: "Zig"
     layout: "artifact"
     markers: ["build.zig", "build.zig.zon"]
@@ -186,7 +190,7 @@ projectTemplates:
     translations:
       en: {description: "The next Android native build must regenerate these intermediate files."}
     processes: ["ninja", "cmake", "clang", "clang++"]
-    source: "Mole v1.78.0 purge_shared.sh:50"
+    # source: Mole v1.78.0 purge_shared.sh:50
 
   project.terragrunt:
     name: "Terragrunt"
@@ -202,4 +206,4 @@ projectTemplates:
     description: "本地模块和依赖副本。"
     translations:
       en: {reason: "May contain local state. Size only.", description: "Local copies of modules and dependencies."}
-    source: "Mole v1.78.0 purge_shared.sh:31"
+    # source: Mole v1.78.0 purge_shared.sh:31

@@ -13,15 +13,13 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.google.Chrome"
     root: caches
     under: ["Google", "Chrome"]
     layout: chromiumSparse
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2492-2519, Chromium Simple Cache sparse entries"
+    # source: Mole v1.78.0 user.sh:2492-2519, Chromium Simple Cache sparse entries
 
   browser.chromium.sparse:
     name: "Chromium 分段网页缓存"
@@ -34,15 +32,13 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "org.chromium.Chromium"
     root: caches
     under: ["Chromium"]
     layout: chromiumSparse
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2545-2556, Chromium Simple Cache sparse entries"
+    # source: Mole v1.78.0 user.sh:2545-2556, Chromium Simple Cache sparse entries
 
   browser.edge.sparse:
     name: "Microsoft Edge 分段网页缓存"
@@ -55,15 +51,13 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.microsoft.edgemac"
     root: caches
     under: ["Microsoft Edge"]
     layout: chromiumSparse
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2557-2558, Chromium Simple Cache sparse entries"
+    # source: Mole v1.78.0 user.sh:2557-2558, Chromium Simple Cache sparse entries
 
   browser.brave.sparse:
     name: "Brave 分段网页缓存"
@@ -76,15 +70,13 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.brave.Browser"
     root: caches
     under: ["BraveSoftware", "Brave-Browser"]
     layout: chromiumSparse
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2628-2656, Chromium Simple Cache sparse entries"
+    # source: Mole v1.78.0 user.sh:2628-2656, Chromium Simple Cache sparse entries
 
   browser.arc.sparse:
     name: "Arc 分段网页缓存"
@@ -97,15 +89,13 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "company.thebrowser.Browser"
     root: caches
     under: ["Arc", "User Data"]
     layout: chromiumSparse
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2560-2583, Chromium Simple Cache sparse entries"
+    # source: Mole v1.78.0 user.sh:2560-2583, Chromium Simple Cache sparse entries
 
   browser.dia.sparse:
     name: "Dia 分段网页缓存"
@@ -118,15 +108,13 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "company.thebrowser.dia"
     root: caches
     under: ["Dia", "User Data"]
     layout: chromiumSparse
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2591-2619, Chromium Simple Cache sparse entries"
+    # source: Mole v1.78.0 user.sh:2591-2619, Chromium Simple Cache sparse entries
 
   browser.vivaldi.sparse:
     name: "Vivaldi 分段网页缓存"
@@ -139,15 +127,13 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.vivaldi.Vivaldi"
     root: caches
     under: ["Vivaldi"]
     layout: chromiumSparse
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2712-2732, Chromium Simple Cache sparse entries"
+    # source: Mole v1.78.0 user.sh:2712-2732, Chromium Simple Cache sparse entries
 
   browser.opera.sparse:
     name: "Opera 分段网页缓存"
@@ -160,15 +146,13 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.operasoftware.Opera"
     root: caches
     under: ["com.operasoftware.Opera"]
     layout: chromiumSparse
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2711, Chromium Simple Cache sparse entries"
+    # source: Mole v1.78.0 user.sh:2711, Chromium Simple Cache sparse entries
 
   browser.ardia.sparse:
     name: "Ardia 分段网页缓存"
@@ -181,15 +165,13 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.ardia.browser"
     root: caches
     under: ["com.ardia.browser", "Chromium"]
     layout: chromiumSparse
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2431-2454, Chromium Simple Cache sparse entries"
+    # source: Mole v1.78.0 user.sh:2431-2454, Chromium Simple Cache sparse entries
 
   browser.helium.sparse:
     name: "Helium 分段网页缓存"
@@ -202,15 +184,13 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "net.imput.helium"
     root: caches
     under: ["net.imput.helium"]
     layout: chromiumSparse
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2659-2684, Chromium Simple Cache sparse entries"
+    # source: Mole v1.78.0 user.sh:2659-2684, Chromium Simple Cache sparse entries
 
   # 只匹配下载缓存中的包文件。应用实际安装的组件、扩展及元数据不参与。
   browser.chrome.packages:
@@ -224,7 +204,6 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.google.Chrome"
     root: appSupport
@@ -232,7 +211,7 @@ rules:
     layout: chromiumPackages
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2492-2519, verified Chrome extension cache layout"
+    # source: Mole v1.78.0 user.sh:2492-2519, verified Chrome extension cache layout
 
   browser.arc.packages:
     name: "Arc 组件与扩展下载缓存"
@@ -245,7 +224,6 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "company.thebrowser.Browser"
     root: appSupport
@@ -253,7 +231,7 @@ rules:
     layout: chromiumPackages
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2560-2583"
+    # source: Mole v1.78.0 user.sh:2560-2583
 
   browser.dia.packages:
     name: "Dia 组件与扩展下载缓存"
@@ -266,7 +244,6 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "company.thebrowser.dia"
     root: appSupport
@@ -274,7 +251,7 @@ rules:
     layout: chromiumPackages
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2591-2619"
+    # source: Mole v1.78.0 user.sh:2591-2619
 
   browser.brave.packages:
     name: "Brave 组件下载缓存"
@@ -287,7 +264,6 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.brave.Browser"
     root: appSupport
@@ -296,7 +272,7 @@ rules:
     exclude: [["extensions_crx_cache"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2628-2656"
+    # source: Mole v1.78.0 user.sh:2628-2656
 
   browser.helium.packages:
     name: "Helium 组件与扩展下载缓存"
@@ -309,7 +285,6 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "net.imput.helium"
     root: appSupport
@@ -317,7 +292,7 @@ rules:
     layout: chromiumPackages
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2659-2684"
+    # source: Mole v1.78.0 user.sh:2659-2684
 
   browser.ardia.packages:
     name: "Ardia 组件与扩展下载缓存"
@@ -330,7 +305,6 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.ardia.browser"
     root: appSupport
@@ -338,7 +312,7 @@ rules:
     layout: chromiumPackages
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2431-2454"
+    # source: Mole v1.78.0 user.sh:2431-2454
 
   browser.qq-browser.packages:
     name: "QQ Browser 组件下载缓存"
@@ -351,7 +325,6 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.tencent.QQBrowser3"
     root: appSupport
@@ -360,7 +333,7 @@ rules:
     exclude: [["extensions_crx_cache"]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Mole v1.78.0 user.sh:2740-2750"
+    # source: Mole v1.78.0 user.sh:2740-2750
 
   # 仅检查下列应用的已知支持目录。
   browser.helium.support:
@@ -374,15 +347,13 @@ rules:
     effect: rebuild
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "net.imput.helium"
     root: appSupport
     under: ["net.imput.helium"]
     layout: chromiumSupport
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2659-2684"
+    # source: Mole v1.78.0 user.sh:2659-2684
 
   browser.ardia.support:
     name: "Ardia 渲染缓存"
@@ -395,15 +366,13 @@ rules:
     effect: rebuild
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.ardia.browser"
     root: appSupport
     under: ["com.ardia.browser", "Chromium"]
     layout: chromiumSupport
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2431-2454"
+    # source: Mole v1.78.0 user.sh:2431-2454
 
   browser.qq-browser.support:
     name: "QQ Browser 渲染缓存"
@@ -416,15 +385,13 @@ rules:
     effect: rebuild
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "com.tencent.QQBrowser3"
     root: appSupport
     under: ["QQBrowser3"]
     layout: chromiumSupport
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2740-2750"
+    # source: Mole v1.78.0 user.sh:2740-2750
 
   browser.firefox.support:
     name: "Firefox 配置目录中的网页缓存"
@@ -437,12 +404,10 @@ rules:
     effect: download
     permission: apps
     section: browsers
-    mode: inventory
     smart: true
     appCache: "org.mozilla.firefox"
     root: appSupport
     under: ["Firefox"]
     layout: firefox
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:1125-1128"
+    # source: Mole v1.78.0 user.sh:1125-1128

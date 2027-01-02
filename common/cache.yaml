@@ -10,8 +10,5 @@ rules:
     description: 仅统计应用缓存。已识别的工具缓存请在开发空间单独检查。
     translations:
       en: {reason: "App cache folders may include offline data. Size only.", name: "App caches", description: "Measures app caches only. Review recognized tool caches separately in Developer."}
-    mode: inventory
     root: caches
-    under: []
     recursive: true
-    match: {}

@@ -7,15 +7,14 @@ rules:
     effect: "download"
     permission: "tools"
     owner: "Homebrew"
+    processes: ["brew"]
     name: Homebrew 下载缓存
     description: 仅识别符合 Homebrew 命名格式的下载文件，跳过未完成的下载。
     translations:
       en: {name: "Homebrew download cache", description: "Matches Homebrew download names only. Skips incomplete downloads."}
-    mode: inventory
     root: homebrewCache
     under: [downloads]
     recursive: false
-    match: {}
 
   cocoapods.sources:
     type: cache.tool.dependency
@@ -29,11 +28,9 @@ rules:
     description: 仅识别 Release 和 External 缓存，不含项目中的 Pods 或本地仓库。
     translations:
       en: {name: "CocoaPods download cache", description: "Matches Release and External caches only. Excludes project Pods and local repositories."}
-    mode: inventory
     root: cocoaPodsCache
     under: [Pods]
     recursive: true
-    match: {}
 
   android-studio.index:
     type: cache.tool.index
@@ -42,15 +39,13 @@ rules:
     effect: "rebuild"
     permission: "tools"
     owner: "Android Studio"
+    processes: ["studio"]
     name: Android Studio 索引
     description: 按版本识别 index 目录，跳过本地历史、插件和其他数据。
     translations:
       en: {name: "Android Studio indexes", description: "Finds index folders by version. Skips local history, plug-ins and other data."}
-    mode: inventory
     root: androidStudioCache
-    under: []
     recursive: true
-    match: {}
 
   jetbrains.index:
     type: cache.tool.index
@@ -59,15 +54,13 @@ rules:
     effect: "rebuild"
     permission: "tools"
     owner: "JetBrains IDE"
+    processes: ["idea", "goland", "webstorm", "pycharm", "clion", "rustrover", "phpstorm", "rider", "datagrip", "rubymine"]
     name: JetBrains IDE 索引
     description: 按产品和版本识别 index 目录，跳过本地历史、插件和其他数据。
     translations:
       en: {name: "JetBrains IDE indexes", description: "Finds index folders by product and version. Skips local history, plug-ins and other data."}
-    mode: inventory
     root: jetBrainsCache
-    under: []
     recursive: true
-    match: {}
 
   uv.cache:
     type: cache.tool
@@ -76,15 +69,13 @@ rules:
     effect: "download"
     permission: "tools"
     owner: "uv"
+    processes: ["uv", "uvx"]
     name: uv 包缓存
     description: 识别 uv 在 ~/.cache/uv 中的版本化包与 wheel 缓存目录。
     translations:
       en: {name: "uv package cache", description: "Finds versioned package and wheel caches under ~/.cache/uv."}
-    mode: inventory
     root: uvCache
-    under: []
     recursive: true
-    match: {}
 
   pnpm.store:
     type: cache.tool.dependency
@@ -100,11 +91,8 @@ rules:
       en: {name: "pnpm package store", description: "Review package files, indexes and clone caches separately for each version. Project links and version folders are kept. Future installs may require another download."}
     versionedChildren: [files, index, dir-clone-cache]
     linkReview: files
-    mode: inventory
     root: pnpmCache
-    under: []
     recursive: true
-    match: {}
 
   yarn.cache:
     type: cache.tool
@@ -119,11 +107,8 @@ rules:
     description: 识别 ~/Library/Caches/Yarn 中的版本化依赖缓存，仅核对普通文件并保留符号链接。
     translations:
       en: {name: "Yarn package cache", description: "Finds versioned dependency caches in ~/Library/Caches/Yarn. Reviews ordinary files only and keeps symbolic links."}
-    mode: inventory
     root: yarnCache
-    under: []
     recursive: true
-    match: {}
 
   bun.cache:
     type: cache.tool
@@ -132,15 +117,13 @@ rules:
     effect: "download"
     permission: "tools"
     owner: "Bun"
+    processes: ["bun"]
     name: Bun 包缓存
     description: 识别 ~/.bun/install/cache 中的依赖安装缓存。
     translations:
       en: {name: "Bun package cache", description: "Finds the dependency installation cache in ~/.bun/install/cache."}
-    mode: inventory
     root: bunCache
-    under: []
     recursive: true
-    match: {}
 
   swiftpm.cache:
     type: cache.tool.dependency
@@ -150,15 +133,13 @@ rules:
     permission: "tools"
     owner: "SwiftPM"
     children: ["repositories", "manifests", "Artifacts", "cache"]
+    processes: ["swift", "swift-build", "swift-package"]
     name: SwiftPM 包缓存
     description: 识别 ~/Library/Caches/org.swift.swiftpm 中的仓库与清单缓存。
     translations:
       en: {name: "SwiftPM package cache", description: "Finds repository and manifest caches in ~/Library/Caches/org.swift.swiftpm."}
-    mode: inventory
     root: swiftPMCache
-    under: []
     recursive: true
-    match: {}
 
   pub.cache:
     type: cache.tool.dependency
@@ -168,15 +149,13 @@ rules:
     permission: "tools"
     owner: "Dart / Flutter Pub"
     children: ["hosted", "hosted-hashes", "git"]
+    processes: ["dart", "flutter"]
     name: Dart / Flutter Pub 缓存
     description: 识别 ~/.pub-cache 中的 hosted 与 git 缓存，保留全局可执行工具。
     translations:
       en: {name: "Dart / Flutter Pub cache", description: "Finds hosted and Git caches in ~/.pub-cache. Keeps global executables."}
-    mode: inventory
     root: pubCache
-    under: []
     recursive: true
-    match: {}
 
   xcode.cache:
     type: cache.tool.build
@@ -186,15 +165,13 @@ rules:
     permission: "tools"
     owner: "Xcode"
     children: ["downloads", "CompilationCache.noindex", "SDKStatCaches.noindex", "fsCachedData", "WebKit"]
+    processes: ["xcode*", "xcbuild*", "XCBBuildService", "swift-frontend*"]
     name: Xcode 编译与下载缓存
     description: 识别 ~/Library/Caches/com.apple.dt.Xcode 中的编译、SDK 与下载缓存。
     translations:
       en: {name: "Xcode build and download cache", description: "Finds build, SDK and download caches in ~/Library/Caches/com.apple.dt.Xcode."}
-    mode: inventory
     root: xcodeCache
-    under: []
     recursive: true
-    match: {}
 
   simulator.dyld:
     type: cache.tool
@@ -204,15 +181,13 @@ rules:
     permission: "tools"
     owner: "iOS Simulator"
     children: ["dyld"]
+    processes: ["simulator", "xcode*", "xcbuild*", "XCBBuildService"]
     name: iOS 模拟器 dyld 缓存
     description: 识别 ~/Library/Developer/CoreSimulator/Caches/dyld 中的共享缓存。
     translations:
       en: {name: "iOS Simulator dyld cache", description: "Finds shared caches in ~/Library/Developer/CoreSimulator/Caches/dyld."}
-    mode: inventory
     root: simulatorCache
-    under: []
     recursive: true
-    match: {}
 
   docker.buildx:
     type: cache.tool.build
@@ -226,11 +201,8 @@ rules:
     description: 识别 ~/.docker/buildx/cache 中的镜像构建缓存。
     translations:
       en: {name: "Docker Buildx cache", description: "Finds image build caches in ~/.docker/buildx/cache."}
-    mode: inventory
     root: dockerBuildxCache
-    under: []
     recursive: true
-    match: {}
 
   playwright.browsers:
     type: cache.tool.runtime
@@ -244,11 +216,8 @@ rules:
     description: 识别 ~/Library/Caches/ms-playwright 中下载的无头浏览器运行时。
     translations:
       en: {name: "Playwright browser cache", description: "Finds downloaded headless browser runtimes in ~/Library/Caches/ms-playwright."}
-    mode: inventory
     root: playwrightCache
-    under: []
     recursive: true
-    match: {}
 
   typescript.typings:
     type: cache.tool
@@ -262,11 +231,8 @@ rules:
     description: 识别 ~/Library/Caches/typescript 中按版本存放的类型定义缓存。
     translations:
       en: {name: "TypeScript type cache", description: "Finds versioned type definition caches in ~/Library/Caches/typescript."}
-    mode: inventory
     root: typescriptCache
-    under: []
     recursive: true
-    match: {}
 
   electron.cache:
     type: cache.tool.runtime
@@ -275,15 +241,13 @@ rules:
     effect: "download"
     permission: "tools"
     owner: "Electron"
+    activity: files
     name: Electron 二进制缓存
     description: 识别 ~/Library/Caches/electron 中下载的 Electron 运行时归档。
     translations:
       en: {name: "Electron binary cache", description: "Finds downloaded Electron runtime archives in ~/Library/Caches/electron."}
-    mode: inventory
     root: electronCache
-    under: []
     recursive: true
-    match: {}
 
   tool.dart-analysis:
     name: "Dart 缓存"
@@ -300,11 +264,8 @@ rules:
     base: "dart"
     location: ["analysis-driver"]
     processes: ["dart", "dartaotruntime"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:5300-5322"
-    mode: "inventory"
+    # source: Mole v1.78.0 dev.sh:5300-5322
     recursive: true
-    match: {}
 
   tool.nuget-http:
     name: "NuGet HTTP 缓存"
@@ -321,11 +282,8 @@ rules:
     base: "nuget"
     location: ["http-cache"]
     processes: ["dotnet", "msbuild", "mono"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:5357-5373"
-    mode: "inventory"
+    # source: Mole v1.78.0 dev.sh:5357-5373
     recursive: true
-    match: {}
 
   tool.nuget-v3:
     name: "NuGet v3 缓存"
@@ -342,11 +300,8 @@ rules:
     base: "nuget"
     location: ["v3-cache"]
     processes: ["dotnet", "msbuild", "mono"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:5357-5373"
-    mode: "inventory"
+    # source: Mole v1.78.0 dev.sh:5357-5373
     recursive: true
-    match: {}
 
   tool.corepack:
     name: "Corepack 缓存"
@@ -364,11 +319,8 @@ rules:
     location: ["node", "corepack"]
     children: ["v1"]
     processes: ["corepack", "pnpm", "yarn"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:195-213"
-    mode: "inventory"
+    # source: Mole v1.78.0 dev.sh:195-213
     recursive: true
-    match: {}
 
   tool.gh:
     name: "GitHub CLI 缓存"
@@ -385,11 +337,8 @@ rules:
     base: "userCache"
     location: ["gh"]
     processes: ["gh"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:309-352"
-    mode: "inventory"
+    # source: Mole v1.78.0 dev.sh:309-352
     recursive: true
-    match: {}
 
   tool.poetry:
     name: Poetry 包与构建缓存
@@ -407,11 +356,8 @@ rules:
     location: ["pypoetry"]
     children: ["artifacts", "cache"]
     processes: ["poetry", "python", "python3"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:1173-1181"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:1173-1181
     recursive: true
-    match: {}
 
   tool.pdm:
     name: PDM 下载与元数据缓存
@@ -429,11 +375,8 @@ rules:
     location: ["pdm"]
     children: ["hashes", "http", "wheels", "metadata"]
     processes: ["pdm", "python", "python3"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:1182-1185"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:1182-1185
     recursive: true
-    match: {}
 
   tool.ruff:
     name: Ruff 检查缓存
@@ -450,11 +393,8 @@ rules:
     base: userCache
     location: ["ruff"]
     processes: ["ruff", "ruff-lsp"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:1187"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:1187
     recursive: true
-    match: {}
 
   tool.mypy:
     name: mypy 类型检查缓存
@@ -471,11 +411,8 @@ rules:
     base: userCache
     location: ["mypy"]
     processes: ["mypy", "dmypy", "python", "python3"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:1188"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:1188
     recursive: true
-    match: {}
 
   tool.pnpm-metadata:
     name: pnpm 包元数据缓存
@@ -493,11 +430,8 @@ rules:
     location: ["pnpm"]
     children: ["metadata", "metadata-v1.1", "metadata-v1.2", "metadata-v1.3", "v12"]
     activity: files
-    under: []
-    source: "Mole v1.78.0 dev.sh:921-924"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:921-924
     recursive: true
-    match: {}
 
   tool.node-gyp:
     name: node-gyp 编译头文件
@@ -514,11 +448,8 @@ rules:
     reason: 头文件可能用于离线编译，当前只统计。
     translations:
       en: {name: "node-gyp build headers", description: "Versioned headers and downloads for building native Node modules.", reason: "Offline builds may need these headers. Size only."}
-    under: []
-    source: "Mole v1.78.0 dev.sh:2228-2229"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:2228-2229
     recursive: true
-    match: {}
 
   tool.vite:
     name: Vite 全局缓存
@@ -535,11 +466,8 @@ rules:
     base: userCache
     location: ["vite"]
     processes: ["vite", "node", "bun"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:2231-2232"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:2231-2232
     recursive: true
-    match: {}
 
   tool.webpack:
     name: webpack 全局构建缓存
@@ -556,11 +484,8 @@ rules:
     base: userCache
     location: ["webpack"]
     processes: ["webpack", "node", "bun"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:2233"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:2233
     recursive: true
-    match: {}
 
   tool.eslint:
     name: ESLint 全局检查缓存
@@ -577,11 +502,8 @@ rules:
     base: userCache
     location: ["eslint"]
     processes: ["eslint", "node", "bun"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:2235"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:2235
     recursive: true
-    match: {}
 
   tool.prettier:
     name: Prettier 全局格式化缓存
@@ -598,11 +520,8 @@ rules:
     base: userCache
     location: ["prettier"]
     processes: ["prettier", "node", "bun"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:2236"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:2236
     recursive: true
-    match: {}
 
   tool.composer:
     name: Composer 软件包与元数据
@@ -620,11 +539,8 @@ rules:
     location: ["composer"]
     children: ["files", "repo"]
     processes: ["composer", "php"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:5436-5437"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:5436-5437
     recursive: true
-    match: {}
 
   tool.zig:
     name: Zig 全局编译缓存
@@ -641,11 +557,8 @@ rules:
     base: userCache
     location: ["zig"]
     processes: ["zig", "zls"]
-    under: []
-    source: "Mole v1.78.0 dev.sh:5447"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:5447
     recursive: true
-    match: {}
 
   tool.mise:
     name: mise 工具版本缓存
@@ -662,11 +575,8 @@ rules:
     reason: 未核实自定义工具目录及其使用状态，仅统计默认路径。
     translations:
       en: {name: "mise tool version cache", description: "Measures the default cache folder. Keeps installed tools and version settings.", reason: "Custom tool folders and their usage are unverified. Only the default path is measured."}
-    under: []
-    source: "Mole v1.78.0 dev.sh:1489-1535"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:1489-1535
     recursive: true
-    match: {}
 
   tool.pre-commit:
     name: pre-commit 钩子环境
@@ -683,11 +593,8 @@ rules:
     reason: 离线提交可能依赖现有钩子环境，暂时仅统计。
     translations:
       en: {name: "pre-commit hook environments", description: "Checks local environments and downloads used by Git hooks.", reason: "Offline commits may require existing hook environments. Size only."}
-    under: []
-    source: "Mole v1.78.0 dev.sh:7494"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:7494
     recursive: true
-    match: {}
 
   tool.prisma:
     name: Prisma 引擎下载缓存
@@ -704,11 +611,8 @@ rules:
     reason: 无法核实引擎是否仍在使用，离线时也可能无法重新下载。
     translations:
       en: {name: "Prisma engine downloads", description: "Measures downloaded database engines. Project databases are excluded.", reason: "Engine usage is unknown. Offline downloads may fail."}
-    under: []
-    source: "Mole v1.78.0 dev.sh:7424-7425"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:7424-7425
     recursive: true
-    match: {}
 
   tool.opencode:
     name: OpenCode 工具缓存
@@ -725,11 +629,8 @@ rules:
     reason: 缓存可能包含本地依赖，尚不能确认可完整重建。
     translations:
       en: {name: "OpenCode tool cache", description: "Measures the default tool cache only. Excludes sessions, restore snapshots and diagnostic logs.", reason: "May contain local dependencies that cannot be fully rebuilt."}
-    under: []
-    source: "Mole v1.78.0 dev.sh:7426-7429"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:7426-7429
     recursive: true
-    match: {}
 
   tool.gitlab-runner:
     name: GitLab Runner 作业缓存
@@ -746,11 +647,8 @@ rules:
     reason: 作业可能仍在运行，无法确认流水线中间结果能否恢复。
     translations:
       en: {name: "GitLab Runner job cache", description: "Measures local continuous integration job caches only.", reason: "Jobs may still be running. Intermediate pipeline results may be unrecoverable."}
-    under: []
-    source: "Mole v1.78.0 dev.sh:5461"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:5461
     recursive: true
-    match: {}
 
   tool.terraform:
     name: Terraform 工具缓存
@@ -767,11 +665,8 @@ rules:
     reason: 可能包含离线提供程序和自定义构件，保留本地副本。
     translations:
       en: {name: "Terraform tool cache", description: "Measures the default tool cache without entering project folders.", reason: "May contain offline providers and custom artifacts. Keep local copies."}
-    under: []
-    source: "Mole v1.78.0 dev.sh:5455-5456"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:5455-5456
     recursive: true
-    match: {}
 
   tool.bazel:
     name: Bazel 构建工作区缓存
@@ -788,11 +683,8 @@ rules:
     reason: 缓存可能与常驻构建服务和活动工作区共用，无法安全确认空闲。
     translations:
       en: {name: "Bazel workspace cache", description: "Measures the default build cache without running build tools.", reason: "Build servers and active workspaces may share this cache. Idle status cannot be verified safely."}
-    under: []
-    source: "Mole v1.78.0 dev.sh:5446"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:5446
     recursive: true
-    match: {}
 
   tool.deno:
     name: Deno 运行时与站点数据
@@ -809,11 +701,8 @@ rules:
     reason: 该目录可能保留站点持久化数据，不能整体作为可重建缓存。
     translations:
       en: {name: "Deno runtime and site data", description: "Counts dependencies, downloads and site data in the default runtime folder.", reason: "May contain persistent site data. The entire folder cannot be treated as rebuildable cache."}
-    under: []
-    source: "Mole v1.78.0 dev.sh:5448-5450, core/base.sh:393-396"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:5448-5450, core/base.sh:393-396
     recursive: true
-    match: {}
 
   maven.repository:
     type: cache.tool.repository
@@ -827,12 +716,9 @@ rules:
     description: 可能包含私有依赖或仅发布到本地的构件，移走后可能无法重新下载，离线构建也会受影响。请先确认已有备份。
     translations:
       en: {name: "Maven local repository", description: "Private dependencies and locally published artifacts may be irreplaceable. Offline builds may fail. Verify your backups first."}
-    source: "Mole v1.78.0 dev.sh:3832-3841"
-    mode: inventory
+    # source: Mole v1.78.0 dev.sh:3832-3841
     root: mavenCache
-    under: []
     recursive: true
-    match: {}
 
   gradle.user:
     name: Gradle 依赖与转换缓存
@@ -842,9 +728,8 @@ rules:
     action: review
     activity: files
     defaultSelected: false
-    reason: 共享缓存可能包含仅本地可用的依赖，移走后可能无法离线构建。
     translations:
-      en: {name: "Gradle dependencies and transforms", description: "Gradle may need to rebuild or download dependencies. Private artifacts may be unavailable and offline builds may fail.", reason: "Shared caches may contain local-only dependencies needed for offline builds."}
+      en: {name: "Gradle dependencies and transforms", description: "Gradle may need to rebuild or download dependencies. Private artifacts may be unavailable and offline builds may fail."}
     effect: download
     permission: tools
     root: gradleUserCache
@@ -856,10 +741,7 @@ rules:
       - [credentials, org, gradle, internal, authentication]
     children: [modules-2, jars-9, transforms-3, transforms-4]
     versionedChildren: [transforms, generated-gradle-jars, kotlin-dsl, groovy-dsl, javaCompile, dependencies-accessors, fileHashes, workerMain]
-    under: []
     recursive: true
-    match: {}
-    mode: inventory
 
   go.executables:
     name: Go 可执行缓存
@@ -874,12 +756,8 @@ rules:
     effect: rebuild
     permission: toolread
     root: goExecutableCache
-    processes: [go, compile, link]
-    under: []
     recursive: true
-    match: {}
-    mode: inventory
-    source: "Go 1.27.5 src/cmd/go/internal/cache/cache.go:319-333"
+    # source: Go 1.27.5 src/cmd/go/internal/cache/cache.go:319-333
 
   android-studio.data:
     name: Android Studio 工作缓存
@@ -894,12 +772,8 @@ rules:
     effect: rebuild
     permission: toolread
     root: androidStudioData
-    processes: [studio]
-    under: []
     recursive: true
-    match: {}
-    mode: inventory
-    source: "Mole v1.78.0 dev.sh:3809"
+    # source: Mole v1.78.0 dev.sh:3809
 
   tool.kimi-compile:
     name: Kimi Code 编译缓存
@@ -916,10 +790,7 @@ rules:
     root: tool.kimi-compile
     base: caches
     location: ["kimi-code", "compile"]
-    under: []
     recursive: true
-    match: {}
-    mode: inventory
 
   tool.bun-transpile:
     name: Bun 转译缓存
@@ -936,7 +807,5 @@ rules:
     root: tool.bun-transpile
     base: caches
     location: ["bun", "@t@"]
-    under: []
     recursive: true
     match: {extensions: [".pile"]}
-    mode: inventory

@@ -13,13 +13,11 @@ rules:
     description: 网页缓存和代码缓存，下次访问时可能需要重新下载。
     translations:
       en: {name: "Chrome web and code caches", description: "Web and code caches may need to be downloaded again on the next visit."}
-    mode: inventory
     smart: true
     appCache: com.google.Chrome
     root: caches
     under: [Google, Chrome]
     recursive: true
-    match: {}
 
   browser.chrome.support:
     type: cache.application.graphics
@@ -33,13 +31,11 @@ rules:
     description: Google Chrome 在 Application Support 中的 GPU、Dawn 与着色器缓存。
     translations:
       en: {name: "Chrome shader and GPU caches", description: "Google Chrome GPU, Dawn and shader caches in Application Support."}
-    mode: inventory
     smart: true
     appCache: com.google.Chrome
     root: appSupport
     under: [Google, Chrome]
     recursive: true
-    match: {}
 
   browser.chromium:
     type: cache.application.browser
@@ -53,13 +49,11 @@ rules:
     description: Chromium 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     translations:
       en: {name: "Chromium web and code caches", description: "Chromium HTTP disk cache and JS/WASM code cache."}
-    mode: inventory
     smart: true
     appCache: org.chromium.Chromium
     root: caches
     under: [Chromium]
     recursive: true
-    match: {}
 
   browser.edge:
     type: cache.application.browser
@@ -73,13 +67,11 @@ rules:
     description: Microsoft Edge 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     translations:
       en: {name: "Edge web and code caches", description: "Microsoft Edge HTTP disk cache and JS/WASM code cache."}
-    mode: inventory
     smart: true
     appCache: com.microsoft.edgemac
     root: caches
     under: [Microsoft Edge]
     recursive: true
-    match: {}
 
   browser.edge.support:
     type: cache.application.graphics
@@ -93,13 +85,11 @@ rules:
     description: Microsoft Edge 在 Application Support 中的 GPU、Dawn 与着色器缓存。
     translations:
       en: {name: "Edge shader and GPU caches", description: "Microsoft Edge GPU, Dawn and shader caches in Application Support."}
-    mode: inventory
     smart: true
     appCache: com.microsoft.edgemac
     root: appSupport
     under: [Microsoft Edge]
     recursive: true
-    match: {}
 
   browser.brave:
     type: cache.application.browser
@@ -113,13 +103,11 @@ rules:
     description: Brave 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     translations:
       en: {name: "Brave web and code caches", description: "Brave HTTP disk cache and JS/WASM code cache."}
-    mode: inventory
     smart: true
     appCache: com.brave.Browser
     root: caches
     under: [BraveSoftware, Brave-Browser]
     recursive: true
-    match: {}
 
   browser.brave.support:
     type: cache.application.graphics
@@ -133,13 +121,11 @@ rules:
     description: Brave 在 Application Support 中的 GPU、Dawn 与着色器缓存。
     translations:
       en: {name: "Brave shader and GPU caches", description: "Brave GPU, Dawn and shader caches in Application Support."}
-    mode: inventory
     smart: true
     appCache: com.brave.Browser
     root: appSupport
     under: [BraveSoftware, Brave-Browser]
     recursive: true
-    match: {}
 
   browser.arc:
     type: cache.application.browser
@@ -153,13 +139,11 @@ rules:
     description: Arc 浏览器的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     translations:
       en: {name: "Arc web and code caches", description: "Arc HTTP disk cache and JS/WASM code cache."}
-    mode: inventory
     smart: true
     appCache: company.thebrowser.Browser
     root: caches
     under: [Arc, User Data]
     recursive: true
-    match: {}
 
   browser.arc.support:
     type: cache.application.graphics
@@ -173,13 +157,11 @@ rules:
     description: Arc 浏览器在 Application Support 中的 GPU、Dawn 与着色器缓存。
     translations:
       en: {name: "Arc shader and GPU caches", description: "Arc GPU, Dawn and shader caches in Application Support."}
-    mode: inventory
     smart: true
     appCache: company.thebrowser.Browser
     root: appSupport
     under: [Arc, User Data]
     recursive: true
-    match: {}
 
   browser.dia:
     type: cache.application.browser
@@ -193,13 +175,11 @@ rules:
     description: Dia 浏览器的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     translations:
       en: {name: "Dia web and code caches", description: "Dia HTTP disk cache and JS/WASM code cache."}
-    mode: inventory
     smart: true
     appCache: company.thebrowser.dia
     root: caches
     under: [Dia, User Data]
     recursive: true
-    match: {}
 
   browser.dia.support:
     type: cache.application.graphics
@@ -213,13 +193,11 @@ rules:
     description: Dia 浏览器在 Application Support 中的 GPU、Dawn 与着色器缓存。
     translations:
       en: {name: "Dia shader and GPU caches", description: "Dia GPU, Dawn and shader caches in Application Support."}
-    mode: inventory
     smart: true
     appCache: company.thebrowser.dia
     root: appSupport
     under: [Dia, User Data]
     recursive: true
-    match: {}
 
   browser.vivaldi:
     type: cache.application.browser
@@ -233,13 +211,11 @@ rules:
     description: Vivaldi 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     translations:
       en: {name: "Vivaldi web and code caches", description: "Vivaldi HTTP disk cache and JS/WASM code cache."}
-    mode: inventory
     smart: true
     appCache: com.vivaldi.Vivaldi
     root: caches
     under: [Vivaldi]
     recursive: true
-    match: {}
 
   browser.vivaldi.support:
     type: cache.application.graphics
@@ -253,13 +229,11 @@ rules:
     description: Vivaldi 在 Application Support 中的 GPU、Dawn 与着色器缓存。
     translations:
       en: {name: "Vivaldi shader and GPU caches", description: "Vivaldi GPU, Dawn and shader caches in Application Support."}
-    mode: inventory
     smart: true
     appCache: com.vivaldi.Vivaldi
     root: appSupport
     under: [Vivaldi]
     recursive: true
-    match: {}
 
   browser.opera:
     type: cache.application.browser
@@ -273,13 +247,11 @@ rules:
     description: Opera 的 HTTP 磁盘缓存和 JS/WASM 代码缓存。
     translations:
       en: {name: "Opera web and code caches", description: "Opera HTTP disk cache and JS/WASM code cache."}
-    mode: inventory
     smart: true
     appCache: com.operasoftware.Opera
     root: caches
     under: [com.operasoftware.Opera]
     recursive: true
-    match: {}
 
   browser.firefox:
     type: cache.application.browser
@@ -293,13 +265,11 @@ rules:
     description: Firefox 各配置文件下的 cache2 HTTP 磁盘缓存。
     translations:
       en: {name: "Firefox web cache", description: "The cache2 HTTP disk cache in each Firefox profile."}
-    mode: inventory
     smart: true
     appCache: org.mozilla.firefox
     root: caches
     under: [Firefox]
     recursive: true
-    match: {}
 
   browser.zen:
     type: cache.application.browser
@@ -313,13 +283,11 @@ rules:
     description: Zen 浏览器各配置文件下的 cache2 HTTP 磁盘缓存。
     translations:
       en: {name: "Zen browser cache", description: "The cache2 HTTP disk cache in each Zen browser profile."}
-    mode: inventory
     smart: true
     appCache: app.zen-browser.zen
     root: caches
     under: [zen]
     recursive: true
-    match: {}
 
   # 代码编辑器
   editor.vscode:
@@ -334,13 +302,11 @@ rules:
     description: 编辑器缓存。保留设置、工作区和会话日志。移走后可能需要重建代码缓存或重新下载扩展。
     translations:
       en: {name: "VS Code cache", description: "Keeps editor settings, workspaces and session logs. Code caches may need rebuilding and extensions may need downloading again."}
-    mode: inventory
     smart: true
     appCache: com.microsoft.VSCode
     root: appSupport
     under: [Code]
     recursive: true
-    match: {}
 
   editor.cursor:
     type: cache.application.editor
@@ -354,13 +320,11 @@ rules:
     description: 编辑器缓存。保留设置、工作区和会话日志。移走后可能需要重建代码缓存或重新下载扩展。
     translations:
       en: {name: "Cursor cache", description: "Keeps editor settings, workspaces and session logs. Code caches may need rebuilding and extensions may need downloading again."}
-    mode: inventory
     smart: true
     appCache: com.todesktop.230313mzl4w4u92
     root: appSupport
     under: [Cursor]
     recursive: true
-    match: {}
 
   editor.windsurf:
     type: cache.application.editor
@@ -374,13 +338,11 @@ rules:
     description: 编辑器缓存。保留设置、工作区和会话日志。移走后可能需要重建代码缓存或重新下载扩展。
     translations:
       en: {name: "Windsurf cache", description: "Keeps editor settings, workspaces and session logs. Code caches may need rebuilding and extensions may need downloading again."}
-    mode: inventory
     smart: true
     appCache: com.exafunction.windsurf
     root: appSupport
     under: [Windsurf]
     recursive: true
-    match: {}
 
   editor.zed:
     type: cache.application.network
@@ -394,14 +356,12 @@ rules:
     description: 只检查 Zed 的网络响应缓存，保留语言服务、更新包和数据库。
     translations:
       en: {name: "Zed editor cache", description: "Checks cached network responses only. Keeps language servers, update packages and databases."}
-    mode: inventory
     smart: true
     appCache: dev.zed.Zed
     root: caches
     under: [Zed]
     exclude: [[auto_update], [lsp], [node_cache]]
     recursive: true
-    match: {}
 
   editor.sublime:
     type: cache.application.editor
@@ -415,14 +375,12 @@ rules:
     description: 仅检查 Sublime Text 4 的编译缓存，保留项目索引。
     translations:
       en: {name: "Sublime Text cache", description: "Checks only compiled caches for Sublime Text 4. Keeps project indexes."}
-    mode: inventory
     smart: true
     appCache: com.sublimetext.4
     root: caches
     under: [com.sublimetext.4]
     exclude: [[Index]]
     recursive: true
-    match: {}
 
   # AI 桌面应用
   ai.chatgpt:
@@ -437,14 +395,12 @@ rules:
     description: ChatGPT 桌面端的 URLCache 网络缓存。
     translations:
       en: {name: "ChatGPT network cache", description: "URLCache network responses for the ChatGPT desktop app."}
-    mode: inventory
     smart: true
     appCache: com.openai.chat
     root: caches
     under: [com.openai.chat]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   ai.claude.cache:
     type: cache.application.ai
@@ -458,14 +414,12 @@ rules:
     description: Claude 桌面端的 URLCache 网络缓存。
     translations:
       en: {name: "Claude network cache", description: "URLCache network responses for the Claude desktop app."}
-    mode: inventory
     smart: true
     appCache: com.anthropic.claudefordesktop
     root: caches
     under: [com.anthropic.claudefordesktop]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   ai.claude.support:
     type: cache.application.ai
@@ -479,13 +433,11 @@ rules:
     description: Claude 桌面端的 Electron 网页、代码与 GPU 缓存。
     translations:
       en: {name: "Claude rendering and code caches", description: "Electron web, code and GPU caches for the Claude desktop app."}
-    mode: inventory
     smart: true
     appCache: com.anthropic.claudefordesktop
     root: appSupport
     under: [Claude]
     recursive: true
-    match: {}
 
   ai.lmstudio:
     type: cache.application.ai
@@ -499,14 +451,12 @@ rules:
     description: LM Studio 的系统网络缓存，保留本地模型与对话记录。
     translations:
       en: {name: "LM Studio network cache", description: "LM Studio system network cache. Keeps local models and conversations."}
-    mode: inventory
     smart: true
     appCache: com.lmstudio.lmstudio
     root: caches
     under: [com.lmstudio.lmstudio]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   # 媒体、设计与协作应用
   iina.thumbnails:
@@ -521,13 +471,11 @@ rules:
     description: 缩略图缓存，下次预览时会重新生成。
     translations:
       en: {name: "IINA preview cache", description: "Thumbnails are regenerated on the next preview."}
-    mode: inventory
     smart: true
     appCache: com.colliderli.iina
     root: caches
     under: [com.colliderli.iina, thumb_cache]
     recursive: false
-    match: {}
 
   app.figma:
     type: cache.application
@@ -541,13 +489,11 @@ rules:
     description: Figma 的网页、代码与 GPU 缓存，保留账户与本地设置。
     translations:
       en: {name: "Figma desktop cache", description: "Figma web, code and GPU caches. Keeps accounts and local settings."}
-    mode: inventory
     smart: true
     appCache: com.figma.Desktop
     root: appSupport
     under: [Figma]
     recursive: true
-    match: {}
 
   app.notion:
     type: cache.application
@@ -561,13 +507,11 @@ rules:
     description: Notion 桌面端的网页、代码与 GPU 缓存，保留登录状态。
     translations:
       en: {name: "Notion web and partition caches", description: "Notion desktop web, code and GPU caches. Keeps sign-in state."}
-    mode: inventory
     smart: true
     appCache: notion.id
     root: appSupport
     under: [Notion]
     recursive: true
-    match: {}
 
   app.obsidian:
     type: cache.application
@@ -581,13 +525,11 @@ rules:
     description: Obsidian 桌面端的网页、代码与 GPU 缓存，不涉及笔记库。
     translations:
       en: {name: "Obsidian rendering cache", description: "Obsidian desktop web, code and GPU caches. Vaults are excluded."}
-    mode: inventory
     smart: true
     appCache: md.obsidian
     root: appSupport
     under: [obsidian]
     recursive: true
-    match: {}
 
   app.discord:
     type: cache.application
@@ -601,13 +543,11 @@ rules:
     description: Discord 的网页、代码与 GPU 缓存，保留账户与聊天记录。
     translations:
       en: {name: "Discord rendering cache", description: "Discord web, code and GPU caches. Keeps accounts and chat history."}
-    mode: inventory
     smart: true
     appCache: com.hnc.Discord
     root: appSupport
     under: [discord]
     recursive: true
-    match: {}
 
   app.slack:
     type: cache.application
@@ -621,13 +561,11 @@ rules:
     description: Slack 的网页、代码与 GPU 缓存，保留工作区配置。
     translations:
       en: {name: "Slack rendering cache", description: "Slack web, code and GPU caches. Keeps workspace settings."}
-    mode: inventory
     smart: true
     appCache: com.tinyspeck.slackmacgap
     root: appSupport
     under: [Slack]
     recursive: true
-    match: {}
 
   app.postman:
     type: cache.application
@@ -641,13 +579,11 @@ rules:
     description: Postman 桌面端的网页、代码与 GPU 缓存，保留接口集合。
     translations:
       en: {name: "Postman rendering cache", description: "Postman desktop web, code and GPU caches. Keeps collections."}
-    mode: inventory
     smart: true
     appCache: com.postmanlabs.mac
     root: appSupport
     under: [Postman]
     recursive: true
-    match: {}
 
   app.lark:
     type: cache.application
@@ -661,13 +597,11 @@ rules:
     description: 飞书 / Lark 桌面端的磁盘网页、代码与 GPU 缓存。
     translations:
       en: {name: "Lark cache", description: "Disk, code and GPU caches for the Lark desktop app."}
-    mode: inventory
     smart: true
     appCache: com.electron.lark
     root: caches
     under: [LarkShell]
     recursive: true
-    match: {}
 
   app.spotify:
     type: cache.application.media
@@ -681,13 +615,11 @@ rules:
     description: Spotify 在本地缓存的流媒体分片文件。
     translations:
       en: {name: "Spotify streaming cache", description: "Spotify streaming media segments cached locally."}
-    mode: inventory
     smart: true
     appCache: com.spotify.client
     root: caches
     under: [com.spotify.client, Data]
     recursive: true
-    match: {}
 
   app.netease-music:
     type: cache.application.network
@@ -701,14 +633,12 @@ rules:
     description: 网易云音乐的URLCache 网络响应缓存。
     translations:
       en: {name: "NetEase Cloud Music network cache", description: "NetEase Cloud Music URLCache response files."}
-    mode: inventory
     smart: true
     appCache: com.netease.163music
     root: caches
     under: [com.netease.163music]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   app.qq-music:
     type: cache.application.network
@@ -722,14 +652,12 @@ rules:
     description: QQ 音乐桌面端的URLCache 网络响应缓存。
     translations:
       en: {name: "QQ Music network cache", description: "QQ Music desktop URLCache response files."}
-    mode: inventory
     smart: true
     appCache: com.tencent.QQMusicMac
     root: caches
     under: [com.tencent.QQMusicMac]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   app.telegram:
     type: cache.application.network
@@ -743,14 +671,12 @@ rules:
     description: Telegram 的系统 URLCache 网络缓存，保留聊天媒体与消息。
     translations:
       en: {name: "Telegram network cache", description: "Telegram system URLCache. Keeps chat media and messages."}
-    mode: inventory
     smart: true
     appCache: ru.keepcoder.Telegram
     root: caches
     under: [ru.keepcoder.Telegram]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   app.zoom:
     type: cache.application.network
@@ -764,14 +690,12 @@ rules:
     description: Zoom 的URLCache 网络响应缓存。
     translations:
       en: {name: "Zoom network cache", description: "Zoom URLCache response files."}
-    mode: inventory
     smart: true
     appCache: us.zoom.xos
     root: caches
     under: [us.zoom.xos]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   app.tencent-meeting:
     type: cache.application.network
@@ -785,14 +709,12 @@ rules:
     description: 腾讯会议的URLCache 网络响应缓存。
     translations:
       en: {name: "Tencent Meeting network cache", description: "Tencent Meeting URLCache response files."}
-    mode: inventory
     smart: true
     appCache: com.tencent.meeting
     root: caches
     under: [com.tencent.meeting]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   app.qq:
     type: cache.application.network
@@ -806,14 +728,12 @@ rules:
     description: QQ 桌面端的URLCache 网络响应缓存，保留聊天记录。
     translations:
       en: {name: "QQ network cache", description: "QQ desktop URLCache response files. Keeps chat history."}
-    mode: inventory
     smart: true
     appCache: com.tencent.qq
     root: caches
     under: [com.tencent.qq]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   app.sketch:
     type: cache.application.network
@@ -827,14 +747,12 @@ rules:
     description: Sketch 的URLCache 网络响应缓存。
     translations:
       en: {name: "Sketch network cache", description: "Sketch URLCache response files."}
-    mode: inventory
     smart: true
     appCache: com.bohemiancoding.sketch3
     root: caches
     under: [com.bohemiancoding.sketch3]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   app.blender:
     type: cache.application.network
@@ -848,14 +766,12 @@ rules:
     description: Blender 的系统网络缓存。
     translations:
       en: {name: "Blender network cache", description: "Blender system network cache."}
-    mode: inventory
     smart: true
     appCache: org.blenderfoundation.blender
     root: caches
     under: [org.blenderfoundation.blender]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   app.davinci-resolve:
     type: cache.application.network
@@ -869,14 +785,12 @@ rules:
     description: DaVinci Resolve 的系统网络缓存，保留工程与素材。
     translations:
       en: {name: "DaVinci Resolve network cache", description: "DaVinci Resolve system network cache. Keeps projects and media."}
-    mode: inventory
     smart: true
     appCache: com.blackmagic-design.DaVinciResolve
     root: caches
     under: [com.blackmagic-design.DaVinciResolve]
     exclude: [[WebKit]]
     recursive: true
-    match: {}
 
   logs.vscode:
     name: "Code 旧会话日志"
@@ -895,7 +809,6 @@ rules:
     smart: true
     under: ["Code"]
     match: {"extensions": [".log"], "olderThanDays": 30}
-    mode: "inventory"
     recursive: true
 
   logs.cursor:
@@ -915,7 +828,6 @@ rules:
     smart: true
     under: ["Cursor"]
     match: {"extensions": [".log"], "olderThanDays": 30}
-    mode: "inventory"
     recursive: true
 
   logs.windsurf:
@@ -935,7 +847,6 @@ rules:
     smart: true
     under: ["Windsurf"]
     match: {"extensions": [".log"], "olderThanDays": 30}
-    mode: "inventory"
     recursive: true
 
   ai.codex:
@@ -954,10 +865,8 @@ rules:
     appCache: "com.openai.codex"
     smart: true
     under: ["Codex"]
-    source: "Mole v1.78.0 dev.sh:5647-5708"
-    mode: "inventory"
+    # source: Mole v1.78.0 dev.sh:5647-5708
     recursive: true
-    match: {}
 
   ai.t3code:
     name: "T3 Code 网页预览缓存"
@@ -975,10 +884,8 @@ rules:
     appCache: "com.t3tools.t3code"
     smart: true
     under: ["t3code-v2"]
-    source: "Mole v1.78.0 dev.sh:6977-7024"
-    mode: "inventory"
+    # source: Mole v1.78.0 dev.sh:6977-7024
     recursive: true
-    match: {}
 
   ai.t3code-alpha:
     name: "T3 Code Alpha 网页预览缓存"
@@ -996,10 +903,8 @@ rules:
     appCache: "com.t3tools.t3code"
     smart: true
     under: ["T3 Code (Alpha)"]
-    source: "Mole v1.78.0 dev.sh:6977-7024"
-    mode: "inventory"
+    # source: Mole v1.78.0 dev.sh:6977-7024
     recursive: true
-    match: {}
 
   browser.ardia:
     name: Ardia 网页与代码缓存
@@ -1013,14 +918,12 @@ rules:
     permission: apps
     section: browsers
     layout: chromium
-    mode: inventory
     smart: true
     appCache: com.ardia.browser
     root: caches
     under: ["com.ardia.browser", "Chromium"]
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2431-2454"
+    # source: Mole v1.78.0 user.sh:2431-2454
 
   browser.helium:
     name: Helium 网页与代码缓存
@@ -1034,14 +937,12 @@ rules:
     permission: apps
     section: browsers
     layout: chromium
-    mode: inventory
     smart: true
     appCache: net.imput.helium
     root: caches
     under: ["net.imput.helium"]
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 user.sh:2659-2674"
+    # source: Mole v1.78.0 user.sh:2659-2674
 
   app.filo:
     name: Filo 渲染缓存
@@ -1055,14 +956,12 @@ rules:
     permission: apps
     section: apps
     layout: electron
-    mode: inventory
     smart: true
     appCache: com.filo.client
     root: appSupport
     under: ["Filo", "production"]
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 dev.sh:7390-7399, app_caches.sh:2081"
+    # source: Mole v1.78.0 dev.sh:7390-7399, app_caches.sh:2081
 
   app.legcord:
     name: Legcord 网页缓存
@@ -1076,15 +975,13 @@ rules:
     permission: apps
     section: apps
     layout: electron
-    mode: inventory
     smart: true
     appCache: app.legcord.Legcord
     root: appSupport
     under: ["legcord"]
     exclude: [["Code Cache"], ["GPUCache"], ["DawnGraphiteCache"], ["DawnWebGPUCache"]]
     recursive: true
-    match: {}
-    source: "Mole v1.78.0 app_caches.sh:1173, core/app_protection_data.sh:523"
+    # source: Mole v1.78.0 app_caches.sh:1173, core/app_protection_data.sh:523
 
   app.ugreen-nas:
     name: 绿联云渲染缓存
@@ -1098,14 +995,12 @@ rules:
     permission: apps
     section: apps
     layout: electron
-    mode: inventory
     smart: true
     appCache: com.ugreen.pro.client
     root: appSupport
     under: ["com.ugreen.desktop"]
     recursive: true
-    match: {}
-    source: "UGREEN NAS 1.21.0 Info.plist CFBundleIdentifier, app.asar package.json name, app-update.yml:3"
+    # source: UGREEN NAS 1.21.0 Info.plist CFBundleIdentifier, app.asar package.json name, app-update.yml:3
 
   ai.t3code.renderer:
     name: "T3 Code 旧渲染缓存"
@@ -1118,7 +1013,6 @@ rules:
     effect: download
     permission: apps
     section: editors
-    mode: inventory
     smart: true
     appCache: "com.t3tools.t3code"
     root: appSupport
@@ -1126,7 +1020,7 @@ rules:
     layout: electron
     recursive: true
     match: {olderThanDays: 30}
-    source: "T3 Code desktop renderer cache layout, verified against installed application metadata"
+    # source: T3 Code desktop renderer cache layout, verified against installed application metadata
 
   ai.codex.packages:
     name: Codex 旧组件下载缓存
@@ -1139,7 +1033,6 @@ rules:
     effect: download
     permission: apps
     section: editors
-    mode: inventory
     smart: true
     appCache: com.openai.codex
     root: appSupport
@@ -1148,4 +1041,4 @@ rules:
     exclude: [[extensions_crx_cache]]
     recursive: true
     match: {olderThanDays: 30}
-    source: "Codex CFBundleIdentifier and Chromium component_crx_cache layout"
+    # source: Codex CFBundleIdentifier and Chromium component_crx_cache layout

@@ -13,6 +13,7 @@ policy:
     dirSuffixes: ["-updater"]
     pendingDir: "pending"
     manifestFile: "update-info.json"
+    cleanManifest: true
     rootArchives: ["update.zip"]
     archTokens: ["apple-silicon", "universal", "silicon", "darwin", "arm64", "x86_64", "amd64", "intel", "osx", "mac", "x64"]
     prereleaseTags: ["alpha", "beta", "rc", "pre", "canary", "dev", "nightly", "next", "preview", "insiders", "snapshot"]
@@ -112,6 +113,7 @@ policy:
     - id: project.xcode
       name: "Xcode"
       layout: "xcode"
+      processes: ["xcode*", "xcbuild*", "XCBBuildService", "swift-frontend*"]
       type: project.output
       action: review
       defaultSelected: false
@@ -134,10 +136,9 @@ policy:
       effect: rebuild
       permission: projects
       description: 按项目统计 Gradle 的执行历史、配置缓存和文件摘要，跳过项目设置及密钥。
-      reason: 清理后需要重建增量构建记录。保留项目配置、锁文件和密钥。
       translations:
-        en: {description: "Counts Gradle execution history, configuration caches and file hashes per project. Skips settings and keys.", reason: "Gradle will recreate incremental build records. Settings, locks and keys are kept."}
-      source: "Mole v1.78.0 purge_shared.sh:30"
+        en: {description: "Counts Gradle execution history, configuration caches and file hashes per project. Skips settings and keys."}
+      # source: Mole v1.78.0 purge_shared.sh:30
     - id: project.gradle-outputs
       name: Gradle
       layout: gradleOutputs
@@ -149,10 +150,9 @@ policy:
       effect: rebuild
       permission: projects
       description: 移走模块构建产物后，下次构建会重新生成，可能耗时更长。
-      reason: 可能包含原生库、调试符号和生成资源。
       translations:
-        en: {description: "Module outputs will be regenerated. The next build may take longer.", reason: "May include native libraries, debug symbols and generated resources."}
-      source: "Mole v1.78.0 purge_shared.sh:21"
+        en: {description: "Module outputs will be regenerated. The next build may take longer."}
+      # source: Mole v1.78.0 purge_shared.sh:21
     - id: project.gradle-release
       name: Gradle
       layout: gradleRelease

@@ -778,10 +778,15 @@ cases:
     root: caches
     path: "sample-updater/pending/Sample-0.1.18-arm64.zip"
     expect: {rule: cache.electron-updater, type: download.update, action: review, defaultSelected: false}
-  electron-updater-info-json-kept:
+  electron-updater-manifest-matched:
     scope: smart
     root: caches
     path: "@sampledesktop-updater/pending/update-info.json"
+    expect: {rule: cache.electron-updater, type: download.update, action: review, defaultSelected: false}
+  electron-updater-other-json-kept:
+    scope: smart
+    root: caches
+    path: "@sampledesktop-updater/pending/other.json"
     expect: miss
   electron-updater-other-root-zip-kept:
     scope: smart

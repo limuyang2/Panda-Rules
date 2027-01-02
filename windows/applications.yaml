@@ -11,13 +11,11 @@ rules:
     description: 仅识别用户配置目录中的网页与代码缓存文件。
     translations:
       en: {name: "Chrome web and code caches", description: "Matches web and code cache files in user profiles only."}
-    mode: inventory
     root: caches
     under: ["Google", "Chrome", "User Data"]
     appId: "chrome.exe"
     layout: chromium
     recursive: true
-    match: {}
     type: cache.application.browser
     effect: download
     action: inspect
