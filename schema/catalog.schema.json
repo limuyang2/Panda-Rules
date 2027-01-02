@@ -93,6 +93,17 @@
   },
   "allOf": [
     {
+      "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 20}}},
+      "else": {"properties": {
+        "rules": {"additionalProperties": {
+          "properties": {"root": {"not": {"enum": ["xcodeDeviceSupport", "konanCache"]}}},
+          "if": {"properties": {"root": {"const": "homebrewCache"}}},
+          "then": {"properties": {"children": false}}
+        }},
+        "protect": {"items": {"properties": {"root": {"not": {"enum": ["xcodeDeviceSupport", "konanCache"]}}}}}
+      }}
+    },
+    {
       "if": {"properties": {"platform": {"const": "darwin"}, "minEngine": {"minimum": 19}}},
       "else": {"properties": {
         "policy": {"properties": {
@@ -733,12 +744,14 @@
             "swiftPMCache",
             "pubCache",
             "xcodeCache",
+            "xcodeDeviceSupport",
             "simulatorCache",
             "androidCache",
             "dockerBuildxCache",
             "playwrightCache",
             "typescriptCache",
-            "electronCache"
+            "electronCache",
+            "konanCache"
           ]
         },
         {"$ref": "#/$defs/sharedToolRoot"},
@@ -998,7 +1011,7 @@
           "then": {
             "oneOf": [{"required": ["processes"]}, {"required": ["activity"]}],
             "properties": {
-              "root": {"$ref": "#/$defs/toolRoot", "not": {"enum": ["goBuildCache", "goExecutableCache", "homebrewCache"]}},
+              "root": {"$ref": "#/$defs/toolRoot", "not": {"enum": ["goBuildCache", "goExecutableCache", "homebrewCache", "konanCache", "xcodeDeviceSupport"]}},
               "recursive": {"const": true}
             }
           }

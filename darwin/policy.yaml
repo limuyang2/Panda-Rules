@@ -464,6 +464,9 @@ policy:
     com.tinyspeck.slackmacgap: {"support": [["Slack"]]}
     com.postmanlabs.mac: {"support": [["Postman"]]}
     com.anthropic.claudefordesktop: {"support": [["Claude"]], "logs": [["Claude"]]}
+    com.openai.codex: {"caches": [["Codex"]], "support": [["Codex"]]}
+    com.t3tools.t3code: {"support": [["t3code-v2"], ["T3 Code (Alpha)"]]}
+    dev.zcode.app: {"support": [["ZCode"]]}
     com.electron.lark: {"caches": [["LarkShell"]], "support": [["LarkShell"]]}
     com.ugreen.pro.client: {"support": [["com.ugreen.desktop"]]}
     com.jetbrains.goland: {"caches": [["JetBrains", "GoLand"]], "support": [["JetBrains", "GoLand"]], "logs": [["JetBrains", "GoLand"]], "versioned": true}

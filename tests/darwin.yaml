@@ -536,12 +536,24 @@ cases:
     ageDays: 30
     path: "Google/Chrome/extensions_crx_cache/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     expect: miss
-  t3-renderer-cutoff:
+  t3-renderer-recent:
     scope: smart
     root: appSupport
-    ageDays: 30
+    ageDays: 1
     path: "t3code-v2/Cache/Cache_Data/aaaaaaaaaaaaaaaa_0"
-    expect: miss
+    expect: {rule: ai.t3code.renderer, type: cache.application.ai, action: review, defaultSelected: false}
+  t3-renderer-graphite-dawn:
+    scope: smart
+    root: appSupport
+    ageDays: 1
+    path: "t3code-v2/GraphiteDawnCache/data_0"
+    expect: {rule: ai.t3code.renderer, type: cache.application.ai, action: review, defaultSelected: false}
+  t3-preview-gpu:
+    scope: smart
+    root: appSupport
+    ageDays: 1
+    path: "t3code-v2/Partitions/t3code-preview-1/GPUCache/data_0"
+    expect: {rule: ai.t3code, type: cache.application.ai, action: review, defaultSelected: true}
   chrome-package-unscoped:
     scope: smart
     root: appSupport
@@ -829,3 +841,122 @@ cases:
     path: "v6/npm-pkg/index.js"
     linked: true
     expect: {rule: yarn.cache, type: cache.tool, action: review, defaultSelected: false}
+
+  # M34：Xcode DeviceSupport、Kotlin/Native、Homebrew api/bootsnap 与 AI 桌面应用补齐。
+  homebrew-api-cache:
+    scope: tool
+    root: homebrewCache
+    path: "api/formula/go.json"
+    expect: {rule: homebrew.downloads, type: cache.tool, action: review, defaultSelected: false}
+  homebrew-bootsnap-cache:
+    scope: tool
+    root: homebrewCache
+    path: "bootsnap/abc123/bootsnap/compile-cache-iseq/x"
+    expect: {rule: homebrew.downloads, type: cache.tool, action: review, defaultSelected: false}
+  homebrew-cask-kept:
+    scope: tool
+    root: homebrewCache
+    path: "Cask/sample.rb"
+    expect: miss
+  homebrew-incomplete-kept:
+    scope: tool
+    root: homebrewCache
+    path: "downloads/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef--sample.tar.gz.incomplete"
+    expect: miss
+  homebrew-downloads-nested-kept:
+    scope: tool
+    root: homebrewCache
+    path: "downloads/sub/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef--sample.tar.gz"
+    expect: miss
+  xcode-device-support-ios:
+    scope: tool
+    root: xcodeDeviceSupport
+    path: "iOS DeviceSupport/iPhone15,4 27.2.1 (24B156)/arm64e/Symbols/System/Library/PrivateFrameworks/Preferences.framework/Preferences"
+    expect: {rule: xcode.device-support, type: cache.tool.build, action: review, defaultSelected: false}
+  xcode-device-support-watchos:
+    scope: tool
+    root: xcodeDeviceSupport
+    path: "watchOS DeviceSupport/Watch7,1 11.0 (22R349)/Symbols/System/Library/CoreServices/SystemVersion.plist"
+    expect: {rule: xcode.device-support, type: cache.tool.build, action: review, defaultSelected: false}
+  xcode-device-support-archives-kept:
+    scope: tool
+    root: xcodeDeviceSupport
+    path: "Archives/2027-01-01/App.xcarchive/Info.plist"
+    expect: miss
+  xcode-device-support-deriveddata-kept:
+    scope: tool
+    root: xcodeDeviceSupport
+    path: "DerivedData/App-abc/Build/a.o"
+    expect: miss
+  xcode-device-support-loose-file-kept:
+    scope: tool
+    root: xcodeDeviceSupport
+    path: "iOS DeviceSupport/loose.txt"
+    expect: miss
+  konan-prebuilt-matched:
+    scope: tool
+    root: konanCache
+    path: "kotlin-native-prebuilt-macos-aarch64-2.4.21/bin/konanc"
+    expect: {rule: konan.toolchain, type: cache.tool.runtime, action: review, defaultSelected: false}
+  konan-dependencies-matched:
+    scope: tool
+    root: konanCache
+    path: "dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang-21"
+    expect: {rule: konan.toolchain, type: cache.tool.runtime, action: review, defaultSelected: false}
+  konan-cache-matched:
+    scope: tool
+    root: konanCache
+    path: "cache/entry.bin"
+    expect: {rule: konan.toolchain, type: cache.tool.runtime, action: review, defaultSelected: false}
+  konan-properties-kept:
+    scope: tool
+    root: konanCache
+    path: "konan.properties"
+    expect: miss
+  konan-unknown-dir-kept:
+    scope: tool
+    root: konanCache
+    path: "custom-data/file.txt"
+    expect: miss
+  codex-support-graphite-dawn:
+    scope: smart
+    root: appSupport
+    ageDays: 1
+    path: "Codex/GraphiteDawnCache/data_0"
+    expect: {rule: ai.codex.support, type: cache.application.graphics, action: review, defaultSelected: false}
+  codex-support-gpu:
+    scope: smart
+    root: appSupport
+    ageDays: 1
+    path: "Codex/Default/GPUCache/data_1"
+    expect: {rule: ai.codex.support, type: cache.application.graphics, action: review, defaultSelected: false}
+  codex-support-indexeddb-kept:
+    scope: smart
+    root: appSupport
+    ageDays: 1
+    path: "Codex/Default/IndexedDB/000001.log"
+    expect: miss
+  assoc-vendor-codex-cache:
+    scope: association
+    bundle: com.openai.codex
+    root: caches
+    path: "Codex"
+    expect: {rule: assoc.vendor-caches, type: cache.application, action: review, defaultSelected: true}
+  assoc-vendor-codex-support:
+    scope: association
+    bundle: com.openai.codex
+    root: support
+    path: "Codex"
+    expect: {rule: assoc.vendor-support, type: data.support, action: review, defaultSelected: false}
+  assoc-vendor-t3code-support:
+    scope: association
+    bundle: com.t3tools.t3code
+    root: support
+    path: "t3code-v2"
+    expect: {rule: assoc.vendor-support, type: data.support, action: review, defaultSelected: false}
+  assoc-vendor-zcode-support:
+    scope: association
+    bundle: dev.zcode.app
+    root: support
+    path: "ZCode"
+    expect: {rule: assoc.vendor-support, type: data.support, action: review, defaultSelected: false}

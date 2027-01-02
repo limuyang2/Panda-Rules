@@ -7,14 +7,14 @@ rules:
     effect: "download"
     permission: "tools"
     owner: "Homebrew"
+    children: ["downloads", "api", "bootsnap"]
     processes: ["brew"]
-    name: Homebrew 下载缓存
-    description: 仅识别符合 Homebrew 命名格式的下载文件，跳过未完成的下载。
+    name: Homebrew 缓存
+    description: 识别 Homebrew 的已完成下载文件、API 与 Bootsnap 缓存，跳过未完成的下载和 Cask 元数据。
     translations:
-      en: {name: "Homebrew download cache", description: "Matches Homebrew download names only. Skips incomplete downloads."}
+      en: {name: "Homebrew cache", description: "Matches completed Homebrew downloads plus API and Bootsnap caches. Skips incomplete downloads and Cask metadata."}
     root: homebrewCache
-    under: [downloads]
-    recursive: false
+    recursive: true
 
   cocoapods.sources:
     type: cache.tool.dependency
@@ -173,6 +173,22 @@ rules:
     root: xcodeCache
     recursive: true
 
+  xcode.device-support:
+    type: cache.tool.build
+    action: review
+    defaultSelected: false
+    effect: "rebuild"
+    permission: "tools"
+    owner: "Xcode DeviceSupport"
+    children: ["iOS DeviceSupport", "watchOS DeviceSupport", "tvOS DeviceSupport", "visionOS DeviceSupport"]
+    activity: files
+    name: Xcode 真机调试符号
+    description: 按设备与系统版本识别 ~/Library/Developer/Xcode 下的 DeviceSupport 调试符号。重新连接真机时 Xcode 会自动重建。
+    translations:
+      en: {name: "Xcode device debug symbols", description: "Finds DeviceSupport debug symbols by device and OS version under ~/Library/Developer/Xcode. Xcode rebuilds them when the device reconnects."}
+    root: xcodeDeviceSupport
+    recursive: true
+
   simulator.dyld:
     type: cache.tool
     action: review
@@ -247,6 +263,21 @@ rules:
     translations:
       en: {name: "Electron binary cache", description: "Finds downloaded Electron runtime archives in ~/Library/Caches/electron."}
     root: electronCache
+    recursive: true
+
+  konan.toolchain:
+    type: cache.tool.runtime
+    action: review
+    defaultSelected: false
+    effect: "download"
+    permission: "tools"
+    owner: "Kotlin/Native"
+    activity: files
+    name: Kotlin/Native 工具链与依赖
+    description: 识别 ~/.konan 中的预编译 Kotlin/Native 工具链版本与依赖缓存。移走后下次构建 KMP 项目可能需要联网重新下载。
+    translations:
+      en: {name: "Kotlin/Native toolchains and dependencies", description: "Finds prebuilt Kotlin/Native toolchain versions and dependency caches under ~/.konan. Future KMP builds may need to download them again."}
+    root: konanCache
     recursive: true
 
   tool.dart-analysis:

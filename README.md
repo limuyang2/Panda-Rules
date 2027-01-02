@@ -4,7 +4,7 @@ Panda 的扫描与清理规则源。生产规则只在这里编写。每个平�
 
 | 平台 | 最低引擎 | 发布文件 |
 | --- | --- | --- |
-| [macOS](darwin.yaml) | 18 | [darwin](releases/darwin/panda-rules.json) |
+| [macOS](darwin.yaml) | 20 | [darwin](releases/darwin/panda-rules.json) |
 | [Windows](windows.yaml) | 12 | [windows](releases/windows/panda-rules.json) · 只读验证 |
 | [Linux](linux.yaml) | 12 | [linux](releases/linux/panda-rules.json) · 只读验证 |
 
@@ -69,7 +69,9 @@ Windows 和 Linux 的清单使用 `inspectionOnly: true`，将共享规则的 `r
 
 ## 智能清理的应用缓存与应用关联
 
-macOS 修订 22 使用引擎 19。每条应用规则用 `appCache` 指定 Bundle ID，`under` 给出相对逻辑根的应用目录，`layout` 选择文件格式。应用须唯一安装并已退出，文件还要通过本机占用、身份和排除项检查。
+macOS 修订 23 使用引擎 20。每条应用规则用 `appCache` 指定 Bundle ID，`under` 给出相对逻辑根的应用目录，`layout` 选择文件格式。应用须唯一安装并已退出，文件还要通过本机占用、身份和排除项检查。
+
+- 引擎 20 新增 `xcodeDeviceSupport`（`~/Library/Developer/Xcode` 下各平台 `* DeviceSupport` 真机调试符号，按版本分组、`activity: files`）与 `konanCache`（`~/.konan` 下预编译 Kotlin/Native 工具链与依赖缓存，客户端仅在组内完全自包含时放行内部硬链接与相对符号链接），支持 `homebrewCache` 配置 `children: ["downloads", "api", "bootsnap"]`（`downloads` 保持逐文件核对、跳过 `.incomplete`），补齐 `GraphiteDawnCache` 渲染缓存布局与 `Codex` / `T3 Code` / `ZCode` 规则及应用目录映射。
 
 - 引擎 18 在 `darwin/policy.yaml` 的 `policy.electronUpdater` 中声明 `dirSuffixes`、`pendingDir`、`manifestFile`、`rootArchives`、`archTokens` 和 `prereleaseTags`，配合 `darwin/inventory.yaml` 的 `cache.electron-updater`（`layout: electronUpdater`，默认不勾选）完全由规则仓库驱动；引擎 19 新增 `cleanManifest: true` 允许在同批次归档移走后再延后清理已核验旧版本的 `manifestFile`，并将所有可核对工具、项目和 SDK 的占用策略（`processes` 精确名 / 尾缀 `*` 前缀或 `activity: files`）统一收口到规则仓库，移除客户端硬编码进程表及冗余的 `source` / 无效 `exclude` / `review` 死 `reason` 字段（Windows/Linux 同步升至修订 4，剔除降级后残留的 `processes`）。客户端负责读取已安装应用的 `app-update.yml` 核对归属、比对语义化版本（仅放行不高于当前已安装版本）及校验 SHA-512，自动保留待安装的新版本及未识别文件。
 - 引擎 17 在 `policy.associations` 下新增 `byHost`、`cookies`、`groupContainers`、`scripts` 和 `launchAgents` 五个 macOS 关联根，并开放 `assoc.support`、`assoc.containers`、`assoc.shipit`、`assoc.byhost` 与 `assoc.launch-agents` 的残留扫描（高风险项默认不勾选，客户端强制禁止 `scripts` 与 `groupContainers` 启用 `orphan: true`，`launchAgents` 残留仅在目标可执行文件确认缺失时出现）。

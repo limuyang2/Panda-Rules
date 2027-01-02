@@ -1003,10 +1003,10 @@ rules:
     # source: UGREEN NAS 1.21.0 Info.plist CFBundleIdentifier, app.asar package.json name, app-update.yml:3
 
   ai.t3code.renderer:
-    name: "T3 Code 旧渲染缓存"
-    description: "仅检查超过 30 天的网页、代码和图形缓存。预览缓存单独列出，保留登录状态、会话和本地数据库。"
+    name: "T3 Code 渲染缓存"
+    description: "仅检查网页、代码和图形缓存。预览缓存单独列出，保留登录状态、会话和本地数据库。"
     translations:
-      en: {name: "Old T3 Code renderer caches", description: "Checks web, code and graphics caches older than 30 days. Preview caches are listed separately. Keeps sign-in state, conversations and local databases."}
+      en: {name: "T3 Code renderer caches", description: "Checks web, code and graphics caches. Preview caches are listed separately. Keeps sign-in state, conversations and local databases."}
     type: cache.application.ai
     action: review
     defaultSelected: false
@@ -1019,8 +1019,26 @@ rules:
     under: ["t3code-v2"]
     layout: electron
     recursive: true
-    match: {olderThanDays: 30}
     # source: T3 Code desktop renderer cache layout, verified against installed application metadata
+
+  ai.codex.support:
+    name: "Codex 着色器与 GPU 缓存"
+    description: "Codex 桌面端在 Application Support 中的 GPU、Dawn 与着色器缓存，保留会话与登录状态。"
+    translations:
+      en: {name: "Codex shader and GPU caches", description: "Codex desktop GPU, Dawn and shader caches in Application Support. Keeps conversations and sign-in state."}
+    type: cache.application.graphics
+    action: review
+    defaultSelected: false
+    effect: rebuild
+    permission: apps
+    section: editors
+    smart: true
+    appCache: "com.openai.codex"
+    root: appSupport
+    under: ["Codex"]
+    layout: chromiumSupport
+    recursive: true
+    # source: Codex desktop Application Support GPU/Dawn cache layout
 
   ai.codex.packages:
     name: Codex 旧组件下载缓存
